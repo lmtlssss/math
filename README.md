@@ -3,6 +3,13 @@
 mathematical papers and lean 4 proofs by **🜘lmtlssss🜐**.
 
 
+## aquarius♒︎lab
+
+[Aquarius: Exact Reading and Writing in a Closed Circulation](https://aquariuslab.org/)  
+29 November 2026 · Version 1.7.0 · Concept DOI: [10.5281/zenodo.24620018](https://doi.org/10.5281/zenodo.24620018) (v1.7.0: [10.5281/zenodo.24660792](https://doi.org/10.5281/zenodo.24660792))
+
+Unifies eleven papers from this archive into one closed-circulation architecture (Theorems A0 to A19): exact state contraction, axisymmetric invariants, twelve-vessel ring coupling, three-channel junction logic, universal program networks, and reversible swaps. All 147 Lean 4.35.0 declarations across 18 files are machine-checked on standard axioms with zero sorry (proved).
+
 ## winding and mirrored
 
 [Winding and Mirrored: Exact Two-Sheet Geometry on the Hilbert Ring](mathematics/discrete-mathematics/winding-and-mirrored/)  
@@ -27,14 +34,14 @@ An observation-relative state quotient preserves finite traces. Retained affine 
 ## algebra
 
 [Exact nonnegative rank of a twelve-state composition tensor](mathematics/algebra/twelve-state-composition-tensor/)  
-26 October 2026 · Version 1.0.0
+26 October 2026 · Version 1.0.0 · DOI: [10.5281/zenodo.23678773](https://doi.org/10.5281/zenodo.23678773)
 
 The nonnegative rank of a specified twelve-element monoid's composition tensor is 35. The paper gives the decomposition, matching lower bounds, and an exact verifier.
 
 ## discrete mathematics
 
 [A three-bit boundary for cyclic Boolean–modular inversion](mathematics/discrete-mathematics/three-bit-cyclic-inversion/)  
-28 November 2026 · Version 1.1.0
+28 November 2026 · Version 1.1.0 · DOI: [10.5281/zenodo.24618370](https://doi.org/10.5281/zenodo.24618370)
 
 Three initial bits determine every preimage of a cyclic Boolean–modular map. The complete inverse uses at most eight boundary assignments and 8w local bit updates. An explicit periodic family proves the eight-preimage bound sharp.
 
