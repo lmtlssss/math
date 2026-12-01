@@ -1,0 +1,11 @@
+ALL VERIFICATION CHECKS PASSED (0 errors).
+PST-009 Gram charpoly: [1, -27, 289, -1591, 4871, -8373, 7791, -3609, 648, 0]
+HNC-009 Gram charpoly: [1, -27, 285, -1519, 4419, -6993, 5535, -1701, 0, 0]
+  PST-009-U: N=0 | natural max|Q|=5 [2, 3, 5, 4, 3, 2, 1, 0, 0] | cut max|Q|=4 [2, 3, 3, 3, 3, 4, 3, 0, 0]
+  PST-009-S: N=1 | natural max|Q|=10 [2, 4, 5, 8, 10, 5, 2, 1, 1] | cut max|Q|=4 [2, 3, 3, 4, 3, 2, 2, 1, 1]
+  HNC-009-U: N=0 | natural max|Q|=6 [2, 4, 4, 6, 5, 1, 1, 0, 0] | cut max|Q|=2 [2, 2, 2, 1, 1, 1, 0, 0, 0]
+  HNC-009-M: N=3 | natural max|Q|=6 [2, 3, 4, 6, 6, 6, 3, 2, 1] | cut max|Q|=4 [2, 3, 3, 3, 3, 3, 4, 2, 1]
+  PST-009-U balanced-ternary witness: [1, 1, 0, 0, 0, 0, 1, -1, 1]
+  HNC-009-U balanced-ternary witness: [1, 1, 0, -1, 0, 0, 1, 1, 0]
+  HNC-009-M 3 disjoint witnesses: [(0, 0, 1, 0, 1, 0, 0, 1, 0), (0, 1, 0, 1, 0, 0, 1, 0, 0), (1, 0, 0, 0, 0, 1, 0, 0, 1)]
+  Permutation invariance replay: 2,000 / 2,000 passed (500 x 4 instances).

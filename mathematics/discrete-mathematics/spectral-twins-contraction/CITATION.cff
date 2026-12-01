@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite the paper when using this result."
+title: "Observation-Relative Contraction and Constructive Frontier Solving for Spectral Exact-One Twins"
+authors:
+  - name: "🜘lmtlssss🜐"
+version: 1.0.0
+date-released: 2026-12-01
+doi: 10.5281/zenodo.24724861
+url: "https://github.com/colony-technology/math/tree/main/mathematics/discrete-mathematics/spectral-twins-contraction"
+license: CC-BY-4.0
+type: article

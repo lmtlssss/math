@@ -10,6 +10,14 @@ mathematical papers and lean 4 proofs by **🜘lmtlssss🜐**.
 
 Unifies eleven papers from this archive into one closed-circulation architecture (Theorems A0 to A19): exact state contraction, axisymmetric invariants, twelve-vessel ring coupling, three-channel junction logic, universal program networks, and reversible swaps. All 147 Lean 4.35.0 declarations across 18 files are machine-checked on standard axioms with zero sorry (proved).
 
+## spectral twins contraction
+
+[Observation-Relative Contraction and Constructive Frontier Solving for Spectral Exact-One Twins](mathematics/discrete-mathematics/spectral-twins-contraction/)
+
+1 December 2026 · Version 1.0.0 · DOI: [10.5281/zenodo.24724861](https://doi.org/10.5281/zenodo.24724861) (Concept: [10.5281/zenodo.24724860](https://doi.org/10.5281/zenodo.24724860))
+
+Certifies Rooke Alan Poole's nullity-one spectral--Smith twins (`PST-009-U`, `PST-009-S`), explains the invariant collision structurally under observation-relative exact state contraction (`ᑕ._G`, *The Unifier* T4/T6, *Aquarius* A10/A18(c)) via an explicit balanced-ternary witness in `{-1, 0, +1}^9`, and proves a constructive permutation-invariant Trit-Ceiling Frontier Automaton solving arbitrary rank and nullity alongside new nullity-two twins (`HNC-009-U`, `HNC-009-M`). All 25 Lean 4.35.0 declarations across Theorems S1 to S8 are machine-checked on the standard axioms alone with zero sorry.
+
 ## winding and mirrored
 
 [Winding and Mirrored: Exact Two-Sheet Geometry on the Hilbert Ring](mathematics/discrete-mathematics/winding-and-mirrored/)  

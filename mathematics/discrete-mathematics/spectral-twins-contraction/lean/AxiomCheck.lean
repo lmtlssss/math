@@ -1,0 +1,27 @@
+import SpectralTwins
+
+#print axioms SpectralTwins.S1_cubic_regular
+#print axioms SpectralTwins.S1_variable_connected
+#print axioms SpectralTwins.S1_gram_traces_and_poly
+#print axioms SpectralTwins.S1_smith_unimodular_U
+#print axioms SpectralTwins.S1_smith_unimodular_S
+#print axioms SpectralTwins.S1_unimodular_bridge_U_to_S
+#print axioms SpectralTwins.S2_opposite_boolean_counts
+#print axioms SpectralTwins.S2_summary_insufficiency
+#print axioms SpectralTwins.S2_pst_spectral_smith_insufficiency
+#print axioms SpectralTwins.S3_retained_boundary_iff
+#print axioms SpectralTwins.S3_common_spine_transfer
+#print axioms SpectralTwins.S3_monomial_invariance
+#print axioms SpectralTwins.S4_balanced_ternary_witness_AU
+#print axioms SpectralTwins.S4_mod3_counts_equal
+#print axioms SpectralTwins.S4_trit_ceiling_iff
+#print axioms SpectralTwins.S5_hydrostatic_junction_split
+#print axioms SpectralTwins.S5_nullity_one_boolean_iff
+#print axioms SpectralTwins.S5_kernel_generators_U_S
+#print axioms SpectralTwins.S6_tritCap_contraction
+#print axioms SpectralTwins.S6_tritCap_accept_iff
+#print axioms SpectralTwins.S6_active_window_bound
+#print axioms SpectralTwins.S7_frontierCount_eq_exactOneCount
+#print axioms SpectralTwins.S7_frontierCount_perm_invariant
+#print axioms SpectralTwins.S8_nullity_two_spectral_smith_twins
+#print axioms SpectralTwins.S8_frontier_resolves_nullity_one_and_two
