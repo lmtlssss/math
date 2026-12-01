@@ -6,7 +6,7 @@
 \setmonofont{lmmono10-regular.otf}[Scale=MatchLowercase]
 \newfontfamily\authorsymbol{Noto Sans Symbols}
 \newfontfamily\taafont{Euphemia UCAS}
-\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,array,graphicx}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,array}
 \usepackage{microtype}
 \usepackage[hidelinks,unicode]{hyperref}
 \usepackage{titlesec}
@@ -51,7 +51,7 @@
 
 \title{\LARGE Observation-Relative Contraction and Constructive\\Frontier Solving for Spectral Exact-One Twins}
 \author{{\authorsymbol 🜘}\,lmtlssss\,{\authorsymbol 🜐}}
-\date{1 December 2026\\[3pt]\small Version 1.1.0}
+\date{1 December 2026\\[3pt]\small Version 1.1.1}
 
 \begin{document}
 \maketitle\thispagestyle{plain}
@@ -74,13 +74,6 @@ Poole states the boundary of his result directly. In his Abstract he writes: ``T
 
 Three exact statements stand side by side. First, Poole's twins prove that singular spectra, Gram traces, and integer Smith invariant factors do not determine Boolean exact-one feasibility (Theorems~S1 and~S2). Second, observation-relative exact state contraction ($\TAA_G$~\cite{esc}, \emph{The Unifier}~\cite{unifier}, and \emph{Aquarius} Theorem~A18(c)~\cite{aquarius}) identifies the exact symmetry loss: unimodular integer equivalence preserves signed solutions across $\{-1,0,+1\}^9$ while crossing the boundary of $\{0,1\}^9$, and hydrostatic balance $3x-\onevec\in\ker(A)$ yields Poole's nullity-one criterion in two lines (Theorems~S3 to~S5). Third, contracting partial clause sums onto the carry-trit carrier $\{0,1,2\}$ builds a permutation-invariant frontier automaton that decides and counts arbitrary exact-one systems of any rank and nullity, including a new nullity-two cospectral and Smith-identical pair (Theorems~S6 to~S8).
 
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\textwidth]{figures/00-cover-4k.png}
-\caption{Native Blender plate (\texttt{visual/build\_scene.py}, $3840\times 2160$). Both twins sit over identical concentric spectral rings on the floor $z=0$. Right (\texttt{PST-009-S}): the unique Boolean witness $(0,0,0,0,0,1,1,0,1)$ stays inside the slab $z\in[0,1]$, lifting variables $6,7,9$ to $+1$ (cyan) so every clause touches one lit rail. Left (\texttt{PST-009-U}): the balanced-ternary witness $(+1,+1,0,0,0,0,+1,-1,+1)$ solves $A_U x_U^*=\onevec$ over $\Z$; Clause~$1$ $(1,2,8)$ hits the carry-trit ceiling $x_1+x_2=2$ (gold) and drives $x_8=-1$ below the Boolean floor.}
-\label{fig:cover}
-\end{figure}
-
 Each theorem carries an identifier, S1 to S8, under which its Lean~4 proof is listed in Section~6.
 
 \section{Certified spectral and unimodular collision}
@@ -89,7 +82,7 @@ A positive ternary exact-one clause $(i,j,k)$ enforces $x_i+x_j+x_k=1$ on Boolea
 \[
 N(A)=\bigl|\{x\in\{0,1\}^n : Ax=\onevec\}\bigr|,\qquad \SAT(A)=\mathbf{1}_{N(A)>0}.
 \]
-Table~\ref{tab:clauses} collects the one-based clauses of Poole's nullity-one twins (\texttt{PST-009-U}, \texttt{PST-009-S})~\cite{poole2026} and of the nullity-two twins (\texttt{HNC-009-U}, \texttt{HNC-009-M}) constructed in Section~5.
+Table~\ref{tab:clauses} lists the one-based clauses of Poole's nullity-one twins (\texttt{PST-009-U} and \texttt{PST-009-S})~\cite{poole2026} alongside the nullity-two twins (\texttt{HNC-009-U} and \texttt{HNC-009-M}) of Section~5.
 
 \begin{table}[ht]
 \centering
@@ -248,7 +241,7 @@ Along minimum-cut variable orders, the active-window frontier peaks at $\max_k |
 
 \section{Formal and executable verification}
 
-The Lean~4.35.0 development in \texttt{lean/} builds with zero \texttt{sorry} and zero custom axioms, auditing all $25$ declarations of Table~\ref{tab:lean} on the standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) in \texttt{evidence/lean\_axioms.txt}. The exact-arithmetic script \texttt{verify.py} replays all polynomials, minors, witnesses, $\F_3$ counts, six-clause minimality, frontier traces, and $2{,}000$ permutations in \texttt{evidence/verify\_receipt.txt}. The native Blender generator \texttt{visual/build\_scene.py} verifies all exact algebraic identities in \texttt{visual/evidence.json} before rendering \texttt{figures/00-cover-4k.png}.
+The Lean~4.35.0 development in \texttt{lean/} builds with zero \texttt{sorry} and zero custom axioms, auditing all $25$ declarations of Table~\ref{tab:lean} on the standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) in \texttt{evidence/lean\_axioms.txt}. The exact-arithmetic script \texttt{verify.py} replays all polynomials, minors, witnesses, $\F_3$ counts, six-clause minimality, frontier traces, and $2{,}000$ permutations in \texttt{evidence/verify\_receipt.txt}.
 
 {\small
 \begin{longtable}{@{}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.62\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}@{}}

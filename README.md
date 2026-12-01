@@ -14,7 +14,7 @@ Unifies eleven papers from this archive into one closed-circulation architecture
 
 [Observation-Relative Contraction and Constructive Frontier Solving for Spectral Exact-One Twins](mathematics/discrete-mathematics/spectral-twins-contraction/)
 
-1 December 2026 · Version 1.1.0 · DOI: [10.5281/zenodo.24727656](https://doi.org/10.5281/zenodo.24727656) (Concept: [10.5281/zenodo.24724860](https://doi.org/10.5281/zenodo.24724860))
+1 December 2026 · Version 1.1.1 · DOI: [10.5281/zenodo.24728012](https://doi.org/10.5281/zenodo.24728012) (Concept: [10.5281/zenodo.24724860](https://doi.org/10.5281/zenodo.24724860))
 
 Certifies Rooke Alan Poole's nullity-one spectral--Smith twins (`PST-009-U`, `PST-009-S`), explains the invariant collision structurally under observation-relative exact state contraction (`ᑕ._G`, *The Unifier* T4/T6, *Aquarius* A10/A18(c)) via an explicit balanced-ternary witness in `{-1, 0, +1}^9`, and proves a constructive permutation-invariant Trit-Ceiling Frontier Automaton solving arbitrary rank and nullity alongside new nullity-two twins (`HNC-009-U`, `HNC-009-M`). All 25 Lean 4.35.0 declarations across Theorems S1 to S8 are machine-checked on the standard axioms alone with zero sorry.
 
@@ -132,7 +132,7 @@ A transported cyclic cut changes the accumulated affine cost by the prefix-cost 
 
 Each file is the full **3840 × 2705** native PNG, also archived on Zenodo.
 
-- [Observation-Relative Contraction for Spectral Exact-One Twins / full 4k png](mathematics/discrete-mathematics/spectral-twins-contraction/figures/00-cover-4k.png) · [Zenodo](https://github.com/lmtlssss/math/releases/tag/cyclic-shift-energies-v1.0.0)10.5281/zenodo.24727656)
+- [Observation-Relative Contraction for Spectral Exact-One Twins / full 4k png](mathematics/discrete-mathematics/spectral-twins-contraction/figures/00-cover-4k.png) · [Zenodo](https://github.com/lmtlssss/math/releases/tag/cyclic-shift-energies-v1.0.0)10.5281/zenodo.24728012)
 - [Cyclic-Shift Energies: Minimal State and Cyclotomic Gaps / full 4k png](mathematics/analysis/cyclic-shift-energies/figures/00-cover-4k.png) · [Zenodo](https://doi.org/10.5281/zenodo.23897127)
 - [Robust Amplitude Elimination and Exact Lattice-Phase Selection / full 4k png](mathematics/analysis/homogeneous-amplitude-elimination/figures/00-cover-4k.png) · [Zenodo](https://doi.org/10.5281/zenodo.24618350)
 - [Sharp Observation Bounds and Minimal Peak Horizons for Damped Recurrences / full 4k png](mathematics/analysis/damped-recurrence-certificates/figures/00-cover-4k.png) · [Zenodo](https://doi.org/10.5281/zenodo.23900237)

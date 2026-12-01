@@ -1,10 +1,10 @@
 # Observation-Relative Contraction and Constructive Frontier Solving for Spectral Exact-One Twins
 
-**🜘lmtlssss🜐 · 1 December 2026 · Version 1.1.0**
+**🜘lmtlssss🜐 · 1 December 2026 · Version 1.1.1**
 
 Mathematics / Discrete mathematics
 
-[Paper](https://github.com/colony-technology/math/releases/download/spectral-twins-contraction-v1.1.0/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.24727656)
+[Paper](https://github.com/colony-technology/math/releases/download/spectral-twins-contraction-v1.1.1/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.24728012)
 
 Rooke Alan Poole's Spectral Twin Benchmark (`PST-009-U` and `PST-009-S`) exhibits two connected strict cubic nine-variable, nine-clause positive ternary exact-one satisfiability instances whose incidence matrices share identical singular spectra, all Gram power traces, integer Smith normal form `diag(1, 1, 1, 1, 1, 1, 1, 1, 0)`, and rank eight over every field, while yielding opposite Boolean model counts `N(A_U) = 0` and `N(A_S) = 1`.
 
@@ -20,6 +20,10 @@ This package distinguishes and machine-checks three exact results across Theorem
 python3 verify.py
 cd lean && lake build SpectralTwins && lake env lean AxiomCheck.lean
 ```
+
+## Figure
+
+The native Blender scene (`figures/00-cover-4k.png`, 3840 × 2160) places `PST-009-U` (left) and `PST-009-S` (right) above their identical concentric spectral floor rings at `z = 0`. On the right, the unique Boolean witness `(0, 0, 0, 0, 0, 1, 1, 0, 1)` remains inside the slab `z ∈ [0, 1]`, lifting variables 6, 7, and 9 to `+1` (cyan). On the left, the exact balanced-ternary witness `(+1, +1, 0, 0, 0, 0, +1, -1, +1)` drives Clause 1 `(1, 2, 8)` to the carry-trit ceiling `x_1 + x_2 = 2` (gold) and sends `x_8 = -1` below the Boolean floor. `visual/build_scene.py` checks all exact integer identities into `visual/evidence.json` before rendering. The plate sits alongside the manuscript as a separate 4K artifact.
 
 ## License
 
