@@ -1,0 +1,176 @@
+{
+  "schema": "mathematics.figure.evidence.v1",
+  "figure": "Spectral Twins Contraction, cover: identical spectral rings, Boolean containment on PST-009-S, and balanced-ternary retrograde spike x_8 = -1 on PST-009-U",
+  "author": "🜘lmtlssss🜐",
+  "generator": "visual/build_scene.py (exact integer & algebraic verification)",
+  "facts": [
+    {
+      "id": "G1",
+      "statement": "both incidence matrices are strict cubic (all row and column sums equal 3)",
+      "count": 36
+    },
+    {
+      "id": "G2",
+      "statement": "both Gram matrices share the exact characteristic polynomial z(z-1)(z-3)(z-9)(z^2-6z+3)(z^3-8z^2+17z-8)",
+      "count": 9
+    },
+    {
+      "id": "G3",
+      "statement": "PST-009-U satisfies A_U x_U* = 1 in balanced ternary with Clause 1 hitting carry-trit 2 and x_8 = -1",
+      "count": 9
+    },
+    {
+      "id": "G4",
+      "statement": "PST-009-S satisfies A_S x_S* = 1 in {0,1}^9 with unique 3-variable witness (6,7,9)",
+      "count": 9
+    },
+    {
+      "id": "G5",
+      "statement": "all 8 nonzero shared Gram eigenvalues verified to < 1e-8 on the exact factored polynomial",
+      "count": 8
+    }
+  ],
+  "exact_data_sha256": "25d818165974d30b0c954d6d41c8df20e3a671ab6c9c06f94e7ef6a0b360edf5",
+  "exact_data": {
+    "PST_U_clauses": [
+      [
+        1,
+        2,
+        8
+      ],
+      [
+        2,
+        4,
+        6
+      ],
+      [
+        7,
+        8,
+        9
+      ],
+      [
+        3,
+        5,
+        9
+      ],
+      [
+        1,
+        8,
+        9
+      ],
+      [
+        5,
+        6,
+        7
+      ],
+      [
+        3,
+        6,
+        7
+      ],
+      [
+        2,
+        3,
+        4
+      ],
+      [
+        1,
+        4,
+        5
+      ]
+    ],
+    "PST_S_clauses": [
+      [
+        4,
+        5,
+        6
+      ],
+      [
+        1,
+        3,
+        7
+      ],
+      [
+        1,
+        5,
+        9
+      ],
+      [
+        2,
+        3,
+        9
+      ],
+      [
+        4,
+        7,
+        8
+      ],
+      [
+        2,
+        7,
+        8
+      ],
+      [
+        3,
+        6,
+        8
+      ],
+      [
+        2,
+        5,
+        9
+      ],
+      [
+        1,
+        4,
+        6
+      ]
+    ],
+    "gram_charpoly_coeffs": [
+      1,
+      -27,
+      289,
+      -1591,
+      4871,
+      -8373,
+      7791,
+      -3609,
+      648,
+      0
+    ],
+    "shared_nonzero_gram_eigenvalues": [
+      0.550510257217,
+      0.657076917223,
+      1.0,
+      2.529316580129,
+      3.0,
+      4.813606502648,
+      5.449489742783,
+      9.0
+    ],
+    "PST_U_balanced_ternary_witness": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      -1,
+      1
+    ],
+    "PST_S_boolean_witness": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1
+    ],
+    "PST_U_ceiling2_clause_1based": 1,
+    "PST_U_retrograde_var_1based": 8
+  }
+}

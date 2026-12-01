@@ -1,10 +1,10 @@
 # Observation-Relative Contraction and Constructive Frontier Solving for Spectral Exact-One Twins
 
-**🜘lmtlssss🜐 · 1 December 2026 · Version 1.0.0**
+**🜘lmtlssss🜐 · 1 December 2026 · Version 1.1.0**
 
 Mathematics / Discrete mathematics
 
-[Paper](https://github.com/colony-technology/math/releases/download/spectral-twins-contraction-v1.0.0/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.24724861)
+[Paper](https://github.com/colony-technology/math/releases/download/spectral-twins-contraction-v1.1.0/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.24727656)
 
 Rooke Alan Poole's Spectral Twin Benchmark (`PST-009-U` and `PST-009-S`) exhibits two connected strict cubic nine-variable, nine-clause positive ternary exact-one satisfiability instances whose incidence matrices share identical singular spectra, all Gram power traces, integer Smith normal form `diag(1, 1, 1, 1, 1, 1, 1, 1, 0)`, and rank eight over every field, while yielding opposite Boolean model counts `N(A_U) = 0` and `N(A_S) = 1`.
 

@@ -1,75 +1,97 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage[a4paper,textwidth=155mm,textheight=218mm,centering,footskip=15mm]{geometry}
 \usepackage{fontspec}
 \setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}
 \setmonofont{lmmono10-regular.otf}[Scale=MatchLowercase]
 \newfontfamily\authorsymbol{Noto Sans Symbols}
 \newfontfamily\taafont{Euphemia UCAS}
-\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,array}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,array,graphicx}
 \usepackage{microtype}
 \usepackage[hidelinks,unicode]{hyperref}
-\usepackage{fancyhdr}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\itshape Observation-Relative Contraction for Spectral Exact-One Twins}\fancyhead[R]{\small\thepage}
-\renewcommand{\headrulewidth}{0pt}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.9em}{}
+\titlespacing*{\section}{0pt}{6ex plus 1ex minus .4ex}{2.6ex plus .3ex}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.8em}{}
+\titlespacing*{\subsection}{0pt}{4ex plus .8ex minus .3ex}{1.6ex plus .2ex}
+\pagestyle{plain}
+\linespread{1.12}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt plus 1pt}
 \setlength{\emergencystretch}{2em}
+
+\newtheoremstyle{airy}{14pt plus 3pt minus 2pt}{14pt plus 3pt minus 2pt}{\itshape}{}{\bfseries}{.}{0.6em}{}
+\newtheoremstyle{airydef}{14pt plus 3pt minus 2pt}{14pt plus 3pt minus 2pt}{\normalfont}{}{\bfseries}{.}{0.6em}{}
+\theoremstyle{airy}
 \newcommand{\thmid}{}
 \newtheorem*{idtheorem}{Theorem~\thmid}
 \newenvironment{theorem}[2][]{\renewcommand{\thmid}{#2}%
   \if\relax\detokenize{#1}\relax\begin{idtheorem}\else\begin{idtheorem}[#1]\fi}%
   {\end{idtheorem}}
-\theoremstyle{definition}
+\theoremstyle{airydef}
 \newtheorem{definition}{Definition}[section]
-\newcommand{\Z}{\mathbb Z}
-\newcommand{\Q}{\mathbb Q}
-\newcommand{\F}{\mathbb F}
-\newcommand{\N}{\mathbb N}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\N}{\mathbb{N}}
 \newcommand{\TAA}{\text{\taafont ᑕ.}}
 \newcommand{\onevec}{\mathbf{1}}
 \DeclareMathOperator{\tr}{tr}
 \DeclareMathOperator{\rank}{rank}
 \DeclareMathOperator{\SNF}{SNF}
 \DeclareMathOperator{\SAT}{SAT}
+
 \hypersetup{
   pdftitle={Observation-Relative Contraction and Constructive Frontier Solving for Spectral Exact-One Twins},
   pdfauthor={🜘lmtlssss🜐},
   pdfsubject={Mathematics: exact state contraction, cospectral exact-one satisfiability, frontier automata},
   pdfkeywords={exact state contraction, exact-one SAT, cospectral graphs, Smith normal form, balanced ternary, carry trit, frontier automaton, Lean 4}
 }
-\title{\LARGE Observation-Relative Contraction and Constructive Frontier\\Solving for Spectral Exact-One Twins}
-\author{{\authorsymbol 🜘}lmtlssss{\authorsymbol 🜐}}
-\date{1 December 2026\\[3pt]\small Version 1.0.0}
+
+\title{\LARGE Observation-Relative Contraction and Constructive\\Frontier Solving for Spectral Exact-One Twins}
+\author{{\authorsymbol 🜘}\,lmtlssss\,{\authorsymbol 🜐}}
+\date{1 December 2026\\[3pt]\small Version 1.1.0}
+
 \begin{document}
 \maketitle\thispagestyle{plain}
 
 \begin{abstract}
-Rooke Alan Poole's Spectral Twin Benchmark exhibits two connected strict cubic nine-variable, nine-clause positive ternary exact-one satisfiability instances, \texttt{PST-009-U} and \texttt{PST-009-S}, whose incidence matrices share identical singular spectra, all Gram power traces, integer Smith normal form $\operatorname{diag}(1,1,1,1,1,1,1,1,0)$, and rank eight over every field, while yielding opposite Boolean model counts $N(A_U)=0$ and $N(A_S)=1$. We distinguish three exact results in one Lean~4.35.0 development covering twenty-five axiom-audited declarations across Theorems~S1 to~S8 on the standard axioms alone. First, we certify Poole's spectral, unimodular Smith, and Boolean count separation with explicit rational-canonical similarity matrices and explicit unimodular multipliers in $\mathrm{GL}_9(\Z)$. Second, we explain the collision structurally under observation-relative exact state contraction ($\TAA_G$, \emph{The Unifier} Theorem~T4, and \emph{Aquarius} Theorem~A18(c)): exact-one counting is invariant under the discrete monomial permutation group $S_m\times S_n$, whereas singular spectra quotient by $O(m)\times O(n)$ and Smith normal form quotients by $\mathrm{GL}_m(\Z)\times \mathrm{GL}_n(\Z)$. We exhibit an explicit balanced-ternary integer solution $x_U^*=(+1,+1,0,0,0,0,+1,-1,+1)^T\in\{-1,0,+1\}^9$ satisfying $A_U x_U^*=\onevec$ alongside identical $\F_3$ solution counts of $3$ on both twins, showing that \texttt{PST-009-U} exits the Boolean cube solely where Clause~1 drives the carry-trit $x_1+x_2$ to ceiling~$2$, and we derive Poole's nullity-one two-value kernel criterion directly from three-branch hydrostatic equilibrium $3x-\onevec\in\ker(A)$. Third, we construct a general, permutation-invariant Trit-Ceiling Frontier Automaton on partial clause sums in $\{0,1,2\}$, prove that its retained count equals $N(A)$ for every $m,n\in\N$ and every nonnegative integer matrix $A$ of arbitrary rank and nullity, and introduce a connected strict cubic $9\times 9$ nullity-two cospectral and Smith-identical twin pair, \texttt{HNC-009-U} ($N=0$) and \texttt{HNC-009-M} ($N=3$), resolved directly by the automaton.
+Two connected strict cubic nine-variable exact-one satisfiability instances constructed by Rooke Alan Poole, \texttt{PST-009-U} and \texttt{PST-009-S}, share the same Gram characteristic polynomial, every Gram power trace, integer Smith normal form $\operatorname{diag}(1,1,1,1,1,1,1,1,0)$, and rank eight over every field, while their Boolean model counts are $0$ and $1$. We certify this collision with explicit integer similarity matrices and unimodular multipliers in $\mathrm{GL}_9(\Z)$, and place it inside observation-relative exact state contraction ($\TAA_G$, \emph{The Unifier}, and \emph{Aquarius} Theorem~A18(c)). Boolean exact-one counting is invariant under the monomial permutation group $S_m\times S_n$, whereas singular spectra quotient by $O(m)\times O(n)$ and Smith normal form quotients by $\mathrm{GL}_m(\Z)\times \mathrm{GL}_n(\Z)$. Over $\Z$, \texttt{PST-009-U} has the balanced-ternary solution $x_U^*=(+1,+1,0,0,0,0,+1,-1,+1)^T\in\{-1,0,+1\}^9$ and matches \texttt{PST-009-S} over $\F_3$ with three solutions each; it leaves the Boolean cube at Clause~$1$, where the carry trit $x_1+x_2$ reaches ceiling~$2$ and forces $x_8=-1$. Three-branch hydrostatic balance $A\onevec=3\onevec$ splits every rational solution as $3x-\onevec\in\ker(A)$ and recovers Poole's nullity-one two-value kernel criterion directly. Beyond nullity one, contracting partial clause sums onto the carry-trit carrier $\{0,1,2\}$ yields a permutation-invariant frontier automaton whose exact count equals $N(A)$ for every nonnegative integer matrix $A$ of any rank and nullity. We construct a connected strict cubic $9\times 9$ nullity-two cospectral and Smith-identical pair, \texttt{HNC-009-U} ($N=0$) and \texttt{HNC-009-M} ($N=3$), and resolve both pairs directly. All eight theorems (twenty-five declarations) are machine-checked in Lean~4.35.0 on the standard axioms alone.
 \end{abstract}
 
-\section{Introduction and Attribution}
+\noindent\textit{Keywords.} Exact state contraction; exact-one SAT; cospectral graphs; Smith normal form; balanced ternary; carry trit; frontier automaton; Lean~4.
 
-In \emph{The Poole Spectral Twin Benchmark: Exact Algebraic Counterexamples to Invariant-Based Satisfiability Decision} (29 November 2026)~\cite{poole2026}, Rooke Alan Poole constructs two explicit connected strict cubic positive ternary exact-one satisfiability instances on nine variables and nine clauses, \texttt{PST-009-U} and \texttt{PST-009-S}. Poole proves that their $9\times 9$ incidence matrices $A_U$ and $A_S$ have identical Gram characteristic polynomials, identical singular spectra, identical integer Smith normal form $\operatorname{diag}(1,1,1,1,1,1,1,1,0)$, and rank eight over every field, while their Boolean model counts are $N(A_U)=0$ and $N(A_S)=1$.
+\noindent\textit{2020 Mathematics Subject Classification.} 05C50, 15A21, 03B05, 68Q45, 03B35.
 
-Poole states the scope of his benchmark with precision. In his Abstract, he writes: ``The obstruction concerns representation sufficiency, not a separation of complexity classes''~\cite{poole2026}. Following his Theorem~3 (``There is no function $g$ satisfying $\SAT(A)=g(I(A))$ for every connected strict cubic positive ternary exact-one source''), he clarifies: ``It does not apply to an algorithm that retains additional sufficient information, such as coordinate-sensitive kernel data. It also does not assert that the two instances are difficult to solve''~\cite{poole2026}. In Section~7, he adds: ``The benchmark is not a proof of $P\ne NP$ nor does it rule out a polynomial algorithm using the full input''~\cite{poole2026}.
+\clearpage
 
-This paper separates three distinct mathematical propositions and formalizes all three in Lean~4.35.0:
-\begin{enumerate}
-\item \textbf{Invariant insufficiency (Theorems~S1 and~S2).} Poole's twin matrices establish that no decision or counting procedure can factor exclusively through singular spectra, Gram power traces, and integer Smith invariant factors.
-\item \textbf{Structural explanation via observation-relative contraction (Theorems~S3, S4, and~S5).} Exact state contraction ($\TAA_G$~\cite{esc}, \emph{The Unifier} Theorem~T4~\cite{unifier}, and \emph{Aquarius} Theorem~A18(c)~\cite{aquarius}) explains precisely why those invariants lose Boolean feasibility: they quotient by continuous orthogonal or unimodular integer symmetries that cross the boundary of $\{0,1\}^n$. Indeed, $A_U$ admits an exact balanced-ternary solution in $\{-1,0,+1\}^9$ and matches $A_S$ over $\F_3$, while three-branch hydrostatic decomposition recovers Poole's nullity-one kernel criterion in two lines.
-\item \textbf{Constructive frontier solving beyond nullity one (Theorems~S6, S7, and~S8).} Retaining truncated ternary clause sums in $\{0,1,2\}$ along a variable sweep yields a label-independent Trit-Ceiling Frontier Automaton that decides and counts arbitrary exact-one systems of any rank and any nullity. We verify the automaton across both Poole's nullity-one twins and a new connected strict cubic $9\times 9$ nullity-two cospectral and Smith-identical pair, \texttt{HNC-009-U} ($N=0$) and \texttt{HNC-009-M} ($N=3$).
-\end{enumerate}
+\section{The twins and the three statements}
 
-The insufficiency of a fixed invariant summary and the decidability of the underlying constraint family are distinct propositions. Accommodating Poole's counterexample inside $\TAA_G$, explaining its exact algebraic obstruction, and extending constructive exact solving past nullity one confirms both the soundness of Poole's finite separation and the universality of observation-relative contraction.
+Rooke Alan Poole~\cite{poole2026} exhibits two connected strict cubic positive ternary exact-one satisfiability instances on nine variables and nine clauses, \texttt{PST-009-U} and \texttt{PST-009-S}. Their $9\times 9$ incidence matrices $A_U$ and $A_S$ share the same Gram characteristic polynomial, singular spectrum, integer Smith normal form $\operatorname{diag}(1,1,1,1,1,1,1,1,0)$, and rank eight over every field, while their Boolean model counts are $N(A_U)=0$ and $N(A_S)=1$.
 
-\section{Certified Spectral--Smith Collision (Theorems S1 and S2)}
+Poole states the boundary of his result directly. In his Abstract he writes: ``The obstruction concerns representation sufficiency, not a separation of complexity classes''~\cite{poole2026}. After Theorem~3 (``There is no function $g$ satisfying $\SAT(A)=g(I(A))$ for every connected strict cubic positive ternary exact-one source''), he writes: ``It does not apply to an algorithm that retains additional sufficient information, such as coordinate-sensitive kernel data. It also does not assert that the two instances are difficult to solve''~\cite{poole2026}. In Section~7 he adds: ``The benchmark is not a proof of $P\ne NP$ nor does it rule out a polynomial algorithm using the full input''~\cite{poole2026}.
 
-A positive ternary exact-one clause $(i,j,k)$ imposes $x_i+x_j+x_k=1$ on Boolean variables $x\in\{0,1\}^n$. A strict cubic source on $n$ variables has $n$ clauses of three distinct variables each, with every variable appearing in three clauses, so its binary incidence matrix $A\in\{0,1\}^{n\times n}$ satisfies $A\onevec=A^T\onevec=3\onevec$. Define the exact model count
+Three exact statements stand side by side. First, Poole's twins prove that singular spectra, Gram traces, and integer Smith invariant factors do not determine Boolean exact-one feasibility (Theorems~S1 and~S2). Second, observation-relative exact state contraction ($\TAA_G$~\cite{esc}, \emph{The Unifier}~\cite{unifier}, and \emph{Aquarius} Theorem~A18(c)~\cite{aquarius}) identifies the exact symmetry loss: unimodular integer equivalence preserves signed solutions across $\{-1,0,+1\}^9$ while crossing the boundary of $\{0,1\}^9$, and hydrostatic balance $3x-\onevec\in\ker(A)$ yields Poole's nullity-one criterion in two lines (Theorems~S3 to~S5). Third, contracting partial clause sums onto the carry-trit carrier $\{0,1,2\}$ builds a permutation-invariant frontier automaton that decides and counts arbitrary exact-one systems of any rank and nullity, including a new nullity-two cospectral and Smith-identical pair (Theorems~S6 to~S8).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/00-cover-4k.png}
+\caption{Native Blender plate (\texttt{visual/build\_scene.py}, $3840\times 2160$). Both twins sit over identical concentric spectral rings on the floor $z=0$. Right (\texttt{PST-009-S}): the unique Boolean witness $(0,0,0,0,0,1,1,0,1)$ stays inside the slab $z\in[0,1]$, lifting variables $6,7,9$ to $+1$ (cyan) so every clause touches one lit rail. Left (\texttt{PST-009-U}): the balanced-ternary witness $(+1,+1,0,0,0,0,+1,-1,+1)$ solves $A_U x_U^*=\onevec$ over $\Z$; Clause~$1$ $(1,2,8)$ hits the carry-trit ceiling $x_1+x_2=2$ (gold) and drives $x_8=-1$ below the Boolean floor.}
+\label{fig:cover}
+\end{figure}
+
+Each theorem carries an identifier, S1 to S8, under which its Lean~4 proof is listed in Section~6.
+
+\section{Certified spectral and unimodular collision}
+
+A positive ternary exact-one clause $(i,j,k)$ enforces $x_i+x_j+x_k=1$ on Boolean variables $x\in\{0,1\}^n$. A strict cubic source on $n$ variables has $n$ clauses of three distinct variables each, with every variable in three clauses, so its incidence matrix $A\in\{0,1\}^{n\times n}$ satisfies $A\onevec=A^T\onevec=3\onevec$. Its exact Boolean count is
 \[
 N(A)=\bigl|\{x\in\{0,1\}^n : Ax=\onevec\}\bigr|,\qquad \SAT(A)=\mathbf{1}_{N(A)>0}.
 \]
-Table~\ref{tab:clauses} lists the clause sets of Poole's nullity-one twins (\texttt{PST-009-U}, \texttt{PST-009-S})~\cite{poole2026} alongside the nullity-two twins (\texttt{HNC-009-U}, \texttt{HNC-009-M}) introduced in Section~\ref{sec:nullity2}.
+Table~\ref{tab:clauses} collects the one-based clauses of Poole's nullity-one twins (\texttt{PST-009-U}, \texttt{PST-009-S})~\cite{poole2026} and of the nullity-two twins (\texttt{HNC-009-U}, \texttt{HNC-009-M}) constructed in Section~5.
 
-\begin{table}[h]
+\begin{table}[ht]
 \centering
 \small
 \begin{tabular}{@{}ccccc@{}}
@@ -87,151 +109,166 @@ Clause & \texttt{PST-009-U} & \texttt{PST-009-S} & \texttt{HNC-009-U} & \texttt{
 9 & $(1,4,5)$ & $(1,4,6)$ & $(6,8,9)$ & $(6,7,8)$\\
 \bottomrule
 \end{tabular}
-\caption{One-based clause lists for Poole's nullity-one twins (\texttt{PST-009-U}, \texttt{PST-009-S}) and the nullity-two twins (\texttt{HNC-009-U}, \texttt{HNC-009-M}).}
+\caption{One-based clause lists for the nullity-one twins (\texttt{PST-009-U}, \texttt{PST-009-S}) and the nullity-two twins (\texttt{HNC-009-U}, \texttt{HNC-009-M}).}
 \label{tab:clauses}
 \end{table}
 
-\begin{theorem}[Certified spectral and unimodular Smith collision]{S1}
-Let $A_U, A_S\in\{0,1\}^{9\times 9}$ be the incidence matrices of \texttt{PST-009-U} and \texttt{PST-009-S}, with Gram matrices $B_i=A_i A_i^T$. Then:
+\begin{theorem}[Spectral and unimodular Smith collision]{S1}
+Let $A_U,A_S\in\{0,1\}^{9\times 9}$ be the incidence matrices of \texttt{PST-009-U} and \texttt{PST-009-S}, with Gram matrices $B_i=A_i A_i^T$.
 \begin{enumerate}
-\item[(a)] Both $A_U$ and $A_S$ are strict cubic ($A_i\onevec=A_i^T\onevec=3\onevec$) and connected ($(A_i^T A_i)^4$ has strictly positive entries everywhere).
-\item[(b)] Explicit integer matrices $P_U,P_U^\dagger,P_S,P_S^\dagger\in\Z^{9\times 9}$ and one common rational-canonical matrix $J_{\mathrm{PST}}\in\Z^{9\times 9}$ satisfy $P_i P_i^\dagger = P_i^\dagger P_i = 36I_9$ and $B_i P_i = P_i J_{\mathrm{PST}}$ for $i\in\{U,S\}$. Consequently $B_U$ and $B_S$ have the identical characteristic polynomial
+\item[(a)] Both $A_U$ and $A_S$ satisfy $A_i\onevec=A_i^T\onevec=3\onevec$, and $(A_i^T A_i)^4$ has every entry strictly positive.
+\item[(b)] Explicit integer matrices $P_U,P_U^\dagger,P_S,P_S^\dagger\in\Z^{9\times 9}$ and one common rational-canonical matrix $J_{\mathrm{PST}}\in\Z^{9\times 9}$ satisfy $P_i P_i^\dagger = P_i^\dagger P_i = 36I_9$ and $B_i P_i = P_i J_{\mathrm{PST}}$ for $i\in\{U,S\}$. Hence $B_U$ and $B_S$ have the same characteristic polynomial
 \[
 \det(zI-B_i)=z(z-1)(z-3)(z-9)(z^2-6z+3)(z^3-8z^2+17z-8)
 \]
-and identical power traces $\tr(B_U^k)=\tr(B_S^k)$ for every $k\in\N$.
-\item[(c)] Explicit unimodular integer matrices $L_U,R_U,L_S,R_S\in\mathrm{GL}_9(\Z)$ with explicit integer two-sided inverses satisfy $L_i A_i R_i = \operatorname{diag}(1,1,1,1,1,1,1,1,0)$, and $(L_S^{-1}L_U)A_U(R_U R_S^{-1})=A_S$.
+and equal power traces $\tr(B_U^k)=\tr(B_S^k)$ for every $k\in\N$.
+\item[(c)] Explicit unimodular matrices $L_U,R_U,L_S,R_S\in\mathrm{GL}_9(\Z)$ with explicit two-sided integer inverses satisfy $L_i A_i R_i=\operatorname{diag}(1,1,1,1,1,1,1,1,0)$, and $(L_S^{-1}L_U)A_U(R_U R_S^{-1})=A_S$.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-Regularity and four-step positivity of $(A_i^T A_i)^4$ are checked directly by integer multiplication. From $P_i(36^{-1}P_i^\dagger)=I_9$ over $\Q$, conjugacy $B_i = P_i J_{\mathrm{PST}} (36^{-1}P_i^\dagger)$ preserves both the characteristic polynomial and every power trace $\tr(B_i^k)=\tr(J_{\mathrm{PST}}^k)$ over $\Q$, hence over $\Z$ by injectivity of $\Z\hookrightarrow\Q$. Two-sided integer inverses certify $L_i,R_i\in\mathrm{GL}_9(\Z)$ and yield the direct unimodular bridge $L_{US}=L_S^{-1}L_U$, $R_{US}=R_U R_S^{-1}$. Every identity is machine-checked in \texttt{SpectralTwins/Instances.lean} (\texttt{S1\_cubic\_regular} through \texttt{S1\_unimodular\_bridge\_U\_to\_S}).
+Degree regularity and positivity of $(A_i^T A_i)^4$ follow by direct integer multiplication. Over $\Q$, $P_i(36^{-1}P_i^\dagger)=(36^{-1}P_i^\dagger)P_i=I_9$, so $B_i=P_i J_{\mathrm{PST}}(36^{-1}P_i^\dagger)$ gives $\det(zI-B_i)=\det(zI-J_{\mathrm{PST}})$ and $\tr(B_i^k)=\tr(J_{\mathrm{PST}}^k)$ for every $k\in\N$; injectivity of $\Z\hookrightarrow\Q$ carries both equalities back to $\Z$. Two-sided integer inverses certify $L_i,R_i\in\mathrm{GL}_9(\Z)$ and give the direct unimodular bridge $L_S^{-1}L_U$ and $R_U R_S^{-1}$.
 \end{proof}
 
 \begin{theorem}[Opposite Boolean feasibility and summary insufficiency]{S2}
 \begin{enumerate}
 \item[(a)] $N(A_U)=0$, its six-clause submatrix on clauses $\{2,3,4,6,7,8\}$ already satisfies $N(A_{U,\mathrm{core}})=0$, and $N(A_S)=1$ with unique Boolean witness $x_S^*=(0,0,0,0,0,1,1,0,1)^T$.
-\item[(b)] For any summary map $I:\alpha\to\beta$ and observation $O:\alpha\to\gamma$, if $I(x_1)=I(x_2)$ and $O(x_1)\ne O(x_2)$, then no function $g:\beta\to\gamma$ satisfies $O=g\circ I$. In particular, no function $g$ of singular spectra, Gram traces, and integer Smith invariant factors recovers $N(A)$ or $\SAT(A)$ on strict cubic exact-one sources.
+\item[(b)] Let $I:\alpha\to\beta$ be a summary and $O:\alpha\to\gamma$ an observation. If $I(x_1)=I(x_2)$ and $O(x_1)\ne O(x_2)$, then no map $g:\beta\to\gamma$ satisfies $O=g\circ I$. In particular, no function of singular spectra, Gram traces, and integer Smith factors recovers $N(A)$ or $\SAT(A)$ on strict cubic exact-one sources.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-Exact binary-tree enumeration over $\{0,1\}^9$ (proven equal to cardinality in \texttt{countBoolPred\_eq\_card}) evaluates $N(A_U)=0$, $N(A_{U,\mathrm{core}})=0$, and $N(A_S)=1$ with $A_S x_S^*=\onevec$. Part~(b) follows immediately: $O(x_1)=g(I(x_1))=g(I(x_2))=O(x_2)$ contradicts $O(x_1)\ne O(x_2)$ (\texttt{S2\_opposite\_boolean\_counts}, \texttt{S2\_summary\_insufficiency}, \texttt{S2\_pst\_spectral\_smith\_insufficiency}).
+Binary-tree enumeration over $\{0,1\}^9$ (proven equal to cardinality in \texttt{countBoolPred\_\allowbreak eq\_card}) evaluates $N(A_U)=0$, $N(A_{U,\mathrm{core}})=0$, and $N(A_S)=1$ with $A_S x_S^*=\onevec$. If $O=g\circ I$, then
+\[
+O(x_1)=g(I(x_1))=g(I(x_2))=O(x_2),
+\]
+contradicting $O(x_1)\ne O(x_2)$.
 \end{proof}
 
-\section{Observation-Relative Contraction and Balanced-Ternary Realizability (Theorems S3--S5)}
+\section{Observation-relative contraction and balanced-ternary realizability}
 
-We now place Poole's collision inside the general theory of exact state contraction ($\TAA_G$~\cite{esc}, \emph{The Unifier}~\cite{unifier}, and \emph{Aquarius}~\cite{aquarius}).
+In exact state contraction ($\TAA_G$~\cite{esc}, \emph{The Unifier}~\cite{unifier}, and \emph{Aquarius}~\cite{aquarius}), a summary is sufficient for an observation $O$ if and only if its equivalence kernel refines $\ker(O)$.
 
 \begin{theorem}[Retained quotient spines and monomial invariance]{S3}
 \begin{enumerate}
-\item[(a)] (\emph{Exact State Contraction} $\TAA_G$ / \emph{Unifier} Theorem~T4.) Let $\pi:X\to Q$ be surjective and $O:X\to V$ an observation. A map $g:Q\to V$ satisfies $O=g\circ\pi$ if and only if $\pi$ is a retained boundary for $O$: $\pi(x_1)=\pi(x_2)\implies O(x_1)=O(x_2)$.
-\item[(b)] (\emph{Aquarius} Theorem~A18(c) common quotient spine.) If two transition systems $(S_1,E_1,\Phi_1,D_1)$ and $(S_2,E_2,\Phi_2,D_2)$ project via $\pi_1:S_1\to Q$ and $\pi_2:S_2\to Q$ onto one shared quotient spine $(Q,E_Q,\Phi_Q,D_Q)$ satisfying $\pi_j\circ E_j=E_Q$, $\pi_j\circ\Phi_j=\Phi_Q\circ\pi_j$, and $D_j=D_Q\circ\pi_j$, then $D_1(\Phi_1^k(E_1(u)))=D_2(\Phi_2^k(E_2(u)))$ for every $k\in\N$ and every input $u$.
+\item[(a)] Let $\pi:X\to Q$ be surjective and $O:X\to V$ an observation. There exists $g:Q\to V$ with $O=g\circ\pi$ if and only if $\pi(x_1)=\pi(x_2)\implies O(x_1)=O(x_2)$ for all $x_1,x_2\in X$.
+\item[(b)] (\emph{Aquarius} Theorem~A18(c).) If two systems $(S_1,E_1,\Phi_1,D_1)$ and $(S_2,E_2,\Phi_2,D_2)$ project via $\pi_1:S_1\to Q$ and $\pi_2:S_2\to Q$ onto one quotient spine $(Q,E_Q,\Phi_Q,D_Q)$ with $\pi_j\circ E_j=E_Q$, $\pi_j\circ\Phi_j=\Phi_Q\circ\pi_j$, and $D_j=D_Q\circ\pi_j$, then $D_1(\Phi_1^k(E_1(u)))=D_2(\Phi_2^k(E_2(u)))$ for every $k\in\N$ and every input $u$.
 \item[(c)] For every $m,n\in\N$, every $A:\mathrm{Fin}\,m\to\mathrm{Fin}\,n\to\N$, and every permutation pair $(\sigma,\tau)\in S_m\times S_n$, the permuted matrix $A^{\sigma,\tau}_{r,c}=A_{\sigma(r),\tau(c)}$ satisfies $N(A^{\sigma,\tau})=N(A)$.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-Parts~(a) and~(b) are verified by choice-section descent and induction on $k$. For~(c), the bijection $x\mapsto x\circ\tau^{-1}$ on $\{0,1\}^n$ preserves clause sums under $\sigma$ (\texttt{S3\_retained\_boundary\_iff}, \texttt{S3\_common\_spine\_transfer}, \texttt{S3\_monomial\_invariance}).
+Part~(a) follows by choice-section descent along surjective $\pi$, and~(b) by induction on $k$: $\pi_j(\Phi_j^k(E_j(u)))=\Phi_Q^k(E_Q(u))$. For~(c), $x\mapsto x\circ\tau^{-1}$ is a bijection on $\{0,1\}^n$ preserving every clause sum under $\sigma$.
 \end{proof}
 
-Theorem~S3 identifies the exact group-theoretic gap exposed by Poole's twins. The Boolean exact-one count $N(A)$ is invariant under the discrete monomial permutation group $S_m\times S_n$, which preserves the Boolean cube $\{0,1\}^n$ and the constant vector $\onevec$. Singular spectra quotient by $O(m)\times O(n)$, and integer Smith normal form quotients by $\mathrm{GL}_m(\Z)\times \mathrm{GL}_n(\Z)$. Because unimodular integer transformations shear integer lattice vectors across the faces of $\{0,1\}^n$, $\ker(\SNF)$ and $\ker(\text{Spec})$ fail to refine $\ker(N)$.
+Boolean exact-one counting respects the discrete monomial group $S_m\times S_n$, which preserves both $\{0,1\}^n$ and $\onevec$. Singular spectra quotient by $O(m)\times O(n)$, and integer Smith normal form quotients by $\mathrm{GL}_m(\Z)\times \mathrm{GL}_n(\Z)$. Because unimodular integer maps shear across the boundary of $\{0,1\}^n$, $\ker(\SNF)$ and $\ker(\text{Spec})$ are strictly coarser than $\ker(N)$.
 
-The next theorem exhibits the concrete algebraic witness that Smith normal form sees inside \texttt{PST-009-U}.
-
-\begin{theorem}[Balanced-ternary witness and carry-trit ceiling clipping]{S4}
+\begin{theorem}[Balanced-ternary witness and carry-trit ceiling]{S4}
 \begin{enumerate}
 \item[(a)] The balanced-ternary vector
 \[
 x_U^*=(+1,\;+1,\;0,\;0,\;0,\;0,\;+1,\;-1,\;+1)^T\in\{-1,0,+1\}^9
 \]
-satisfies $A_U x_U^*=\onevec$ identically over $\Z$. In Clause~1 $(1,2,8)$, variables $x_1=x_2=+1$ drive the pair carry-trit $x_1+x_2$ to ceiling~$2$, compensated by retrograde branch value $x_8=-1$.
-\item[(b)] Over $\F_3=\Z/3\Z$, both $A_U x=\onevec$ and $A_S x=\onevec$ possess exactly $3$ solutions.
-\item[(c)] (\emph{Unifier} Theorem~T6 / \emph{Aquarius} Theorem~A10 carry-trit ceiling law.) For Boolean rails $a,b,c\in\{0,1\}$, $a+b+c=1$ holds if and only if the pair carry-trit $t=a+b$ satisfies $t\le 1$ (carry rail $w=[t\ge 2]=0$) and $c=1-t$.
+satisfies $A_U x_U^*=\onevec$ over $\Z$. In Clause~$1$ $(1,2,8)$, variables $x_1=x_2=+1$ drive the pair carry trit $x_1+x_2$ to ceiling~$2$, balanced by $x_8=-1$.
+\item[(b)] Over $\F_3=\Z/3\Z$, both $A_U x=\onevec$ and $A_S x=\onevec$ have exactly $3$ solutions.
+\item[(c)] (\emph{Unifier} Theorem~T6 / \emph{Aquarius} Theorem~A10.) For Boolean variables $a,b,c\in\{0,1\}$, $a+b+c=1$ holds if and only if $t=a+b\le 1$ and $c=1-t$.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-Part~(a) holds by direct integer evaluation of all nine clauses. Part~(b) follows from the unimodular Smith normal forms of Theorem~S1(c) reduced modulo~$3$: since $(L_i\onevec)_9\equiv 0\pmod 3$ for both $i\in\{U,S\}$, the map $x\mapsto (R_i^{-1}x)_9$ is a bijection from $\{x\in\F_3^9 : A_i x=\onevec\}$ onto $\F_3$. Part~(c) is verified across all eight Boolean triples (\texttt{S4\_balanced\_ternary\_witness\_AU}, \texttt{S4\_mod3\_counts\_equal}, \texttt{S4\_trit\_ceiling\_iff}).
+Direct integer evaluation checks all nine clauses for~(a). For~(b), reducing the unimodular Smith identities of Theorem~S1(c) modulo~$3$ with $(L_i\onevec)_9=0$ yields a bijection $t\mapsto R_i(b_i[9\mapsto t])$ from $\F_3$ onto $\{x\in\F_3^9:A_i x=\onevec\}$. Case analysis over $\{0,1\}^3$ proves~(c).
 \end{proof}
 
-In \emph{Aquarius} Theorem~A10~\cite{aquarius}, an equal-conductance three-branch junction driven by branch states $(x_i,x_j,x_k)$ balances at the normalized pressure increment $(P_j-P_0)/\Delta P=(x_i+x_j+x_k)/3$. Locking every clause to exact-one fixes every junction at the $1/3$ hydrostatic pressure step and derives Poole's Theorem~4 criterion immediately.
+In \emph{Aquarius} Theorem~A10~\cite{aquarius}, an equal-conductance three-branch junction driven by $(x_i,x_j,x_k)$ balances at the pressure increment $(x_i+x_j+x_k)/3$. Locking every clause to $1$ fixes every junction at $1/3$ and recovers Poole's Theorem~4~\cite{poole2026}.
 
-\begin{theorem}[Hydrostatic three-branch split and nullity-one criterion]{S5}
+\begin{theorem}[Hydrostatic split and nullity-one criterion]{S5}
 Let $A\in\Q^{m\times n}$ satisfy $A\onevec=3\onevec$.
 \begin{enumerate}
 \item[(a)] For every $x\in\Q^n$, $Ax=\onevec$ holds if and only if $3x-\onevec\in\ker(A)$, and $x\in\{0,1\}^n$ holds if and only if $3x_j-1\in\{-1,2\}$ for every $j$.
-\item[(b)] If $\ker(A)=\operatorname{span}_\Q\{v\}$ with $v\ne 0$, then $Ax=\onevec$ admits a solution in $\{0,1\}^n$ if and only if there exists $t\in\Q\setminus\{0\}$ with $v_j\in\{-t,2t\}$ for every $j$.
-\item[(c)] The exact kernel generators $v_U=(2,2,-1,-1,-1,-1,2,-4,2)^T$ and $v_S=(-1,-1,-1,-1,-1,2,2,-1,2)^T$ satisfy $A_U v_U=0$ and $A_S v_S=0$; $v_U$ assumes three distinct values $\{2,-1,-4\}$ while $v_S\in\{-1,2\}^9$ ($t=1$).
+\item[(b)] If $\ker(A)=\operatorname{span}_\Q\{v\}$ with $v\ne 0$, then $Ax=\onevec$ has a solution in $\{0,1\}^n$ if and only if some $t\in\Q\setminus\{0\}$ satisfies $v_j\in\{-t,2t\}$ for every $j$.
+\item[(c)] The kernel generators
+\[
+v_U=(2,2,-1,-1,-1,-1,2,-4,2)^T,\qquad v_S=(-1,-1,-1,-1,-1,2,2,-1,2)^T
+\]
+satisfy $A_U v_U=0$ and $A_S v_S=0$; $v_U$ takes three values $\{2,-1,-4\}$ while $v_S\in\{-1,2\}^9$ ($t=1$).
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-Linearity gives $A(3x-\onevec)=3Ax-A\onevec=3(Ax-\onevec)$, establishing~(a). Under $\ker(A)=\operatorname{span}\{v\}$, writing $3x-\onevec=sv$ gives $s\ne 0$ (since $0\notin\{-1,2\}$) and $t=s^{-1}$ yields $v_j\in\{-t,2t\}$; conversely, $x=(v+t\onevec)/(3t)$ is Boolean and solves $Ax=\onevec$ (\texttt{S5\_hydrostatic\_junction\_split}, \texttt{S5\_nullity\_one\_boolean\_iff}, \texttt{S5\_kernel\_generators\_U\_S}).
+From $A\onevec=3\onevec$, $A(3x-\onevec)=3(Ax-\onevec)$, giving~(a). Under $\ker(A)=\operatorname{span}\{v\}$, $3x-\onevec=sv$ forces $s\ne 0$ since $0\notin\{-1,2\}$, and $t=s^{-1}$ yields $v_j\in\{-t,2t\}$. Conversely, $x=(v+t\onevec)/(3t)$ lies in $\{0,1\}^n$ and satisfies $Ax=\onevec$.
 \end{proof}
 
-\section{Constructive Trit-Ceiling Frontier Automaton (Theorems S6 and S7)}
+\section{Constructive trit-ceiling frontier automaton}
 
-As Poole notes in Section~6 of~\cite{poole2026}, rational elimination paired with the two-value coordinate test decides only the nullity-one subclass. To decide and count arbitrary exact-one systems of any rank and any nullity, we contract unbounded integer partial clause sums onto the three-element carry-trit carrier $\mathrm{Fin}\,3=\{0,1,2\}$.
+Rational elimination paired with Theorem~S5(b) applies to the nullity-one subclass~\cite{poole2026}. To decide and count exact-one systems of arbitrary rank and nullity, we contract integer partial clause sums onto the three-element carry-trit carrier $\mathrm{Fin}\,3=\{0,1,2\}$.
 
 \begin{definition}[Trit-ceiling projection and frontier automaton]
-Define $\operatorname{tritCap}:\N\to\mathrm{Fin}\,3$ by $\operatorname{tritCap}(0)=0$, $\operatorname{tritCap}(1)=1$, and $\operatorname{tritCap}(s)=2$ for all $s\ge 2$. Given $A:\mathrm{Fin}\,m\to\mathrm{Fin}\,n\to\N$, sweep variables $c=0,\dots,n-1$. At each step, maintain a finite table of live retained clause-trit states $q:\mathrm{Fin}\,m\to\mathrm{Fin}\,3$ paired with exact prefix witness counts, updating $q\mapsto(r\mapsto\operatorname{tritCap}(q(r)+A_{r,c}\cdot b))$ for $b\in\{0,1\}$ and pruning every state where any coordinate reaches overflow $2$ (\texttt{frontierCount} in \texttt{SpectralTwins/Frontier.lean}).
+Define $\operatorname{tritCap}:\N\to\mathrm{Fin}\,3$ by $\operatorname{tritCap}(0)=0$, $\operatorname{tritCap}(1)=1$, and $\operatorname{tritCap}(s)=2$ for $s\ge 2$. Given $A:\mathrm{Fin}\,m\to\mathrm{Fin}\,n\to\N$, sweep columns $c=0,\dots,n-1$. At each step retain a finite table of live clause-trit states $q:\mathrm{Fin}\,m\to\mathrm{Fin}\,3$ with exact prefix witness multiplicities, updating $q\mapsto(r\mapsto\operatorname{tritCap}(q(r)+A_{r,c}\cdot b))$ for $b\in\{0,1\}$ and discarding any state with $q(r)=2$ (\texttt{frontierCount} in \texttt{SpectralTwins/Frontier.lean}).
 \end{definition}
 
 \begin{theorem}[Carry-trit contraction and active-window bound]{S6}
 \begin{enumerate}
 \item[(a)] For all $s,d\in\N$, $\operatorname{tritCap}(s+d)=\operatorname{tritCap}(\operatorname{tritCap}(s)+d)$.
 \item[(b)] For all $s\in\N$, $s=1$ if and only if $\operatorname{tritCap}(s)=1$.
-\item[(c)] Across any active clause window $W$ of width $w=|W|$, the space of non-overflowing partial sums $W\to\{0,1\}$ has exact cardinality $2^w$, requiring at most $\lceil w\log_3 2\rceil$ trits (\emph{Unifier} Theorem~T21).
+\item[(c)] On an active clause window $W$ of width $w=|W|$, the space of non-overflowing partial sums $W\to\{0,1\}$ has cardinality $2^w$, encoded in $\lceil w\log_3 2\rceil$ trits (\emph{Unifier} Theorem~T21).
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Exact decision and model counting for arbitrary rank and nullity]{S7}
+\begin{theorem}[Exact counting across arbitrary rank and nullity]{S7}
 For every $m,n\in\N$ and every $A:\mathrm{Fin}\,m\to\mathrm{Fin}\,n\to\N$,
 \[
 \operatorname{frontierCount}(m,n,A)=N(A).
 \]
-Moreover, $\operatorname{frontierCount}$ is invariant under all clause and variable permutations $(\sigma,\tau)\in S_m\times S_n$.
+Furthermore, $\operatorname{frontierCount}(m,n,A^{\sigma,\tau})=\operatorname{frontierCount}(m,n,A)$ for all $(\sigma,\tau)\in S_m\times S_n$.
 \end{theorem}
 \begin{proof}
-Overflow state~$2$ is absorbing under $\operatorname{tritCap}$, so any pruned state has suffix exact-one count~$0$ (\texttt{isLiveState\_eq\_false\_imp\_dead}). By induction over the columns of $A$, the weighted table invariant preserves the exact suffix count from the zero clause-trit vector, which by Theorem~S6(a)--(b) equals the raw integer suffix count and hence $N(A)$ (\texttt{S7\_frontierCount\_eq\_exactOneCount}). Permutation invariance follows directly from Theorem~S3(c) (\texttt{S7\_frontierCount\_perm\_invariant}).
+State~$2$ is absorbing under $\operatorname{tritCap}$, so every pruned state has zero suffix exact-one completions (\texttt{isLiveState\_eq\_false\_imp\_dead}). Column induction preserves the weighted suffix count from the zero vector, which by Theorem~S6(a)--(b) equals the raw integer count $N(A)$. Permutation invariance follows from Theorem~S3(c).
 \end{proof}
 
-\section{Extension Beyond Nullity One: Nullity-Two Spectral--Smith Twins (Theorem S8)}\label{sec:nullity2}
+\section{Nullity-two spectral and Smith twins}
 
-To test the frontier automaton strictly outside Poole's nullity-one criterion, we construct two new connected strict cubic $9\times 9$ exact-one instances, \texttt{HNC-009-U} and \texttt{HNC-009-M} (Table~\ref{tab:clauses}), both of rank~$7$ and nullity~$2$.
+The two connected strict cubic $9\times 9$ instances \texttt{HNC-009-U} and \texttt{HNC-009-M} of Table~\ref{tab:clauses} lie outside the nullity-one subclass: both have rank~$7$ and nullity~$2$.
 
 \begin{theorem}[Nullity-two spectral--Smith twins resolved by frontier contraction]{S8}
-Let $A_{\mathrm{HU}},A_{\mathrm{HM}}\in\{0,1\}^{9\times 9}$ be the incidence matrices of \texttt{HNC-009-U} and \texttt{HNC-009-M}. Then:
+Let $A_{\mathrm{HU}},A_{\mathrm{HM}}\in\{0,1\}^{9\times 9}$ be the incidence matrices of \texttt{HNC-009-U} and \texttt{HNC-009-M}.
 \begin{enumerate}
-\item[(a)] Both are strict cubic and connected. Explicit integer similarity matrices satisfy $P_{\mathrm{HU}}P_{\mathrm{HU}}^\dagger=18I_9$, $P_{\mathrm{HM}}P_{\mathrm{HM}}^\dagger=126I_9$, and $B_i P_i = P_i J_{\mathrm{HNC}}$ for the common diagonal matrix $J_{\mathrm{HNC}}=\operatorname{diag}(0,0,1,1,3,3,3,7,9)$. Hence both Gram matrices share the identical characteristic polynomial
+\item[(a)] Both are strict cubic and connected. Explicit integer similarity matrices satisfy $P_{\mathrm{HU}}P_{\mathrm{HU}}^\dagger=18I_9$, $P_{\mathrm{HM}}P_{\mathrm{HM}}^\dagger=126I_9$, and $B_i P_i=P_i J_{\mathrm{HNC}}$, where
+\[
+J_{\mathrm{HNC}}=\operatorname{diag}(0,0,1,1,3,3,3,7,9).
+\]
+Hence both Gram matrices share the characteristic polynomial
 \[
 \det(zI-B_i)=z^2(z-1)^2(z-3)^3(z-7)(z-9)
 \]
-and identical power traces $\tr(B_{\mathrm{HU}}^k)=\tr(B_{\mathrm{HM}}^k)$ for every $k\in\N$. Explicit multipliers in $\mathrm{GL}_9(\Z)$ certify identical integer Smith normal form $\operatorname{diag}(1,1,1,1,1,1,1,0,0)$ and direct unimodular equivalence $L_{\mathrm{H}} A_{\mathrm{HU}} R_{\mathrm{H}}=A_{\mathrm{HM}}$.
-\item[(b)] \texttt{HNC-009-U} admits the exact balanced-ternary witness $(1,1,0,-1,0,0,1,1,0)^T\in\{-1,0,1\}^9$ over $\Z$ and has Boolean count $N(A_{\mathrm{HU}})=0$. \texttt{HNC-009-M} has Boolean count $N(A_{\mathrm{HM}})=3$, partitioning all nine variables across three disjoint exact covers:
+and every power trace $\tr(B_{\mathrm{HU}}^k)=\tr(B_{\mathrm{HM}}^k)$. Explicit unimodular multipliers in $\mathrm{GL}_9(\Z)$ certify Smith normal form $\operatorname{diag}(1,1,1,1,1,1,1,0,0)$ and direct equivalence $L_{\mathrm{H}} A_{\mathrm{HU}} R_{\mathrm{H}}=A_{\mathrm{HM}}$.
+\item[(b)] \texttt{HNC-009-U} admits the balanced-ternary witness $(1,1,0,-1,0,0,1,1,0)^T\in\{-1,0,1\}^9$ over $\Z$ and has Boolean count $N(A_{\mathrm{HU}})=0$. \texttt{HNC-009-M} has Boolean count $N(A_{\mathrm{HM}})=3$, partitioning all nine variables into three disjoint witnesses:
 \[
-(0,0,1,0,1,0,0,1,0)^T,\quad (0,1,0,1,0,0,1,0,0)^T,\quad (1,0,0,0,0,1,0,0,1)^T.
+(0,0,1,0,1,0,0,1,0)^T,\qquad (0,1,0,1,0,0,1,0,0)^T,\qquad (1,0,0,0,0,1,0,0,1)^T.
 \]
-The constructive automaton evaluates $\operatorname{frontierCount}(9,9,A)$ directly to $0,1,0,3$ on \texttt{PST-009-U}, \texttt{PST-009-S}, \texttt{HNC-009-U}, and \texttt{HNC-009-M}.
+The frontier automaton evaluates $\operatorname{frontierCount}(9,9,A)$ to $0,1,0,3$ on \texttt{PST-009-U}, \texttt{PST-009-S}, \texttt{HNC-009-U}, and \texttt{HNC-009-M}.
 \end{enumerate}
 \end{theorem}
 
-On minimum-cut variable orders, the active-window frontier peaks at $\max_k |Q_k|=4$ states on \texttt{PST-009-U}, \texttt{PST-009-S}, and \texttt{HNC-009-M} (a two-trit retained key, $\lceil\log_3 4\rceil=2$, $128\times$ smaller than the $2^9=512$ cube) and at $\max_k |Q_k|=2$ states (one bit) on \texttt{HNC-009-U}, verified across $2{,}000$ randomized independent clause and variable permutations ($500$ per instance) in \texttt{verify.py}.
+Along minimum-cut variable orders, the active-window frontier peaks at $\max_k |Q_k|=4$ states on \texttt{PST-009-U}, \texttt{PST-009-S}, and \texttt{HNC-009-M} (two trits, $\lceil\log_3 4\rceil=2$, against $2^9=512$ Boolean assignments) and at $\max_k |Q_k|=2$ states on \texttt{HNC-009-U}, replayed across $2{,}000$ random independent clause and variable permutations ($500$ per instance) in \texttt{verify.py}.
 
-\section{Formal and Executable Verification}
+\section{Formal and executable verification}
 
-The Lean~4.35.0 development in \texttt{lean/} compiles with zero \texttt{sorry} and zero custom axioms, auditing all $25$ theorem declarations across \texttt{Instances.lean}, \texttt{Contraction.lean}, and \texttt{Frontier.lean} on the standard axioms alone (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}); the complete axiom trace is archived in \texttt{evidence/lean\_axioms.txt}. The standalone exact-arithmetic Python verifier \texttt{verify.py} independently replays all Gram characteristic polynomials, Smith minors, balanced-ternary witnesses, $\F_3$ counts, six-clause minimality, frontier traces, and $2{,}000$ random permutations with zero errors (\texttt{evidence/verify\_receipt.txt}).
+The Lean~4.35.0 development in \texttt{lean/} builds with zero \texttt{sorry} and zero custom axioms, auditing all $25$ declarations of Table~\ref{tab:lean} on the standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) in \texttt{evidence/lean\_axioms.txt}. The exact-arithmetic script \texttt{verify.py} replays all polynomials, minors, witnesses, $\F_3$ counts, six-clause minimality, frontier traces, and $2{,}000$ permutations in \texttt{evidence/verify\_receipt.txt}. The native Blender generator \texttt{visual/build\_scene.py} verifies all exact algebraic identities in \texttt{visual/evidence.json} before rendering \texttt{figures/00-cover-4k.png}.
 
 {\small
-\begin{longtable}{@{}p{0.10\textwidth}p{0.62\textwidth}p{0.22\textwidth}@{}}
+\begin{longtable}{@{}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.62\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}@{}}
+\caption{Machine-checked Lean~4.35.0 declarations in \texttt{lean/SpectralTwins/}.}\label{tab:lean}\\
 \toprule
-Theorem & Lean 4.35.0 declarations (all axiom-audited in \texttt{AxiomCheck.lean}) & Module\\
+Theorem & Declarations (audited in \texttt{AxiomCheck.lean}) & Module\\
+\midrule
+\endfirsthead
+\toprule
+Theorem & Declarations (audited in \texttt{AxiomCheck.lean}) & Module\\
 \midrule
 \endhead
-S1 & \texttt{S1\_cubic\_regular}, \texttt{S1\_variable\_connected}, \texttt{S1\_gram\_traces\_and\_poly}, \texttt{S1\_smith\_unimodular\_U}, \texttt{S1\_smith\_unimodular\_S}, \texttt{S1\_unimodular\_bridge\_U\_to\_S} & \texttt{Instances.lean}\\
-S2 & \texttt{S2\_opposite\_boolean\_counts}, \texttt{S2\_summary\_insufficiency}, \texttt{S2\_pst\_spectral\_smith\_insufficiency} & \texttt{Instances.lean}\\
-S3 & \texttt{S3\_retained\_boundary\_iff}, \texttt{S3\_common\_spine\_transfer}, \texttt{S3\_monomial\_invariance} & \texttt{Contraction.lean}\\
-S4 & \texttt{S4\_balanced\_ternary\_witness\_AU}, \texttt{S4\_mod3\_counts\_equal}, \texttt{S4\_trit\_ceiling\_iff} & \texttt{Contraction.lean}\\
-S5 & \texttt{S5\_hydrostatic\_junction\_split}, \texttt{S5\_nullity\_one\_boolean\_iff}, \texttt{S5\_kernel\_generators\_U\_S} & \texttt{Contraction.lean}\\
-S6 & \texttt{S6\_tritCap\_contraction}, \texttt{S6\_tritCap\_accept\_iff}, \texttt{S6\_active\_window\_bound} & \texttt{Frontier.lean}\\
-S7 & \texttt{S7\_frontierCount\_eq\_exactOneCount}, \texttt{S7\_frontierCount\_perm\_invariant} & \texttt{Frontier.lean}\\
-S8 & \texttt{S8\_nullity\_two\_spectral\_smith\_twins}, \texttt{S8\_frontier\_resolves\_nullity\_one\_and\_two} & \texttt{Frontier.lean}\\
+S1 & \texttt{S1\_cubic\_regular},\allowbreak\ \texttt{S1\_variable\_connected},\allowbreak\ \texttt{S1\_gram\_traces\_and\_poly},\allowbreak\ \texttt{S1\_smith\_unimodular\_U},\allowbreak\ \texttt{S1\_smith\_unimodular\_S},\allowbreak\ \texttt{S1\_unimodular\_bridge\_U\_to\_S} & \texttt{Instances.lean}\\
+S2 & \texttt{S2\_opposite\_boolean\_counts},\allowbreak\ \texttt{S2\_summary\_insufficiency},\allowbreak\ \texttt{S2\_pst\_spectral\_smith\_insufficiency} & \texttt{Instances.lean}\\
+S3 & \texttt{S3\_retained\_boundary\_iff},\allowbreak\ \texttt{S3\_common\_spine\_transfer},\allowbreak\ \texttt{S3\_monomial\_invariance} & \texttt{Contraction.lean}\\
+S4 & \texttt{S4\_balanced\_ternary\_witness\_AU},\allowbreak\ \texttt{S4\_mod3\_counts\_equal},\allowbreak\ \texttt{S4\_trit\_ceiling\_iff} & \texttt{Contraction.lean}\\
+S5 & \texttt{S5\_hydrostatic\_junction\_split},\allowbreak\ \texttt{S5\_nullity\_one\_boolean\_iff},\allowbreak\ \texttt{S5\_kernel\_generators\_U\_S} & \texttt{Contraction.lean}\\
+S6 & \texttt{S6\_tritCap\_contraction},\allowbreak\ \texttt{S6\_tritCap\_accept\_iff},\allowbreak\ \texttt{S6\_active\_window\_bound} & \texttt{Frontier.lean}\\
+S7 & \texttt{S7\_frontierCount\_eq\_exactOneCount},\allowbreak\ \texttt{S7\_frontierCount\_perm\_invariant} & \texttt{Frontier.lean}\\
+S8 & \texttt{S8\_nullity\_two\_spectral\_smith\_twins},\allowbreak\ \texttt{S8\_frontier\_resolves\_nullity\_one\_and\_two} & \texttt{Frontier.lean}\\
 \bottomrule
 \end{longtable}
 }
