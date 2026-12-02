@@ -6,9 +6,9 @@ mathematical papers and lean 4 proofs by **🜘lmtlssss🜐**.
 ## aquarius♒︎lab
 
 [Aquarius: Exact Reading and Writing in a Closed Circulation](https://aquariuslab.org/)  
-29 November 2026 · Version 1.7.0 · Concept DOI: [10.5281/zenodo.24620018](https://doi.org/10.5281/zenodo.24620018) (v1.7.0: [10.5281/zenodo.24660792](https://doi.org/10.5281/zenodo.24660792))
+2 December 2026 · Version 1.8.0 · Concept DOI: [10.5281/zenodo.24620018](https://doi.org/10.5281/zenodo.24620018) (v1.8.0: [10.5281/zenodo.24756098](https://doi.org/10.5281/zenodo.24756098))
 
-Unifies eleven papers from this archive into one closed-circulation architecture (Theorems A0 to A19): exact state contraction, axisymmetric invariants, twelve-vessel ring coupling, three-channel junction logic, universal program networks, and reversible swaps. All 147 Lean 4.35.0 declarations across 18 files are machine-checked on standard axioms with zero sorry (proved).
+Unifies eleven papers from this archive into one closed-circulation architecture (Theorems A0 to A19): exact state contraction, axisymmetric invariants, twelve-vessel ring coupling, three-channel junction logic, universal program networks, and reversible swaps. All 148 Lean 4.35.0 declarations across 18 files are machine-checked on standard axioms with zero sorry (proved).
 
 ## spectral twins contraction
 
