@@ -8,7 +8,7 @@ mathematical papers and lean 4 proofs by **🜘lmtlssss🜐**.
 [Aquarius: Exact Reading and Writing in a Closed Circulation](https://aquariuslab.org/)  
 2 December 2026 · Version 1.8.0 · Concept DOI: [10.5281/zenodo.24620018](https://doi.org/10.5281/zenodo.24620018) (v1.8.0: [10.5281/zenodo.24756098](https://doi.org/10.5281/zenodo.24756098))
 
-Unifies eleven papers from this archive into one closed-circulation architecture (Theorems A0 to A19): exact state contraction, axisymmetric invariants, twelve-vessel ring coupling, three-channel junction logic, universal program networks, and reversible swaps. All 148 Lean 4.35.0 declarations across 18 files are machine-checked on standard axioms with zero sorry (proved).
+Unifies eleven papers from this archive into one boundary-locked reversible architecture (Theorems A0 to A19, including `A19_nested_boundary_erasure`): nesting erasure-free reversible computers inside one fixed boundary locks mandatory Landauer cost to the boundary cut while scaling interior computation across 15 orders of magnitude on stock GPUs today (`4.76e10 TOPS/W` CRT at flat `22.04 mJ` pass, `57.585` bits/particle, `405x` EPFL `twenty`) and to `23,400 TOPS/W` gross INT8 (`11.7M TOPS/W` gate-level, `6.7M x` Tesla T4) in 300 K monocrystalline sapphire simulation. All 148 Lean 4.35.0 declarations across 18 modules are machine-checked on standard axioms alone with zero sorry (proved).
 
 ## spectral twins contraction
 
