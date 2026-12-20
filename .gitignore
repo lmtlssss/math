@@ -3,4 +3,6 @@ __pycache__/
 *.log
 *.out
 *.toc
+build/
+.lake/
 mathematics/algebra/twelve-state-composition-tensor/paper.pdf

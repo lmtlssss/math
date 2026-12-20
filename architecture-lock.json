@@ -1,0 +1,37 @@
+{
+  "schema": "colony.architecture_lock.v1",
+  "repo": "lmtlssss/math",
+  "lean_spec": {
+    "require_lean_first": true,
+    "toolchain": "leanprover/lean4:v4.35.0",
+    "root": ".",
+    "required_files": [
+      "proofs/lean/reverse_uno.lean",
+      "mathematics/discrete-mathematics/spectral-twins-contraction/lean/SpectralTwins.lean",
+      "mathematics/discrete-mathematics/three-bit-cyclic-inversion/lean/LeanPapers.lean",
+      "mathematics/discrete-mathematics/unifier/lean/Unifier.lean",
+      "mathematics/discrete-mathematics/winding-and-mirrored/lean/Winding.lean"
+    ],
+    "required_theorems": [
+      "capped_impl_violates_full_domain",
+      "host_only_renderer_violates_faithfulness",
+      "fallback_runtime_violates_strip_ablation",
+      "involution_bijective",
+      "collapsing_distinguishable_states_violates_continuation"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "mandatory_native_symbols": [
+    "Solver",
+    "decode"
+  ],
+  "forbidden_patterns": [
+    "\\bforce(?:Js)?Fallback\\b",
+    "\\bcreateJsFallbackCore\\b",
+    "\\bjs-fallback\\b"
+  ]
+}
