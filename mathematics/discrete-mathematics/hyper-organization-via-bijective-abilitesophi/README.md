@@ -1,12 +1,18 @@
 # hyper-organization via bijective abilitesophi
 
-**🜘lmtlssss🜐 · 22 December 2026 · Version 1.0.1**
+**🜘lmtlssss🜐 · 22 December 2026 · Version 1.2.0**
 
-[Read at aquarius♒︎lab](https://research.aquariuslab.org/hyper-organization-via-bijective-abilitesophi/) · [Paper](https://zenodo.org/api/records/25532990/files/paper.pdf/content) · [DOI](https://doi.org/10.5281/zenodo.25532990) · [Release](https://github.com/lmtlssss/math/releases/tag/hyper-organization-via-bijective-abilitesophi-v1.0.1)
+[Read at aquarius♒︎lab](https://research.aquariuslab.org/hyper-organization-via-bijective-abilitesophi/) · [Paper](https://zenodo.org/api/records/25540219/files/paper.pdf/content) · [DOI](https://doi.org/10.5281/zenodo.25540219) · [Release](https://github.com/lmtlssss/math/releases/tag/hyper-organization-via-bijective-abilitesophi-v1.2.0)
 
-If you gave me all three shadows of the lights in either of these cubes I could draw you the same square three times. Tell me which point on one wall went with which point on the other and I can tell you which cube you gave me.
+I set one wire and toss a fair coin for each of the others. I can arrange the wires reversibly so that you can leave any one of them out and read independent fair coins on all the rest. One complete reading tells you which way I set the first wire. I ask how far a relation can travel in this sense, then how often I have to let you back into the machine to read a single number. For Shannon entropy I get two prices for the reading. One comes from a small share of the probability divided among many places. The other comes from moving the share itself. I get $\Theta(\sqrt{N/\varepsilon}+(\ln N)/\varepsilon)$ queries for an error of $\varepsilon$ bits on $N$ labels. The proof in Lean begins with a blank register and ends with the probability of reading the right interval.
 
 [![The four even and four odd vertices of a cube project onto the same square.](figures/00-cover-4k.png)](figures/00-cover-4k.png)
+
+## Theorem 4
+
+Write $R=\sqrt{N/\varepsilon}+(\ln N)/\varepsilon$. The formal proof gives $2^{-119}R\le Q\le240000004R$. I’ve left the constants in so that you can see where the two variables enter. You can change the number of labels, the accuracy and the dimension of the second register without changing either constant.
+
+[Abilitesophi.Plain.shannon](lean/JointPrice.lean) · [Lean 4.35.0](VERIFICATION.md) · [Audit](evidence/lean_axioms.txt)
 
 ## The experiment
 
@@ -17,5 +23,3 @@ At ten wires the two arrangements reach the far end in four layers and nine laye
 ## Reproduce
 
 Run `make verify` with Python 3.10 or later and `make lean` with Lean 4.35.0. Build the paper with `make paper` using XeLaTeX, Latin Modern and Noto Sans Symbols. Run `make plate` with Blender 5.3.1 to rebuild the separate plate.
-
-The manuscript gives the information bounds. The Lean files prove the transfer rule, the count on every partial observation and the converse from the edge sums. The Python run checks the cell weights against the formula throughout both journeys.

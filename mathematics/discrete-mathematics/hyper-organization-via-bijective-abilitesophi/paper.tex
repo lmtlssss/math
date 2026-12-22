@@ -6,7 +6,7 @@
 \setmonofont{lmmono10-regular.otf}[Scale=MatchLowercase]
 \newfontfamily\authorsymbol{Noto Sans Symbols}
 \usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,array}
-\usepackage{microtype}
+\usepackage{microtype,graphicx}
 \usepackage[hidelinks,unicode]{hyperref}
 \usepackage{titlesec}
 \titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.9em}{}
@@ -21,17 +21,15 @@
 
 
 \hypersetup{pdftitle={hyper-organization via bijective abilitesophi},
- pdfauthor={🜘lmtlssss🜐},pdfsubject={Reversible gates and the size of an observation},
+ pdfauthor={🜘lmtlssss🜐},pdfsubject={Reversibility and Shannon entropy estimation},
  pdfkeywords={entropy, parity, marginal distributions, reversible computation}}
 \title{\LARGE hyper-organization via bijective abilitesophi}
 \author{{\authorsymbol 🜘}\,lmtlssss\,{\authorsymbol 🜐}}
-\date{22 December 2026\\[3pt]\small Version 1.0.1\quad\textperiodcentered\quad
-\href{https://doi.org/10.5281/zenodo.25532990}{10.5281/zenodo.25532990}}
+\date{22 December 2026\\[3pt]\small Version 1.2.0\quad\textperiodcentered\quad \href{https://doi.org/10.5281/zenodo.25540219}{10.5281/zenodo.25540219}}
 \begin{document}
 \maketitle\thispagestyle{plain}
 \begin{abstract}
-Set one wire to whichever value you like and leave it there. Toss a fair coin independently for each of the others on every trial. I can wire a reversible machine so that you can read any selection of its outputs, leaving as little as one wire out, and obtain the exact distribution of independent fair coins. Give me one complete reading and I can tell you which way you set the first wire. I give a measure of how far a relation has travelled in this sense, a bound on how fast it can get there through reversible gates, and a construction that meets the bound. If every proper selection is uniform, the only remaining freedom is how much probability falls on even parity.
-
+I set one wire and toss a fair coin for each of the others. I can arrange the wires reversibly so that you can leave any one of them out and read independent fair coins on all the rest. One complete reading tells you which way I set the first wire. I ask how far a relation can travel in this sense, then how often I have to let you back into the machine to read a single number. For Shannon entropy I get two prices for the reading. One comes from a small share of the probability divided among many places. The other comes from moving the share itself. I get \(\Theta(\sqrt{N/\varepsilon}+(\ln N)/\varepsilon)\) queries for an error of \(\varepsilon\) bits on \(N\) labels. The proof in Lean begins with a blank register and ends with the probability of reading the right interval.
 \end{abstract}
 \section{The smoke}
 
@@ -44,6 +42,19 @@ If you look at the tip of a cigarette as soon as you take the flame away, the sm
 Where along that line did I decide to call it noise? I’d gone to the trouble of taking the wind out of my thought experiment and I’d left the heat in it. The cigarette supplies its own circulation. The rising air draws the air alongside it into the column and the little disturbances along its edge grow~\hyperlink{r2}{[2]}.
 
 Heraclitus takes the experiment considerably further. He turns the room, the cigarette and everything else in it into smoke and leaves you with the ability to tell one thing from another.
+
+\clearpage
+\vspace*{14mm}
+\noindent\includegraphics[width=\linewidth]{figures/00-cover-4k.png}
+
+\vspace{12mm}
+\begin{center}
+\begin{minipage}{0.86\linewidth}
+\small
+\noindent I’ve put a word of my own at the end of the title. \emph{Abilitesophi} is faux Latin. I put \emph{ability} beside \emph{sophia}, wisdom, and left the join in the word. I mean the ability to know a thing by putting together the particulars by which it can be known. \emph{Bijective} qualifies the passage. I can go back, particular for particular. \emph{Via} tells you how the organization came about. \emph{Hyper} tells you where to look for it. You have to take more of the particulars together. In §3 I say exactly how many, and what has to hold at every smaller reading.
+
+\end{minipage}
+\end{center}
 
 \clearpage
 \section{The man who stays in the cave}
@@ -77,7 +88,7 @@ Let \(X\) be a random word in \(\{0,1\}^n\), with \(n\geq1\). An observation of 
 
 \[ d_X(S)=|S|-H(X_S),\qquad D_k(X)=\max_{|S|=k} d_X(S). \]
 
-Put \(D_0=0\) and \(\Delta=D_n=n-H(X)\). A fair independent collection reads zero on this scale. A wire held at zero reads one. Adding one wire increases the deficit by one minus its conditional entropy. Extending a maximizing set, then deleting one wire from a maximizing set of the next size, gives
+Put \(D_0=0\) and \(\Delta=D_n=n-H(X)\). A fair independent collection reads zero on this scale. A wire held at zero reads one. Adding one wire splits each old address into at most two. The entropy gain lies between zero and one bit. Extending a maximizing set, then deleting one wire from a maximizing set of the next size, gives
 
 \[ 0\leq D_{k+1}-D_k\leq1. \]
 
@@ -87,7 +98,7 @@ A permutation \(F\) of the words carries each probability to another address. Co
 
 \[ D_k(Y)\leq D_k(X)\quad(0\leq k\leq n) \]
 
-with a strict inequality somewhere. I specify the observer by saying which individual coordinates it can read and how many it can hold together. Here all choices of a given size are available. A permutation of wire names leaves the profile alone. A change of what a wire reads can change the entire profile.
+with a strict inequality somewhere. I specify the observer by saying which individual coordinates it can read and how many it can hold together. Here all choices of a given size are available. A permutation of wire names leaves the profile alone. A change of what a wire reads can move the profile between its two fixed ends.
 
 For \(0<q\leq\Delta\), let \(r_X(q)\) be the fewest coordinates that exhibit a deficit of at least \(q\) bits. For \(\Delta>0\) define the mean number of coordinates by
 
@@ -114,9 +125,9 @@ The same bounds hold with \(A\) in place of \(r(q)\) whenever \(\Delta>0\).
 
 Give every output word equal weight for a moment. Every input word then has equal weight as well. Each of the \(2^k\) readings at the entrance therefore has exactly \(2^{|T|-k}\) preimages on \(T\). This is a count of wires and addresses. It holds for the same readout when the actual preparation is put back.
 
-\[ H(Y_T)=H(X_S)+H(Y_T\mid X_S)\leq H(X_S)+|T|-k. \]
+\[ H(Y_T)-H(X_S)\leq \log_2 2^{|T|-k}=|T|-k. \]
 
-Rearrange and extend \(T\) to size \(u(k)\). Run the proof from the other end for the second inequality. Substitute \(k=r_X(q)\), interchange the ends, and integrate over \(q\) to obtain the last assertions.\nobreak\hfill\(\square\)
+The most entropy I can gain within any one of those groups comes from sharing its mass equally. Rearrange and extend \(T\) to size \(u(k)\). Run the proof from the other end for the second inequality. Substitute \(k=r_X(q)\), then interchange the ends. For the mean, group the terms of its sum into blocks of \(b^t\) consecutive places. In block \(k\), starting at \(kb^t\), each term \(\Delta-D_j(Y)\) is at most \(\Delta-D_k(X)\). Count the places past the end as zero. Sum and run the calculation backwards.\nobreak\hfill\(\square\)
 
 Now if I ask you how much has to come across the boundary to tell me which way I set the switch, it’s one bit. If I ask you how many wires you had to bring together on the other side of that boundary to tell me, it can be every wire in the machine.
 
@@ -131,7 +142,7 @@ The preparation is the case \(M=\{1\}\). Number the wires from one. The original
 
 \textbf{Theorem 2 (attainment).} For \(p\ne 1/2\), every threshold \(0<q\leq\Delta=1-h_2(p)\) has \(r(q)=A=m\) under \(P_M\). With unrestricted connections the minimum depth to reach a support of size \(m\) from the first wire is \(\lceil\log_b m\rceil\), where the final set may be chosen to contain the first wire.
 
-\textbf{Proof.} Sum out any marked coordinate and the two signs cancel. Any observation missing that coordinate is exactly uniform. On a set of \(k\) wires containing \(M\), one can replace a marked wire by the parity and keep the other \(k-1\) wires. This permutation leaves \(k-1\) independent fair bits and the original biased bit, independent of them. Hence
+\textbf{Proof.} Sum out any marked coordinate and the two signs cancel. Any observation missing that coordinate is exactly uniform. Keep all the marks and every completion of a reading has the same mass as every other completion of it. The omitted wires therefore contribute their full entropy. Pair each complete word with the one obtained by flipping a particular mark. Every pair divides its mass in the proportions \(1-p,p\), and the pairs all have equal mass. Hence
 
 \[ D_k(P_M)=\begin{cases}0 & k<m,\\ 1-h_2(p) & m\leq k\leq n.\end{cases} \]
 
@@ -158,7 +169,7 @@ We can also put an error on the drawings. Let \(U\) denote the uniform law, \(R_
 
 \[ \|P-P^*\|_{\rm TV}\leq\sum_i\delta_i. \]
 
-Indeed, \(B_i(P-U)\) has norm \(\delta_i\), and \(I-B_i=(I-R_i)/2\) contracts this norm. Expanding \(\prod_i(I-B_i)\) averages all flips with alternating signs, so its value on \(P-U\) is \(P^*-U\). Telescope the difference between the identity and the product, bounding each term by \(\delta_i\). This bound is useful when the errors summed over the walls are small.
+Indeed, \(B_i(P-U)\) has norm \(\delta_i\), and \(I-B_i=(I-R_i)/2\) contracts this norm. After applying \(I-B_i\) the result changes sign under flip \(i\). These operations commute. After the last one we have a multiple of the parity sign, since any word can be reached by flips. Each operation preserves the signed sum against parity. That fixes the multiple and gives \(P^*-U\). Telescope the difference between the identity and the product, bounding each term by \(\delta_i\). This bound is useful when the errors summed over the walls are small.
 
 \clearpage
 \section{What a bit carries}
@@ -181,7 +192,7 @@ Let each of the \(m\) marked wires be read incorrectly, independently of the sta
 
 In the second experiment compute the parity exactly and expose the one answer wire to the same error rate. For the first experiment, averaging \(P_M\) over the independent flips multiplies its parity coefficient by the product of the mean signs. In the first, the observed deficit is \(1-h_2((1-\alpha_{\rm wires})/2)\). In either experiment every error probability is a property of the readout. The distribution inside the machine is the same.
 
-I can leave the machine alone and move the point at which I put the instrument in it. For \(0<\varepsilon<1/2\) and \(\alpha\ne0\), the readings separate as the relation spreads. This gives a way of testing where the loss of contrast entered the experiment.
+I can leave the machine alone and move the point at which I put the instrument in it. For \(0<\varepsilon<1/2\) and \(\alpha\ne0\), the readings separate as soon as \(m>1\). That gives me a way to tell where I lost the contrast.
 
 \clearpage
 \section{The return}
@@ -190,7 +201,7 @@ At ten wires the two arrangements give the following successive sizes of the set
 
 \[ \begin{aligned} &1,\ 2,\ 4,\ 8,\ 10,\ 8,\ 4,\ 2,\ 1\\ &1,\ 2,\ 3,\ 4,\ 5,\ 6,\ 7,\ 8,\ 9,\ 10,\ 9,\ 8,\ 7,\ 6,\ 5,\ 4,\ 3,\ 2,\ 1. \end{aligned} \]
 
-The attached calculation takes every input word for widths 1 through 10, with the first wire prepared at \(p=0,1/4,1/2\). It counts the mass at every address of every marginal after each step, including the empty selection. For \(p=1/2\) the marked set still travels through the machine and every deficit is zero. The marks specify a readout. The preparation determines whether there is anything for that readout to distinguish.
+I took every input word for widths 1 through 10, with the first wire prepared at \(p=0,1/4,1/2\). After each step I counted the mass at every address of every marginal, right down to the empty selection. For \(p=1/2\) the marked set still travels through the machine and every deficit is zero. The marks specify a readout. The preparation determines whether there is anything for that readout to distinguish.
 
 \begin{center}\begin{tabular}{@{}lr@{}}\toprule
 Snapshots & 160\\
@@ -199,7 +210,7 @@ Weighted marginal laws & 156,420\\
 Individual cell weights compared & 7,114,572\\
 \bottomrule\end{tabular}\end{center}
 
-The Python calculation uses integer weights. All comparisons agreed. In the accompanying Lean 4.35.0 development, 16 theorems check the algebra of the transfer, cancellation over arbitrary missing coordinates and the converse from the edge sums. The entropy inequalities and circuit depth argument are proved here on paper.
+The Python calculation uses integer weights. All comparisons agreed. Lean 4.35.0 checks the schedules, the return of each word and the six counts in the receipt. It proves the profile and depth results for arbitrary widths.
 
 \subsection*{Time at the wire}
 
@@ -208,17 +219,294 @@ In \emph{aquarius} I followed the water round a closed circulation and asked wha
 The same width occurs on both journeys. If you gave me a photograph of the machine halfway up that line and another one halfway back, I couldn’t put the two photographs in order by reading the width. The parameter here counts layers of a reversible circuit. A laboratory clock measures elapsed time along its own path. Converting one reading into the other requires a physical model for a gate.
 
 \clearpage
+\section{The fourth corner}
+
+Give the man in the cave the six edges of his tetrahedron. I’ll let him put an arrow on each of them and write a number beside it. At the tail of each arrow he adds the number. At the head he takes it away.
+
+There’s a question I can answer about the fourth corner without seeing any of the arrows. Tell me what happened at the other three.
+
+Write \(d_{ij}\) for the number on the arrow from \(i\) to \(j\), in the order \(x,y,z,w\). One turn in the four-coordinate circulation in \emph{pulsar} \hyperlink{r16}{[16]} has the following form.
+
+\[ \begin{aligned}
+\Delta x&= d_{xy}+d_{xz}+d_{xw}, &\Delta y&=-d_{xy}+d_{yz}+d_{yw},\\
+\Delta z&=-d_{xz}-d_{yz}+d_{zw}, &\Delta w&=-d_{xw}-d_{yw}-d_{zw}.
+\end{aligned} \]
+
+The sum of the four changes is zero. If the words wrap round, read the equality in the corresponding residue class. Turn an equal amount round a triangle and every corner stays where it was. Over the reals the three arrows ending at \(w\) already span the hyperplane of zero sum. The three independent triangles through \(w\) account for everything the four readings leave out.
+
+I can put another tetrahedron at every corner and repeat the construction. Sum over all the descendants of one corner. Every internal arrow occurs twice with opposite signs. Only the arrows crossing the cut survive. This works at every finite depth. The particular return in \emph{pulsar} keeps a record of each turn and reads the records backwards \hyperlink{r16}{[16]}.
+
+I think about the figure the smoke would make in a standing wave. Mark a node on the glass. How much went past that mark in one direction and came back the other way while I was looking at the figure?
+
+I can give you the balance at the glass in one number. How many times did I have to look inside to get it?
+
+\clearpage
+\section{The price of a reading}
+
+Let the instrument be a unitary \(U\) on a finite space of known dimensions. On a specified blank it prepares
+
+\[ U|0\rangle=\sum_{i=1}^N\sqrt{p_i}\,|i\rangle|\psi_i\rangle . \]
+
+The auxiliary states on the support are orthonormal. The choice of these states and the action of \(U\) on every other input belong to the maker of the instrument. I charge one query for \(U\) or \(U^\dagger\). I allow a finite workspace of any size and arbitrary fixed gates between queries. A final measurement in a fixed basis associates a real reading with each outcome. I count the queries. Let \(Q(N,\varepsilon)\) be the least worst-case number sufficient to return Shannon entropy within \(\varepsilon\) bits with probability at least \(2/3\), uniformly over instruments. I take the worst case over all positive auxiliary dimensions \(d\). The circuit may depend on \(d\). The upper bound holds in each dimension and the lower bound already holds at \(d=N\). I use nats inside the calculation, \(S(P)=-\sum_i p_i\ln p_i\), \(0\ln0=0\), and put \(\eta=\varepsilon\ln2\).
+
+\textbf{Theorem 4.} For \(N\ge2\) and \(0<\varepsilon\le1/32\), the least worst-case cost satisfies
+
+\[ \boxed{\displaystyle Q(N,\varepsilon)=\Theta\!\left(\sqrt{\frac{N}{\varepsilon}}+\frac{\ln N}{\varepsilon}\right).} \]
+
+Write \(R=\sqrt{N/\varepsilon}+(\ln N)/\varepsilon\). The formal proof gives \(2^{-119}R\le Q\le240000004R\). I’ve left the constants in so that you can see where the two variables enter. You can change the number of labels, the accuracy and the dimension of the second register without changing either constant.
+
+At \(\varepsilon=(\ln N)^2/N\) the two terms agree. Ask for another place of accuracy deep on the small-error side and it is the movement of a single mass that sets the price.
+
+Li and Wu \hyperlink{r17}{[17]} give an early upper bound. Bun, Kothari and Thaler \hyperlink{r18}{[18]} already bring the constant-error lower exponent to one half up to logarithmic factors. Chen, Wang and Zhang \hyperlink{r19}{[19, Theorem 2.6]} give a lower bound of order \(\sqrt{N/(\varepsilon\ln N)}+(\ln N)/\varepsilon\). For the upper bound compare the multilevel estimator in \hyperlink{r20}{[20]}. The issue here is the simultaneous dependence on the two variables.
+
+Shin and Jeong \hyperlink{r21}{[21, Theorem 6]} state a larger lower bound. Their equation (40) charges for recovering a row weight. I give a direct check on that step in §19. The argument below uses neither that composition step nor a promise on the smallest nonzero probability.
+
+\clearpage
+\section{A frequency I can leave out}
+
+Put \(p_i=\sin^2\theta_i\), \(0\le\theta_i\le\pi/2\). There’s a little surprise in the sound of this instrument. Its first frequency is already paid for.
+
+\[ S(P)=\ln4-\frac32+
+\sum_{m=2}^\infty\frac{2}{m(m^2-1)}\sum_i\sin^2(m\theta_i). \]
+
+Put \(w_m=2/(m(m^2-1))\) for \(m\ge2\). It’s a second difference, \(1/(m-1)-2/m+1/(m+1)\). Take the three corresponding tails of the power series of the logarithm. Inside the unit disk they give
+
+\[ z\sum_{m=2}^\infty w_m z^m
+  =(z-1)^2[-\log(1-z)]-z+\tfrac32 z^2 . \]
+
+The weights sum to \(1/2\), so the series on the left is continuous all the way out to the circle. Put \(z=e^{2\mathrm i\theta}\) and \(p=\sin^2\theta>0\). Divide by \(z\) and take real parts. Since \((z-1)^2/z=-4p\) and \(|1-z|^2=4p\), we get
+
+\[ \sum_{m=2}^\infty w_m\cos(2m\theta)
+ =2p(\ln4+\ln p)+\tfrac12-3p . \]
+
+Now use \(\cos(2m\theta)=1-2\sin^2(m\theta)\). At zero angle both the entropy contribution and every squared sine vanish. Sum over the labels and use \(\sum_i\sin^2\theta_i=1\).
+
+The weights are positive. Each inner sum is at most \(\min(N,m^2)\), since \(|\sin(m\theta)|\le m|\sin\theta|\). Cutting after \(M\ge1\) leaves at most
+
+\[ N\sum_{m>M}\left(\frac1{m(m-1)}-\frac1{m(m+1)}\right)=\frac{N}{M(M+1)}. \]
+
+This is a bound on what I leave out. To charge for what I keep, I have to specify how I read it. The next construction does the accounting for the whole reading at once. It is independent of this series.
+
+\clearpage
+\section{An instrument I can give back}
+
+Work first with a finite list of instruments. Replace each by \(O=U\otimes U^\dagger\), and write \(X=O_X|0\rangle\), retaining the instrument index even when two columns coincide. The label on the first register has the required law. If \(W\) exchanges the registers, then \((U\otimes I)W(U^\dagger\otimes I)W=O\). Control the two exchanges to obtain the identity on the idle branch. Conjugate by another pair of controlled exchanges to obtain \(O^\dagger\) on a selected branch. Thus a simultaneous choice between \(I,O,O^\dagger\) costs two queries.
+
+I use the relative Gram construction \hyperlink{r23}{[23, 24]}. Take inner products linear in their second argument. A witness of cost \(D\) for a matrix \(R\) consists of vectors satisfying
+
+\[ R_{XY}=\langle u_X,((O_X-O_Y)\otimes I)v_Y\rangle,\qquad
+\tfrac12(\|u_X\|^2+\|v_X\|^2)\le D . \]
+
+If the two norms are bounded by \(d>0\) and one, divide the first vector by \(\sqrt d\) and multiply the second by \(\sqrt d\). This costs at most \(d\). Direct sums add costs. Multiplying the vectors by unit phases supplies their relative phase in the matrix entry at the same cost. One can absorb an adjoint difference by the identity \(O_X^\dagger-O_Y^\dagger=-O_X^\dagger(O_X-O_Y)O_Y^\dagger\).
+
+Suppose \(R_{XY}=1-\langle t_X,t_Y\rangle\) for unit targets. Suppress the identity factor and set
+
+\[ w_X=\tfrac12(O_X^\dagger u_X+v_X,\ u_X-O_Xv_X),\qquad
+A_X=O_X\oplus O_X^\dagger . \]
+
+Expansion gives \(\|w_X\|^2\le D\) and \(\langle w_X,w_Y\rangle-\langle A_Xw_X,A_Yw_Y\rangle=(R_{XY}+\overline{R_{YX}})/2=R_{XY}\). Thus a single unitary sends \(s\oplus A_Xw_X\) to \(t_X\oplus w_X\) for every \(X\), where \(s\) is a fixed unit vector. The two lists have the same Gram matrix. Map their spans by linearity and complete orthonormal bases.
+
+Put \(T\) equal components \(s/\sqrt T\) in a direct sum. Pass one shared auxiliary component through the \(T\) turns. If I supplied \(w_X/\sqrt T\), each turn would give it back. Supply zero. Unitarity preserves the initial discrepancy. Dropping the ideal auxiliary component at the end costs the same again. The error in norm is at most \(2\sqrt{D/T}\). Choose \(T=\lceil5000D\rceil+1\). I keep the components separate and apply the same inverse Fourier transform to each of them. I give the auxiliary component a reading of zero.
+
+\clearpage
+\section{Putting a distance on the reading}
+
+At one label let \(x=\|X_i\|\), \(y=\|Y_i\|\), \(a=x^2\) and \(b=y^2\). Attach to the length \(x\) three real vectors in \(L^2(0,\infty)\).
+
+\[ \phi_x(s)=\frac{a}{a+s},\qquad u_x(s)=\frac{x}{a+s},\qquad
+v_x(s)=-\frac{2x^3}{(a+s)^2}. \]
+
+Their squared lengths for \(x>0\) are \(a,1,4/3\), respectively, by integration of powers of \(a+s\). At zero all three are zero. For \(a,b>0\) put
+
+\[ J(a,b)=\int_0^\infty\frac{ds}{(a+s)(b+s)}
+=\frac{\ln a-\ln b}{a-b},\qquad J(a,a)=1/a . \]
+
+The overlap is \(abJ\), understood as zero on the axes. Write
+
+\[ g=a+b-2abJ=\|\phi_x-\phi_y\|^2,\quad
+L=\frac{a\ln a-b\ln b}{a-b},\quad B=\frac{g}{a-b}. \]
+
+On the positive diagonal take \(L=1+\ln a\) and \(B=0\). At the origin take \(B=0\), \(L=1\) by convention. The value there always carries a zero factor. Read \(x\ln a\) as zero at \(x=0\).
+
+Here is the reason for choosing this particular curve.
+
+\[ \begin{aligned}
+ xL&=x(1+\ln a)+\langle u_x,\phi_y-\phi_x\rangle,\\
+ xB&=\langle v_x,\phi_y-\phi_x\rangle .
+\end{aligned} \]
+
+Indeed \(\langle u_x,\phi_y\rangle=xbJ\). For the second line the integral of \(1/((a+s)^2(b+s))\) is \((J-1/a)/(a-b)\) off the positive diagonal, by subtraction. Multiply by \(-2x^3b\), then subtract \(\langle v_x,\phi_x\rangle=-x\). This gives \(xg/(a-b)\). Equal arguments give zero differences. When \(y=0<x\), the two left sides reduce to \(x\ln a\) and \(x\). When \(x=0\) both identities vanish.
+
+The two coefficients behave differently when I exchange the readings. \(L\) keeps its sign. \(B\) changes sign.
+
+\clearpage
+\section{Where the maker’s choice goes}
+
+Take \(z_X=\bigoplus_i\phi_{x_i}\), \(d^2=\|z_X-z_Y\|^2=\sum_i g_i\). For \(r>0\) let \(G_r(X,Y)=e^{-rd^2/2}\). Choose real unit vectors \(E_X\) with Gram matrix \(G_r\), and tangents \(T_X(h)\) satisfying
+
+\[ \langle T_X(h),E_Y\rangle=G_r\langle h,z_Y-z_X\rangle,\qquad
+\|T_X(h)\|^2=\|h\|^2/r . \]
+
+For a finite list of points \(x\), the matrix with entries \(e^{\langle x,y\rangle}\) is positive semidefinite. Take the entrywise \(n\)th power of \(1+\langle x,y\rangle/n\) and pass to the limit. Write \(V_x\) for vectors with this Gram matrix. Include \(x+th\) in the list and form \(aV_x+(V_{x+th}-V_x)/t\). The Gram matrix of these combinations stays positive semidefinite as \(t\) tends to zero. Its limiting entry against the combination at \(y\) with parameters \(b,k\) is
+
+\[ e^{\langle x,y\rangle}\big[(a+\langle h,y\rangle)(b+\langle x,k\rangle)+\langle h,k\rangle\big]. \]
+
+Use \(x=\sqrt r\,z_X\) and multiply each combination by \(e^{-\|x\|^2/2}\). Take \(a=1,h=0\) for the base vector. For a tangent in direction \(u\), take \(h=u/\sqrt r\) and \(a=-\langle h,x\rangle\). Factoring the limiting matrix gives the required finite family.
+
+Write \(e_{Xi}=X_i/x_i\), zero on an empty label. Insert \(u_{x_i}\) in coordinate \(i\) of the direct sum and call it \(u_{x_i}^{[i]}\). Pair the following two vectors across \(O_X-O_Y\).
+
+\[ \sum_i e_{Xi}\otimes
+ \big[x_i(1+\ln a_i)E_X+T_X(u_{x_i}^{[i]})\big],
+ \qquad |0\rangle\otimes E_Y . \]
+
+With \(c_i=\langle X_i,Y_i\rangle\) the answer is \(G_r\sum_i L_i(a_i-c_i)\) by §13. Put the sum on the right at \(Y\), the blank on the left at \(X\), and use \(O_X^\dagger-O_Y^\dagger\). This gives \(G_r\sum_i L_i(c_i-b_i)\). The maker can choose the complex overlaps. Adding the two readings cancels every overlap and leaves \(G_r(S_Y-S_X)\).
+
+Replace the square bracket by \(T_X(v_{x_i}^{[i]})\). Subtract the exchanged term this time. Antisymmetry gives \(G_r\sum_i B_i(a_i-b_i)=G_rd^2\).
+
+The costs are at most \(2\sqrt{L_*^2+N/r}\) and \(2\sqrt{4N/(3r)}\), respectively. Distinct labels are orthogonal and each tangent is orthogonal to its own base vector. Put \(L_*^2=2(1+\ln N)^2+8\). For each law, \(\sum_{p_i>0}p_i(1+\ln p_i)^2\le L_*^2\). For \(p_i\ge1/N\) bound the absolute factor by \(1+\ln N\). Below that point split off \(\ln(Np_i)\), use \((s+t)^2\le2s^2+2t^2\) and \(w\ln^2 w\le4\) on \(0<w\le1\).
+
+\clearpage
+\section{The dial}
+
+Put \(A=4\ln N\). Let \(M\) be the least multiple of four at least \(40A/\eta\), and \(\tau=2\pi M/A\). Give the instrument one hand, on a circle four times as long as the range of possible readings. The target and its Gram matrix are
+
+\[ t_X=\frac1{\sqrt M}\sum_{j=0}^{M-1}e^{2\pi\mathrm{i}jS_X/A}|j\rangle,\qquad
+ F_{XY}=\langle t_X,t_Y\rangle . \]
+
+All products below are entrywise. Bring the auxiliary reading in, turn the hand, take the auxiliary reading out.
+
+\[ 1-F=(1-G_\tau)+G_\tau(1-F)+F(G_\tau-1). \]
+
+For the first term integrate \(G_rd^2/2\) from zero to \(\tau\). The third term has the same cost. In the middle term average the integrals of \(-\mathrm{i}G_\tau(S_Y-S_X)e^{\mathrm{i}r(S_Y-S_X)}\) from zero to \(2\pi j/A\). The phase factor is itself a unit Gram matrix. Allowing slack in the first and last terms gives
+
+\[ D_0\le4\int_0^\tau\sqrt{\frac{4N}{3r}}\,dr+
+ 2\tau\sqrt{L_*^2+N/\tau}
+ \le18\sqrt{N\tau}+16\tau\ln N . \]
+
+There’s a small question of existence here. I want a finite machine at the end of the integration. Put the pairs \((R,D)\) admitting finite witnesses in a cone. Addition and positive scaling keep us in it. Integrate the matrix and the cost together. The entries are continuous and the singular cost is integrable. The pair we get belongs to the closure of the cone.
+
+Choose a pair \((P,d)\) in its relative interior. Add a positive multiple \(c(P,d)\) to the limiting pair. The open segment property of the relative interior puts the sum in the cone. Add \(c(-P,d)\), changing the sign of one witness. The extra matrix cancels exactly. The extra cost is \(2cd\), which I can make as small as I please. I allow one unit for each of the three terms above. Thus I can use \(18\sqrt{N\tau}+16\tau\ln N+3\) for the cost in §12.
+
+\clearpage
+\subsection*{What the instrument reads}
+
+After an inverse Fourier transform of the ideal target, a bin at circular distance \(b>0\) from \(MS_X/A\) has probability at most \(1/(4b^2)\), by the geometric sum and \(\sin(\pi b/M)\ge2b/M\). Sum the two tails by bounding \(1/j^2\) by \(1/(j-1)-1/j\). At distance at least ten the mass is at most \(1/18\). Project to the nearest point of the allowed arc. The error on the remaining bins is at most \(20A/M\le\eta\).
+
+For each fixed dimension take a finite net of unitaries on the doubled register. The query count from §12 is uniform. Replacing one unitary by another at operator distance \(\delta\) changes the mean of the output blocks, before the normalization by \(1/\sqrt T\), by at most \(T\delta\). Telescope the calls and apply Cauchy’s inequality to the mean. The target is uniformly continuous on the compact set. Choose the net so the two errors together are at most \(0.03\). Conversion brings the total to at most \(0.06\).
+
+I used the mean to do the arithmetic. What I actually read is a bin on one of the blocks. At every bin the mean of the squared absolute amplitudes is at least the squared absolute amplitude of their mean. The ideal mass on the good bins can fall by at most \(0.12\) in the latter calculation. That leaves more than \(2/3\) for the reading. The circuit allows one last idle turn for the Fourier transform. Its \(T+1\) turns cost \(2(T+1)\) ordinary calls. Since \(\tau\le88\pi/\eta\), this gives the upper estimate.
+
+\clearpage
+\section{Two preparations of the same shadows}
+
+Now I want two machines that answer every low-order question alike. I want their entropies a full interval apart.
+
+Set \(n=N-1\). Take \(n\ge2^{224}\), \(a=1/n\), \(m=\lfloor\sqrt n/2^{35}\rfloor\) and \(K=2^{30}m\). I’ll return to the smaller alphabets in §19. On the \(8n\) equally spaced angles starting at zero let \(F_j\) have density \(j^{-1}|\sum_{\ell=0}^{j-1}e^{\mathrm{i}\ell\theta}|^2\) relative to the uniform law. Use
+
+\[ \nu_0=(\delta_0+F_m)/2,\qquad \nu_1=F_{2m},\qquad
+z=a+(1-\cos\theta)/4 . \]
+
+At integer frequency \(k\) the cosine moment of \(F_j\) is \((1-d_k/j)_+\), where \(d_k\) is the distance to the nearest multiple of \(8n\). Expand the square. A pair survives the grid average exactly when the difference cancels the frequency modulo \(8n\). There are \((j-d_k)_+\) such pairs for \(j=m,2m\). At zero this gives normalization. The moment of \(\nu_0\) less that of \(\nu_1\) is nonnegative everywhere, zero through \(m\), and \(1/2\) for \(2m\le k<K\).
+
+Given \(z\), retain \(Z=z\) with probability \(a/z\), otherwise put \(Z=0\). This change of measure follows the idea in \hyperlink{r25}{[25]}. For \(j\ge1\), \(\mathbb E Z^j=a\mathbb E_\nu z^{j-1}\). Thus both laws agree through degree \(m+1\), have mean \(a\) and second moment \(a(a+1/(8m))\).
+
+Use \(n-1\) independent draws under one law. Cut off a fraction \(Z_j\) of what remains at step \(j\) and give the last label the entire residue.
+
+\[ P_j=Z_j\prod_{\ell<j}(1-Z_\ell)\quad(j<n),\qquad
+ P_n=\prod_{\ell<n}(1-Z_\ell). \]
+
+Every monomial in \(P\) of total degree at most \(m+1\) has degree at most \(m+1\) in each draw separately. Independence gives equal expectations. The last cut makes the sum exactly one on every trial.
+
+\clearpage
+\section{The part on which they disagree}
+
+Let \(h\) denote binary entropy in nats. Let \(S_j\) be the entropy of the normalized remainder just before cut \(j\), with \(S_n=0\). The identity \(S_j=h(Z_j)+(1-Z_j)S_{j+1}\) gives
+
+\[ \mathbb E S_1=\big(1-(1-a)^{n-1}\big)\mathbb E_\nu[h(z)/z]. \]
+
+For \(0<z<1\), the difference between \(h(z)/z\) and \(-\ln z\) lies between zero and one. Choose \(0<q<1\) with \((1-q)^2=8qa\). Factoring \(z=|1-qe^{\mathrm{i}\theta}|^2/(8q)\) gives the absolutely convergent expansion
+
+\[ -\ln z=\ln(8q)+2\sum_{k=1}^\infty q^k\cos(k\theta)/k . \]
+
+Keep the frequencies \(2m\le k<K\). Each omitted term contributes a nonnegative amount to the difference of expectations. Since \(512K^2a\le1\), we have \(k(1-q)\le1/8\) on this band and \(q^k\ge7/8\). Hence
+
+\[ \mathbb E_{\nu_0}[-\ln z]-\mathbb E_{\nu_1}[-\ln z]
+ \ \ge\ \frac78\sum_{k=2m}^{K-1}\frac1k
+ \ \ge\ \frac78\ln\frac{K}{2m}\ \ge\ 12 . \]
+
+Allow one nat for the difference between the two functions. The multiplier \(1-(1-a)^{n-1}\) is at least \(1/2\). The two mean entropies therefore differ by more than five nats.
+
+A difference in the means would do very little for me if I had to go through a hundred machines to meet the one responsible for it. Put \(B_n=1+\ln n\). On the support \(0\le h(Z)\le B_n Z\), so the recursion gives \(0\le\mathbb E S_j\le B_n\). Centre the calculation at \(u=\mathbb E S_{j+1}\). The conditional mean of \(S_j-u\) at a fixed cut is \(h(Z_j)-Z_j u\), whose absolute value is at most \(B_n Z_j\). The remaining centred term is \((1-Z_j)(S_{j+1}-u)\). Independence makes the cross term vanish. We get
+
+\[ \operatorname{Var}S_j\le B_n^2\mathbb E Z_j^2+\operatorname{Var}S_{j+1}. \]
+
+Thus \(\operatorname{Var}S_1\le(n-1)B_n^2 a(a+1/(8m))\le1/16\). For the last step use \(B_n^2\le81n^{1/4}\), \(m\ge\sqrt n/2^{36}\) and \(n^{1/4}\ge2^{56}\). Under either law the probability of a deviation of at least one nat is at most \(1/16\).
+
+\clearpage
+\section{The small share}
+
+Add a label of mass \(1-\varepsilon\) and assign the others \(\varepsilon P\). The new entropy is \(h(\varepsilon)+\varepsilon S_1\). Mark a point two nats above the smaller mean in §17 and carry it across by the same affine change. Outside the exceptional sets of probability at most \(1/16\), the distance from that mark exceeds the allowed error \(\eta=\varepsilon\ln2\). The larger side accepts with probability at least \((15/16)(2/3)\). The smaller side accepts with probability at most \((15/16)(1/3)+1/16\). The gap is at least \(1/4\).
+
+Give each old label an independent fair sign \(\sigma_i\). In the plane of the new blank and \(v=\sum_i\sigma_i\sqrt{P_i}|i,i\rangle\), rotate the blank towards \(v\) with sine \(\sqrt\varepsilon\) and cosine \(b=\sqrt{1-\varepsilon}\). Act identically on its orthogonal complement. This is a legal purification. The perturbation from identity is
+
+\[ (b-1)(|0\rangle\langle0|+|v\rangle\langle v|)
+   +\sqrt\varepsilon(|v\rangle\langle0|-|0\rangle\langle v|). \]
+
+Its norm is at most \(\delta=\sqrt{2(1-b)}\le\sqrt{2\varepsilon}\). Entries have degree at most two in the signed roots. Adjoints and controlled calls obey the same bounds. In the lower bound each workspace row can select the forward call, the inverse or the identity in the same turn.
+
+Expand \(T\) calls in identity and perturbation. Keep terms with fewer than \(k=\lfloor m/2\rfloor\) perturbations. Call the norm of the discarded part after \(j\) calls \(E_{j,k}\). The fixed part of a call preserves norm. The perturbation multiplies it by at most \(\delta\) and uses one place in the count. Therefore
+
+\[ E_{j+1,k+1}\le E_{j,k+1}+\delta E_{j,k},\qquad
+ 8^k E_{T,k}\le(1+8\delta)^T. \]
+
+The second inequality follows by induction, using \(E_{j,0}\le1\) and \(E_{0,k}=0\) for \(k>0\). If \(8T\delta\le k\), then \((1+8\delta)^T\le e^k\le4^k\). For \(k\ge5\) the norm error is at most \(1/32\). The error in a squared projection is at most \((1/32)(2+1/32)=65/1024\). The retained acceptance polynomial \hyperlink{r26}{[26]} has degree at most \(4k\). Average the signs. Every odd exponent disappears. What remains has degree at most \(2k\le m+1\) in \(P\), so the two means coincide by §16. Twice the error is below \(1/4\) for \(k\ge5\). Hence \(8T\delta>k\) and \(T=\Omega(\sqrt{N/\varepsilon})\), uniformly in the stated accuracy range for sufficiently large \(N\).
+
+\clearpage
+\section{Moving the share}
+
+Leave \(1-t\) at the first label and divide \(t\) equally over the other \(N-1\). Move from \(t=1/4\) to \(t=1/4+5\eta/\ln N\le13/32\). The entropy is \(h(t)+t\ln(N-1)\). Write \(s\) for the second value of \(t\) and \(S(t)\) for the entropy. Apply \(a(\ln a-\ln b)\ge a-b\) to the two masses \(t,1-t\) against \(s,1-s\). It gives
+
+\[ S(s)-S(t)\ge(s-t)\ln\frac{(1-s)(N-1)}s
+ \ \ge\ (s-t)\tfrac12\ln N . \]
+
+Indeed, \((1-s)/s\ge19/13\) and \((19(N-1)/13)^2\ge N\) for \(N\ge2\). The entropy difference exceeds \(2\eta\). Rotate the blank toward the fixed uniform vector on the other labels with sine \(\sqrt t\) and cosine \(\sqrt{1-t}\). Each of the two square roots moves by at most \(s-t\), by rationalizing the difference. The squared chord is at most \(2(s-t)^2\). Thus the operator distance is at most \(10\eta/\ln N\). Each call adds at most that distance to the final state discrepancy. The distinguishing event requires probability difference at least \(1/3\), bounded above by twice the norm discrepancy. Thus \(T\ge\ln N/(60\eta)\).
+
+This term covers the finitely many small alphabet sizes excluded in §18, since \(\sqrt{N\varepsilon}/\ln N\) is bounded there. The maximum of the two lower bounds is at least half their sum. For \(N\le2^{224}\) use \(\sqrt{N/\varepsilon}\le2^{112}/\varepsilon\). For larger alphabets §18 gives \(T>2^{-42}\sqrt{N/\varepsilon}\). Together with §15 this proves Theorem 4.
+
+I can put the two proposed prices for the reading on the same scale. Set \(\varepsilon=1/N\), \(N\ge32\). Divide the upper bound by the order \(\sqrt N/\varepsilon\) in~\hyperlink{r21}{[21]}. The ratio is at most
+
+\[ 240000004\,\frac{1+\ln N}{\sqrt N}. \]
+
+It can be made smaller than any positive constant, at arbitrarily large \(N\). This rules out that uniform lower bound for the instrument in §10. The proof of this comparison in Lean uses the query theorem directly.
+
+\clearpage
+\subsection*{A separate check on composition}
+
+In \hyperlink{r21}{[21, equation (40)]} there are \(n\) rows of \(k\) bits with \(tn\) marked positions, \(t>0\) fixed and known. A uniformly chosen mark has the required row law. Put \(k=n^2\). Start flat on the table. Let \(\sin^2\theta=t/k\) and \(q=\lfloor\pi/(4\theta)\rfloor\). One bit query flips a target prepared as \((|0\rangle-|1\rangle)/\sqrt2\) at each mark. This changes the sign there. Complete the turn by reflecting in the starting vector~\hyperlink{r22}{[22]}. The marked and unmarked amplitudes along their respective uniform unit vectors go from \((\sin u,\cos u)\) to \((\sin(u+2\theta),\cos(u+2\theta))\).
+
+After \(q\) turns the angle is within \(\theta\) of \(\pi/2\). For \(t/k\le1/2\) a mark appears with probability at least \(1/2\). All the marks have equal amplitude. Check the bit once and keep the row on success. For \(l=Cn\) independent rows the empirical entropy has downward bias
+
+\[ \mathbb E D(\widehat P\|P)\le
+ \mathbb E\sum_{p_i>0}(\widehat p_i-p_i)^2/p_i\le(n-1)/l . \]
+
+This follows from \(\ln u\le u-1\) and the binomial variances. Changing one draw changes entropy by at most \(2(1+\ln l)/l\). Condition on the first draw. The conditional means differ by at most the same amount. The variance is the mean of the conditional variances plus the variance of those means. Repeating this step for the remaining draws gives at most \(l\) times the square of the one-draw bound, or \(4(1+\ln l)^2/l\). At fixed error \(c>0\), take \(C\) large and then \(n\) large so the bias is at most \(c/2\) and the variance at most \(c^2/24\). Chebyshev’s inequality gives success at least \(5/6\).
+
+Allow \(12l\) trials. With \(s\) rows left to collect and \(r\) trials available, the probability of running out is at most \(2s/(r+1)\). To see this, use one if the bound is at least one. Otherwise condition on the next trial and apply the bound with \(r-1\) trials left. The mean number of rows still needed is at most \(s-1/2\), and \(2(s-1/2)/r\le2s/(r+1)\) in this case. The cap costs at most \(1/6\) in success probability.
+
+Since \(q\sqrt{t/k}\le\pi/4\), we spend at most \(12l(q+1)=O(n^2)\) bit queries for success at least \(2/3\). For any fixed positive integer \(t\) such tables exist at every sufficiently large \(n\). The order \(\Omega(\sqrt n\,k)\) in (40) would give \(\Omega(n^{5/2})\) here. A row can be sampled before anyone has counted it.
+
+\clearpage
 \section{The string}
 
 In the fourth \emph{Ennead}, Plotinus is talking about prayer when he asks how one string can answer another. The other string has been tuned to it~\hyperlink{r10}{[10]}. Agrippa puts the same instrument into his account of the continuity of nature. Touch the string at one end and the motion is felt at the other. On the lute, a string left alone will sound with the string that was touched~\hyperlink{r11}{[11]}.
 
 I think the part of that experiment I would have missed is the tuning. You can take the lute apart and give me the two strings and I can tell you a great deal about either one of them. To give you back the interval I’d like to have the instrument as well, the distance from the bridge to the nut and the tension you had on each of the strings before you took it apart.
 
-The machine in this paper affords a curious variation on the instrument. Give me the distribution of any two output wires out of the three. I can tell you everything there is to tell about that pair and I still have exactly the same question about which way you set the switch at the entrance. Give me the correspondence between the readings on the two walls and I can answer it on the first trial.
+I can do something curious with that instrument on three wires. Give me the distribution of any two output wires out of the three. I can tell you everything there is to tell about that pair and I still have exactly the same question about which way you set the switch at the entrance. Give me the correspondence between the readings on the two walls and I can answer it on the first trial.
 
 There’s a little illustration of this in greebledmind’s own translation of \emph{Ex forma, computatio}~\hyperlink{r14}{[14]}. “From form, computation.” Take the first two words. \emph{From form.} I can account for every letter in either word and hand you exactly the same inventory twice. In his treatment of formal languages he keeps the order in which the letters arrive~\hyperlink{r15}{[15]}.
 
-There is a considerable distance between that observation and an account of the thermodynamics of smoke. A plume exchanges heat and momentum with the air, and a photograph leaves almost all of the molecular state out. Dufour examines how correlations of different orders evolve in classical statistical models~\hyperlink{r12}{[12]}. The proof here concerns a finite ensemble under a permutation. Its invariant is the entropy of that ensemble. Measuring heat in the chamber would be a separate experiment.
+There is a considerable distance between that observation and an account of the thermodynamics of smoke. A plume exchanges heat and momentum with the air, and a photograph leaves almost all of the molecular state out. Dufour examines how correlations of different orders evolve in classical statistical models~\hyperlink{r12}{[12]}. The first calculation concerns a finite ensemble under a permutation. Its invariant is the entropy of that ensemble. Measuring heat in the chamber would be a separate experiment.
 
 So I’d go back to the chamber with two cameras, one looking in the front and one looking in the side, just as I had the walls of the cave. Keep the clocks together and make a second copy of the film from one camera with the frames in a different order. Every frame I took is still there. The catalogue of each camera’s pictures is exactly the same in both experiments. Try now to give me the position of the same little turn in the smoke, from both sides, at the same instant.
 
@@ -260,5 +548,26 @@ I had taken the wind out of the room. What I took out of the second copy was the
 
 \item[{\hypertarget{r15}{[15]}}] \href{https://doi.org/10.5281/zenodo.25093980}{J. “greebledmind” A. \emph{Generating Functions and softspace}. §6, “Formal languages and generative execution”, p. 10. Zenodo, 2026. 10.5281/zenodo.25093980.}
 
+\item[{\hypertarget{r16}{[16]}}] \href{https://github.com/aquariuslab/pulsar/blob/8486f70aa8dad109655f40d6ab71662c35fd09ba/src/pulsar_acoustic.c#L706-L913}{aquarius lab. \emph{pulsar}. Four-coordinate circulation, forward and reverse, in pulsar\_acoustic.c, lines 706–913. Revision 8486f70.}
+
+\item[{\hypertarget{r17}{[17]}}] \href{https://arxiv.org/abs/1710.06025}{Tongyang Li and Xiaodi Wu. \emph{Quantum Query Complexity of Entropy Estimation}. arXiv 1710.06025.}
+
+\item[{\hypertarget{r18}{[18]}}] \href{https://arxiv.org/abs/1710.09079}{Mark Bun, Robin Kothari and Justin Thaler. \emph{The Polynomial Method Strikes Back}. Tight Quantum Query Bounds via Dual Polynomials. Corollary 74. arXiv 1710.09079.}
+
+\item[{\hypertarget{r19}{[19]}}] \href{https://arxiv.org/abs/2512.01971}{Kean Chen, Qisheng Wang and Zhicheng Zhang. \emph{A List of Complexity Bounds for Property Testing by Quantum Sample-to-Query Lifting}. Theorem 2.6. arXiv 2512.01971.}
+
+\item[{\hypertarget{r20}{[20]}}] \href{https://doi.org/10.4230/LIPIcs.ICALP.2026.58}{K. Chen, M. Gao, T. Li, Q. Wang and X. Wang. \emph{Quantum Multi-Level Estimation of Functionals of Discrete Distributions}. ICALP 2026, Corollary 14.}
+
+\item[{\hypertarget{r21}{[21]}}] \href{https://arxiv.org/abs/2509.07452v2}{Myeongjin Shin and Kabgyun Jeong. \emph{Near optimal quantum algorithm for estimating Shannon entropy}. Theorem 6, equations (37)–(42). arXiv 2509.07452v2.}
+
+\item[{\hypertarget{r22}{[22]}}] \href{https://arxiv.org/abs/quant-ph/0005055}{Gilles Brassard, Peter Høyer, Michele Mosca and Alain Tapp. \emph{Quantum Amplitude Amplification and Estimation}. quant-ph/0005055.}
+
+\item[{\hypertarget{r23}{[23]}}] \href{https://arxiv.org/abs/1504.06943}{Aleksandrs Belovs. \emph{Variations on Quantum Adversary}. Definition 8 and Theorem 11. arXiv 1504.06943.}
+
+\item[{\hypertarget{r24}{[24]}}] \href{https://arxiv.org/abs/2301.02003}{Aleksandrs Belovs and Duyal Yolcu. \emph{One-Way Ticket to Las Vegas and the Quantum Adversary}. arXiv 2301.02003.}
+
+\item[{\hypertarget{r25}{[25]}}] \href{https://arxiv.org/abs/1407.0381}{Yihong Wu and Pengkun Yang. \emph{Minimax rates of entropy estimation on large alphabets via best polynomial approximation}. Lemma 4. arXiv 1407.0381.}
+
+\item[{\hypertarget{r26}{[26]}}] \href{https://arxiv.org/abs/2210.05885}{Adrian She and Henry Yuen. \emph{Unitary Property Testing Lower Bounds by Polynomials}. arXiv 2210.05885.}
 \end{list}
 \end{document}

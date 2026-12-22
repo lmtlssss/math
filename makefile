@@ -70,7 +70,7 @@ lean-winding:
 	cd $(LEAN_ROOT_WINDING) && $(LAKE) build Winding && $(LAKE) env $(LEAN) -DwarningAsError=true AxiomCheck.lean
 
 lean-abilitesophi:
-	cd $(LEAN_ROOT_ABILITESOPHI) && $(LAKE) build && $(LAKE) env $(LEAN) -DwarningAsError=true Audit.lean
+	bash "$(LEAN_ROOT_ABILITESOPHI)/check.sh"
 
 lean-all: lean-abilitesophi lean-reverse-uno lean-toolchains lean-spectral-twins lean-three-bit lean-unifier lean-winding
 

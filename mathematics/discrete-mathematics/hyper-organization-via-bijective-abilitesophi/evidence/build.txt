@@ -1,0 +1,96 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Checking Abilitesophi
+Checking Moment
+Checking Oracle
+Checking Dilution
+Checking Truncated
+Checking Harmonic
+Checking Radial
+Checking Witness
+Checking Coherent
+Checking Conversion
+Checking Gram
+Checking Repeat
+Checking Heavy
+Checking Concentration
+Checking Joint
+Checking Grid
+Checking Access
+Checking Labels
+Checking Relative
+Checking FromLabels
+Checking Cone
+Checking Phase
+Checking Average
+Checking DialRead
+Checking DialUnitary
+Checking DialRobust
+Checking Net
+Checking Output
+Checking Uniform
+Checking NetLip
+Checking Born
+Checking Circuit
+Checking CircuitPlane
+Checking CircuitPath
+Checking CircuitPoly
+Checking CircuitSigned
+Checking Fejer
+Checking FejerRate
+Checking FejerSign
+Checking FejerFinite
+Checking Bank
+Checking Register
+Checking Reindex
+Checking Circulation
+Checking General
+Checking Budget
+Checking Implement
+Checking UniformBound
+Checking LogSeries
+Checking Dual
+Checking Double
+Checking Switch
+Checking JointPrice
+Checking Comparison
+Checking Projection
+Checking WiringFan
+Checking Wiring
+Checking Profile
+Checking Imperfect
+Checking Rigidity
+Checking Noise
+Checking Sampling
+Checking Bias
+Checking Marked
+Checking Acceptance
+Checking Costs
+Checking Retry
+Checking FlatStart
+Checking RowTable
+776 distinct public declarations checked
+Axioms used across the list Classical.choice, Quot.sound, propext
+status=0
+Checking Area
+Checking Crossing
+Checking Records
+833 distinct public declarations checked
+Axioms used across the list Classical.choice, Quot.sound, propext
+status=0
+Checking Scale
+Checking Frequencies
+Checking BitCalls
+877 distinct public declarations checked
+Axioms used across the list Classical.choice, Quot.sound, propext
+status=0
+Checking Composition
+Checking Correspondence
+883 distinct public declarations checked
+Axioms used across the list Classical.choice, Quot.sound, propext
+status=0
+Checking Grid
+Checking Fejer
+Checking Marked
+883 distinct public declarations checked
+Axioms used across the list Classical.choice, Quot.sound, propext
+status=0

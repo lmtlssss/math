@@ -5,9 +5,9 @@ mathematical papers and lean 4 proofs by **🜘lmtlssss🜐**.
 
 ## [hyper-organization via bijective abilitesophi](mathematics/discrete-mathematics/hyper-organization-via-bijective-abilitesophi/)
 
-22 December 2026 · Version 1.0.1 · [DOI 10.5281/zenodo.25532990](https://doi.org/10.5281/zenodo.25532990) · [aquarius♒︎lab](https://research.aquariuslab.org/hyper-organization-via-bijective-abilitesophi/)
+22 December 2026 · Version 1.2.0 · [DOI 10.5281/zenodo.25540219](https://doi.org/10.5281/zenodo.25540219) · [aquarius♒︎lab](https://research.aquariuslab.org/hyper-organization-via-bijective-abilitesophi/)
 
-A reversible machine moves a single constraint from one wire to a relation among all its wires. The paper bounds how fast that observation grows, gives a circuit that attains the bound and determines what can remain hidden when every proper selection is uniform.
+I set one wire and toss a fair coin for each of the others. I can arrange the wires reversibly so that you can leave any one of them out and read independent fair coins on all the rest. One complete reading tells you which way I set the first wire. I ask how far a relation can travel in this sense, then how often I have to let you back into the machine to read a single number. For Shannon entropy I get two prices for the reading. One comes from a small share of the probability divided among many places. The other comes from moving the share itself. I get $\Theta(\sqrt{N/\varepsilon}+(\ln N)/\varepsilon)$ queries for an error of $\varepsilon$ bits on $N$ labels. The proof in Lean begins with a blank register and ends with the probability of reading the right interval.
 
 ## aquarius♒︎lab
 

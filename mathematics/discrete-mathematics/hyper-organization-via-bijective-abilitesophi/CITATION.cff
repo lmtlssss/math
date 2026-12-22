@@ -3,9 +3,9 @@ message: "Please cite the paper when using this result."
 title: "hyper-organization via bijective abilitesophi"
 authors:
   - name: "🜘lmtlssss🜐"
-version: 1.0.1
+version: 1.2.0
 date-released: 2026-12-22
-doi: 10.5281/zenodo.25532990
+doi: 10.5281/zenodo.25540219
 url: "https://research.aquariuslab.org/hyper-organization-via-bijective-abilitesophi/"
 repository-code: "https://github.com/lmtlssss/math/tree/main/mathematics/discrete-mathematics/hyper-organization-via-bijective-abilitesophi"
 license: CC-BY-4.0
