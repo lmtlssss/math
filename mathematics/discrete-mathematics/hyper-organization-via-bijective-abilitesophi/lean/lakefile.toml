@@ -1,0 +1,6 @@
+name = "abilitesophi"
+version = "1.0.0"
+defaultTargets = ["Abilitesophi"]
+
+[[lean_lib]]
+name = "Abilitesophi"

@@ -1,0 +1,19 @@
+cd lean && lake build && lake env lean -DwarningAsError=true Audit.lean
+✔ [2/3] Built Abilitesophi (164s)
+Build completed successfully (3 jobs).
+'Abilitesophi.transfer_twice' depends on axioms: [propext]
+'Abilitesophi.transfer_parity' depends on axioms: [propext]
+'Abilitesophi.toggle_twice' depends on axioms: [propext]
+'Abilitesophi.toggle_parity' does not depend on any axioms
+'Abilitesophi.inverse_readout' depends on axioms: [propext]
+'Abilitesophi.law_zero' depends on axioms: [propext]
+'Abilitesophi.law_one' does not depend on any axioms
+'Abilitesophi.complementary_sum' depends on axioms: [propext, Quot.sound]
+'Abilitesophi.cylinder_mass' depends on axioms: [propext, Quot.sound]
+'Abilitesophi.parity_edges' does not depend on any axioms
+'Abilitesophi.edge_rigidity' depends on axioms: [propext]
+'Abilitesophi.point_holes' does not depend on any axioms
+'Abilitesophi.point_eval' does not depend on any axioms
+'Abilitesophi.unfix_holes' depends on axioms: [propext]
+'Abilitesophi.unfix_eval' does not depend on any axioms
+'Abilitesophi.marginal_rigidity' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,254 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,textwidth=155mm,textheight=218mm,centering,footskip=15mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}
+\setmonofont{lmmono10-regular.otf}[Scale=MatchLowercase]
+\newfontfamily\authorsymbol{Noto Sans Symbols}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,array}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.9em}{}
+\titlespacing*{\section}{0pt}{6ex plus 1ex minus .4ex}{2.6ex plus .3ex}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.8em}{}
+\titlespacing*{\subsection}{0pt}{4ex plus .8ex minus .3ex}{1.6ex plus .2ex}
+\pagestyle{plain}
+\linespread{1.12}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+
+
+\hypersetup{pdftitle={hyper-organization via bijective abilitesophi},
+ pdfauthor={🜘lmtlssss🜐},pdfsubject={Reversible gates and the size of an observation},
+ pdfkeywords={entropy, parity, marginal distributions, reversible computation}}
+\title{\LARGE hyper-organization via bijective abilitesophi}
+\author{{\authorsymbol 🜘}\,lmtlssss\,{\authorsymbol 🜐}}
+\date{22 December 2026\\[3pt]\small Version 1.0.0\quad\textperiodcentered\quad
+\href{https://doi.org/10.5281/zenodo.25530704}{10.5281/zenodo.25530704}}
+\begin{document}
+\maketitle\thispagestyle{plain}
+\begin{abstract}
+Set one wire to whichever value you like and leave it there. Toss a fair coin independently for each of the others on every trial. I can wire a reversible machine so that you can read any selection of its outputs, leaving as little as one wire out, and obtain the exact distribution of independent fair coins. Give me one complete reading and I can tell you which way you set the first wire. I give a measure of how far a relation has travelled in this sense, a bound on how fast it can get there through reversible gates, and a construction that meets the bound. If every proper selection is uniform, the only remaining freedom is how much probability falls on even parity.
+
+\end{abstract}
+\section{The smoke}
+
+\begin{quote}\itshape If all things were turned to smoke, the nostrils would distinguish them.
+
+\smallskip\upshape\hfill Heraclitus, preserved by Aristotle, \emph{On Sense} V, 443a23~\hyperlink{r1}{[1]}\end{quote}
+
+If you look at the tip of a cigarette as soon as you take the flame away, the smoke starts to run. Now imagine I put the cigarette in a sealed chamber. The air is still and I’ve taken out everything I can think of that would disturb the smoke. It’s going to run in a very specific, predictable pattern before it reaches what we would consider noise. I could give you a pretty good idea of where to look for the first little turn in it and I’d have a hell of a time telling you where any one particle was going to be.
+
+Where along that line did I decide to call it noise? I’d gone to the trouble of taking the wind out of my thought experiment and I’d left the heat in it. The cigarette supplies its own circulation. The rising air draws the air alongside it into the column and the little disturbances along its edge grow~\hyperlink{r2}{[2]}.
+
+Heraclitus takes the experiment considerably further. He turns the room, the cigarette and everything else in it into smoke and leaves you with the ability to tell one thing from another.
+
+\clearpage
+\section{The man who stays in the cave}
+
+There is a fellow in the seventh book of the \emph{Republic} who is particularly good at remembering which shadows went by together, which one went by first and what generally came after it. Plato has the people in the cave giving out honours for this~\hyperlink{r3}{[3]}. I would like to give him every advantage. Give him as much time as he asks for, a second wall at right angles to the first and the floor.
+
+Take alternate corners of a cube and put a light at each of the four corners you have chosen. Make a second cube with the lights at the four corners you passed over. The addresses of the lights are
+
+\[ E=\{000,011,101,110\},\qquad O=\{001,010,100,111\}. \]
+
+Project the lights parallel to any one of the edges onto a face perpendicular to it. You get the four corners of a square. Do the same thing with the other cube. Put the two squares on top of one another and every point coincides. You can give him all three drawings, ruled to whatever degree of accuracy he likes. Which of the two tetrahedra did he draw?
+
+There is a very small qualification to my offer of a second wall. I give him the drawings. If he can follow the same light from one wall to the other he can put the missing coordinate back. Pick one light at random on each trial, each with probability \(1/4\). A front view gives him the horizontal position and the height. A side view of the same trial gives him the depth and the height. Two catalogues of the separate frequencies give him the same square twice.
+
+That is where I would put the boundary of the experiment. One can be quite right about every shadow one has taken the trouble to measure and still have a question that all of those measurements together leave exactly where it was.
+
+\subsection*{The third wire}
+
+Take two independent fair bits \(a,b\) and a wire \(c\) held at zero. Wire the machine to perform the following operation on all eight addresses.
+
+\[ F(a,b,c)=(a,b,c\oplus a\oplus b),\qquad F^2=I. \]
+
+The sign \(\oplus\) means addition modulo two. The four possible inputs go to \(E\). Set the third wire to one instead and they go to \(O\). Whichever way you set the third wire at the entrance, add the three bits at the exit modulo two and you have your original setting back.
+
+\clearpage
+\section{How many places have to be read together?}
+
+Let \(X\) be a random word in \(\{0,1\}^n\), with \(n\geq1\). An observation of \(S\) gives the joint law of the coordinates in \(S\), with the positions fixed in advance. Write \(H\) for Shannon entropy in bits~\hyperlink{r4}{[4]}. An entropy belongs here to the distribution obtained over preparations. We can assign it to a single wire as soon as we say how the machine is prepared.
+
+\[ d_X(S)=|S|-H(X_S),\qquad D_k(X)=\max_{|S|=k} d_X(S). \]
+
+Put \(D_0=0\) and \(\Delta=D_n=n-H(X)\). A fair independent collection reads zero on this scale. A wire held at zero reads one. Adding one wire increases the deficit by one minus its conditional entropy. Extending a maximizing set, then deleting one wire from a maximizing set of the next size, gives
+
+\[ 0\leq D_{k+1}-D_k\leq1. \]
+
+A permutation \(F\) of the words carries each probability to another address. Consequently \(H(FX)=H(X)\) and the two profiles end at the same height.
+
+\textbf{Definition.} I call the passage from \(X\) to \(Y=F(X)\) \emph{hyper-organization via bijective abilitesophi} when \(F\) is a bijection and
+
+\[ D_k(Y)\leq D_k(X)\quad(0\leq k\leq n) \]
+
+with a strict inequality somewhere. I specify the observer by saying which individual coordinates it can read and how many it can hold together. Here all choices of a given size are available. A permutation of wire names leaves the profile alone. A change of what a wire reads can change the entire profile.
+
+For \(0<q\leq\Delta\), let \(r_X(q)\) be the fewest coordinates that exhibit a deficit of at least \(q\) bits. For \(\Delta>0\) define the mean number of coordinates by
+
+\[ A(X)=\frac{1}{\Delta}\sum_{k=0}^{n-1}(\Delta-D_k)=\frac{1}{\Delta}\int_0^\Delta r_X(q)\,dq. \]
+
+Indeed, \(r_X(q)>k\) just when \(q>D_k\). Sum the lengths of those intervals. Thus the definition moves every threshold weakly outward and increases the mean strictly. Two profiles can cross. A single mean then leaves part of the comparison open. At \(\Delta=0\) the uniform law stays uniform under every bijection and there is no positive threshold to read.
+
+\clearpage
+\section{How far can the relation travel in one turn?}
+
+Put the wires through \(t\) layers. In a layer, each gate permutes the words on at most \(b\) wires, \(b\geq2\), and the gates have disjoint wires. An unused wire passes straight through. Count the layers in the circuit, with the forward and the return journey counted separately.
+
+\textbf{Theorem 1 (transport).} Write \(Y=F(X)\) for the output and \(u(k)=\min(n,kb^t)\). Then, for every \(k\),
+
+\[ D_k(X)\leq D_{u(k)}(Y),\qquad D_k(Y)\leq D_{u(k)}(X). \]
+
+At every positive threshold common to the two profiles,
+
+\[ b^{-t}r_X(q)\leq r_Y(q)\leq\min(n,b^t r_X(q)). \]
+
+The same bounds hold with \(A\) in place of \(r(q)\) whenever \(\Delta>0\).
+
+\textbf{Proof.} Mark the \(k\) wires at the entrance on which the maximum is attained. If I am standing at the exit and want to read those wires back, which wires do I need? At the first gate touched by a mark, keep every output of that gate. Do this through the machine. Each layer multiplies the number of marks by at most \(b\). At the exit the marked set \(T\) has at most \(u(k)\) members. Reversing the marked gates reads \(X_S\) from \(Y_T\).
+
+Give every output word equal weight for a moment. Every input word then has equal weight as well. Each of the \(2^k\) readings at the entrance therefore has exactly \(2^{|T|-k}\) preimages on \(T\). This is a count of wires and addresses. It holds for the same readout when the actual preparation is put back.
+
+\[ H(Y_T)=H(X_S)+H(Y_T\mid X_S)\leq H(X_S)+|T|-k. \]
+
+Rearrange and extend \(T\) to size \(u(k)\). Run the proof from the other end for the second inequality. Substitute \(k=r_X(q)\), interchange the ends, and integrate over \(q\) to obtain the last assertions.\nobreak\hfill\(\square\)
+
+Now if I ask you how much has to come across the boundary to tell me which way I set the switch, it’s one bit. If I ask you how many wires you had to bring together on the other side of that boundary to tell me, it can be every wire in the machine.
+
+\clearpage
+\section{A machine that arrives on the bound}
+
+Prepare one bit with probability \(p\) of being one. Give every other wire an independent fair bit, independent also of the first. Put \(\alpha=1-2p\), and write \(h_2(p)\) for the entropy of this one bit. For any nonempty set \(M\) of wires put \(m=|M|\) and
+
+\[ \chi_M(y)=(-1)^{\sum_{i\in M}y_i},\qquad P_M(y)=2^{-n}(1+\alpha\chi_M(y)). \]
+
+The preparation is the case \(M=\{1\}\). Number the wires from one. The original bit can be read as the parity of the marked wires throughout the following construction.
+
+\textbf{Theorem 2 (attainment).} For \(p\ne 1/2\), every threshold \(0<q\leq\Delta=1-h_2(p)\) has \(r(q)=A=m\) under \(P_M\). With unrestricted connections the minimum depth to reach a support of size \(m\) from the first wire is \(\lceil\log_b m\rceil\), where the final set may be chosen to contain the first wire.
+
+\textbf{Proof.} Sum out any marked coordinate and the two signs cancel. Any observation missing that coordinate is exactly uniform. On a set of \(k\) wires containing \(M\), one can replace a marked wire by the parity and keep the other \(k-1\) wires. This permutation leaves \(k-1\) independent fair bits and the original biased bit, independent of them. Hence
+
+\[ D_k(P_M)=\begin{cases}0 & k<m,\\ 1-h_2(p) & m\leq k\leq n.\end{cases} \]
+
+Let each marked wire take up to \(b-1\) fresh wires. Replace its bit by the sum modulo two of itself and those fresh bits. Keep the fresh bits in place. Applying the gate twice restores every bit. To read the old mark you have to take the new bit and add back the very bits you just added to it. The old marked bit is now the parity of the group. Mark the group. Disjoint groups let the support grow from \(s\) to \(\min(bs,m)\) in one layer. Substitution into the old probability law gives exactly the new \(P_M\). Theorem 1 gives the matching lower bound.\nobreak\hfill\(\square\)
+
+Lay the same machine along a line with nearest-neighbour pairs and start at the left endpoint. After \(t\) layers the first bit can be recovered inside the first \(t+1\) sites, up to the length of the line. Joining the rightmost mark to its next neighbour meets this bound at every step. Reversing the layers sends every threshold home.
+
+\clearpage
+\section{What can remain after the last shadow?}
+
+\textbf{Theorem 3 (rigidity).} Suppose the law of every selection of \(n-1\) coordinates is uniform. The entire law has the form
+
+\[ P(y)=2^{-n}(1+\alpha\chi_{[n]}(y)),\qquad -1\leq\alpha\leq1. \]
+
+Consequently \(\Delta\leq1\). Equality gives exactly the two uniform parity classes. Here \([n]\) is the full set of wires. For a nonuniform law, \(A=n\) holds precisely under the stated hypothesis.
+
+\textbf{Proof.} Leave out wire \(i\). Each address on that wall has two occupants, the ends of an edge. Their masses sum to \(2^{1-n}\). Start at the origin with mass \(e\). At the other end of the first edge the mass must be \(2^{1-n}-e\). Cross a second edge and it must be \(e\) again. Every address can be reached this way. The parity of the number of steps is the parity of the address. Take \(\alpha=2^n e-1\). The entropy and mean follow from the profile in Section 5 and the definition of \(A\).\nobreak\hfill\(\square\)
+
+The same argument applies if the profile jumps from zero to its full height at \(m<n\). Choose a maximizing set of size \(m\). Its law has the displayed form on those \(m\) wires. Equality of its deficit with \(\Delta\) forces the remaining \(n-m\) wires to have full conditional entropy, hence to be independent fair bits independent of the chosen set.
+
+\subsection*{Imperfect drawings}
+
+We can also put an error on the drawings. Let \(U\) denote the uniform law, \(R_i\) the flip of coordinate \(i\) acting on masses, and \(B_i=(I+R_i)/2\). Put \(\delta_i=\|P_{-i}-U_{-i}\|_{\rm TV}\), where the subscript deletes wire \(i\) and the norm is half the sum of absolute masses. Let \(P^*\) spread the actual even and odd masses uniformly within their respective classes. Then
+
+\[ \|P-P^*\|_{\rm TV}\leq\sum_i\delta_i. \]
+
+Indeed, \(B_i(P-U)\) has norm \(\delta_i\), and \(I-B_i=(I-R_i)/2\) contracts this norm. Expanding \(\prod_i(I-B_i)\) averages all flips with alternating signs, so its value on \(P-U\) is \(P^*-U\). Telescope the difference between the identity and the product, bounding each term by \(\delta_i\). This bound is useful when the errors summed over the walls are small.
+
+\clearpage
+\section{What a bit carries}
+
+For a wire at the entrance with its value fixed, the deficit is one bit. The wire can be placed alongside a million fair wires and the entire departure from uniformity is still there in one place. After the first doubling, every single wire reads as fair. Where would you put the one bit?
+
+Watanabe’s total correlation \(C\) supplies an accounting identity~\hyperlink{r5}{[5]}.
+
+\[ C(X)=\sum_i H(X_i)-H(X),\quad \Delta=\sum_i(1-H(X_i))+C(X). \]
+
+Once the relation involves two wires, \(C=\Delta\) in our construction. Give it a third wire, give it the entire machine, and the value of \(C\) stays exactly where it was. The number of places one has to read together continues to grow.
+
+Schneidman, Still, Berry and Bialek give the exclusive-or example and compare maximum entropy laws constrained by all the marginals of a given order~\hyperlink{r6}{[6]}. Allen, Stacey and Bar-Yam study information at different scales~\hyperlink{r7}{[7]}. The vanishing of the lower order terms in the parity example is also the familiar description of limited independence in the Fourier basis~\hyperlink{r8}{[8]}. Here we give the observer the best single set of \(k\) coordinates and follow the size of that set through a specified reversible machine.
+
+\subsection*{A prediction for an imperfect instrument}
+
+Let each of the \(m\) marked wires be read incorrectly, independently of the state and of the other errors, with probability \(\varepsilon\). Each error changes the sign of the parity. The mean sign of one error is \(1-2\varepsilon\). Independence gives the two different readings
+
+\[ \alpha_{\rm wires}=\alpha(1-2\varepsilon)^m,\qquad \alpha_{\rm answer}=\alpha(1-2\varepsilon). \]
+
+In the second experiment compute the parity exactly and expose the one answer wire to the same error rate. For the first experiment, averaging \(P_M\) over the independent flips multiplies its parity coefficient by the product of the mean signs. In the first, the observed deficit is \(1-h_2((1-\alpha_{\rm wires})/2)\). In either experiment every error probability is a property of the readout. The distribution inside the machine is the same.
+
+I can leave the machine alone and move the point at which I put the instrument in it. For \(0<\varepsilon<1/2\) and \(\alpha\ne0\), the readings separate as the relation spreads. This gives a way of testing where the loss of contrast entered the experiment.
+
+\clearpage
+\section{The return}
+
+At ten wires the two arrangements give the following successive sizes of the set carrying the parity. The turn in each line is the instant at which the operator begins applying the gates in reverse order.
+
+\[ \begin{aligned} &1,\ 2,\ 4,\ 8,\ 10,\ 8,\ 4,\ 2,\ 1\\ &1,\ 2,\ 3,\ 4,\ 5,\ 6,\ 7,\ 8,\ 9,\ 10,\ 9,\ 8,\ 7,\ 6,\ 5,\ 4,\ 3,\ 2,\ 1. \end{aligned} \]
+
+The attached calculation takes every input word for widths 1 through 10, with the first wire prepared at \(p=0,1/4,1/2\). It counts the mass at every address of every marginal after each step, including the empty selection. For \(p=1/2\) the marked set still travels through the machine and every deficit is zero. The marks specify a readout. The preparation determines whether there is anything for that readout to distinguish.
+
+\begin{center}\begin{tabular}{@{}lr@{}}\toprule
+Snapshots & 160\\
+Word and inverse checks & 52,140\\
+Weighted marginal laws & 156,420\\
+Individual cell weights compared & 7,114,572\\
+\bottomrule\end{tabular}\end{center}
+
+The Python calculation uses integer weights. All comparisons agreed. In the accompanying Lean 4.35.0 development, 16 theorems check the algebra of the transfer, cancellation over arbitrary missing coordinates and the converse from the edge sums. The entropy inequalities and circuit depth argument are proved here on paper.
+
+\subsection*{Time at the wire}
+
+In \emph{aquarius} I followed the water round a closed circulation and asked what could be read on its return~\hyperlink{r9}{[9]}. Here I can ask the question at every gate. If you tell me the width of the relation on the outward journey along the line, starting with the first wire fixed, I can tell you how many turns the machine has made. I need one further piece of information to use the same reading on the way home. Which way is it going?
+
+The same width occurs on both journeys. If you gave me a photograph of the machine halfway up that line and another one halfway back, I couldn’t put the two photographs in order by reading the width. The parameter here counts layers of a reversible circuit. A laboratory clock measures elapsed time along its own path. Converting one reading into the other requires a physical model for a gate.
+
+\clearpage
+\section{The string}
+
+In the fourth \emph{Ennead}, Plotinus is talking about prayer when he asks how one string can answer another. The other string has been tuned to it~\hyperlink{r10}{[10]}. Agrippa puts the same instrument into his account of the continuity of nature. Touch the string at one end and the motion is felt at the other. On the lute, a string left alone will sound with the string that was touched~\hyperlink{r11}{[11]}.
+
+I think the part of that experiment I would have missed is the tuning. You can take the lute apart and give me the two strings and I can tell you a great deal about either one of them. To give you back the interval I’d like to have the instrument as well, the distance from the bridge to the nut and the tension you had on each of the strings before you took it apart.
+
+The machine in this paper affords a curious variation on the instrument. Give me the distribution of any two output wires out of the three. I can tell you everything there is to tell about that pair and I still have exactly the same question about which way you set the switch at the entrance. Give me the correspondence between the readings on the two walls and I can answer it on the first trial.
+
+There is a considerable distance between that observation and an account of the thermodynamics of smoke. A plume exchanges heat and momentum with the air, and a photograph leaves almost all of the molecular state out. Dufour examines how correlations of different orders evolve in classical statistical models~\hyperlink{r12}{[12]}. The proof here concerns a finite ensemble under a permutation. Its invariant is the entropy of that ensemble. Measuring heat in the chamber would be a separate experiment.
+
+So I’d go back to the chamber with two cameras, one looking in the front and one looking in the side, just as I had the walls of the cave. Keep the clocks together and make a second copy of the film from one camera with the frames in a different order. Every frame I took is still there. The catalogue of each camera’s pictures is exactly the same in both experiments. Try now to give me the position of the same little turn in the smoke, from both sides, at the same instant.
+
+On the page where Burnet has Heraclitus turning everything into smoke, a few lines further down, he has him say, “The hidden attunement is better than the open.”~\hyperlink{r1}{[1]}
+
+I had taken the wind out of the room. What I took out of the second copy was the correspondence in time between the two pictures.
+
+\clearpage
+\section*{References}\small
+\begin{list}{}{\setlength{\leftmargin}{2.7em}\setlength{\itemsep}{0.78em}\setlength{\labelwidth}{2.15em}}
+
+\item[{\hypertarget{r1}{[1]}}] \href{https://en.wikisource.org/wiki/Page:Early_Greek_philosophy_by_John_Burnet,_3rd_edition,_1920.djvu/150}{Heraclitus. Fragments B7 and B54. The first survives in Aristotle, \emph{On Sense and Sensible Objects}, V, 443a23. Translations from John Burnet, \emph{Early Greek Philosophy}, 3rd ed., London, 1920, p. 136, nos. 37 and 47.}
+
+\item[{\hypertarget{r2}{[2]}}] \href{https://people.atmos.ucla.edu/jcm/turbulence_course_notes/convection.pdf\#page=19}{\emph{Convective Turbulence}. UCLA, Department of Atmospheric and Oceanic Sciences, turbulence course notes, p. 19, on the transition of a laminar plume.}
+
+\item[{\hypertarget{r3}{[3]}}] \href{https://classics.mit.edu/Plato/republic.8.vii.html}{Plato. \emph{Republic}, VII, 514a–517a, especially 516c–d. Translated by Benjamin Jowett.}
+
+\item[{\hypertarget{r4}{[4]}}] \href{https://doi.org/10.1002/j.1538-7305.1948.tb01338.x}{Claude E. Shannon. A Mathematical Theory of Communication. \emph{Bell System Technical Journal} 27 (1948), 379–423 and 623–656.}
+
+\item[{\hypertarget{r5}{[5]}}] \href{https://doi.org/10.1147/rd.41.0066}{Satosi Watanabe. Information Theoretical Analysis of Multivariate Correlation. \emph{IBM Journal of Research and Development} 4 (1960), 66–82.}
+
+\item[{\hypertarget{r6}{[6]}}] \href{https://doi.org/10.1103/PhysRevLett.91.238701}{Elad Schneidman, Susanne Still, Michael J. Berry II and William Bialek. Network Information and Connected Correlations. \emph{Physical Review Letters} 91 (2003), 238701.}
+
+\item[{\hypertarget{r7}{[7]}}] \href{https://doi.org/10.3390/e19060273}{Benjamin Allen, Blake C. Stacey and Yaneer Bar-Yam. Multiscale Information Theory and the Marginal Utility of Information. \emph{Entropy} 19 (2017), 273.}
+
+\item[{\hypertarget{r8}{[8]}}] \href{https://doi.org/10.4230/LIPIcs.APPROX-RANDOM.2018.54}{Ryan O’Donnell and Yu Zhao. On Closeness to k-Wise Uniformity. \emph{APPROX/RANDOM 2018}, LIPIcs 116, article 54.}
+
+\item[{\hypertarget{r9}{[9]}}] \href{https://doi.org/10.5281/zenodo.25464866}{lmtlssss. \emph{aquarius. Exact Reading and Writing in a Closed Circulation}. Version 2.2.2, 2026. Zenodo, 10.5281/zenodo.25464866.}
+
+\item[{\hypertarget{r10}{[10]}}] \href{https://www.ellopos.net/elpenor/greek-texts/ancient-greece/plotinus/enneads-4.asp?pg=123}{Plotinus. \emph{Enneads}, IV.4.41, on sympathy and prayer. Translated by Stephen MacKenna and B. S. Page.}
+
+\item[{\hypertarget{r11}{[11]}}] \href{https://www.esotericarchives.com/agrippa/op1.htm}{Heinrich Cornelius Agrippa. \emph{Three Books of Occult Philosophy}, I.37–38. Translated by J. F., London, 1651.}
+
+\item[{\hypertarget{r12}{[12]}}] \href{https://doi.org/10.3390/e20120898}{Claude G. Dufour. Definition and Time Evolution of Correlations in Classical Statistical Mechanics. \emph{Entropy} 20 (2018), 898.}
+
+\end{list}
+\end{document}

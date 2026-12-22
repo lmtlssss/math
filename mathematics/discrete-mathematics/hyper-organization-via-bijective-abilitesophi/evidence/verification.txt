@@ -1,0 +1,67 @@
+python3 verification/verify.py --check
+{
+  "counts": {
+    "projected_cells": 2371524,
+    "snapshots": 160,
+    "subsets": 52140,
+    "weighted_cell_checks": 7114572,
+    "weighted_marginals": 156420,
+    "word_inverse_checks": 52140
+  },
+  "n10_forward_and_reverse_support": {
+    "doubling": [
+      1,
+      2,
+      4,
+      8,
+      10,
+      8,
+      4,
+      2,
+      1
+    ],
+    "endpoint": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  "n_inclusive": [
+    1,
+    10
+  ],
+  "result": "pass",
+  "schema": "abilitesophi.finite.v1",
+  "weights_for_initial_bit": [
+    [
+      1,
+      0
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      1,
+      1
+    ]
+  ]
+}
+python3 visual/build_scene.py
+integer geometry verified
