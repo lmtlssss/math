@@ -5,7 +5,7 @@ mathematical papers and lean 4 proofs by **🜘lmtlssss🜐**.
 
 ## [hyper-organization via bijective abilitesophi](mathematics/discrete-mathematics/hyper-organization-via-bijective-abilitesophi/)
 
-22 December 2026 · Version 1.0.0 · [DOI 10.5281/zenodo.25530704](https://doi.org/10.5281/zenodo.25530704) · [aquarius♒︎lab](https://research.aquariuslab.org/hyper-organization-via-bijective-abilitesophi/)
+22 December 2026 · Version 1.0.1 · [DOI 10.5281/zenodo.25532990](https://doi.org/10.5281/zenodo.25532990) · [aquarius♒︎lab](https://research.aquariuslab.org/hyper-organization-via-bijective-abilitesophi/)
 
 A reversible machine moves a single constraint from one wire to a relation among all its wires. The paper bounds how fast that observation grows, gives a circuit that attains the bound and determines what can remain hidden when every proper selection is uniform.
 

@@ -1,8 +1,8 @@
 # hyper-organization via bijective abilitesophi
 
-**🜘lmtlssss🜐 · 22 December 2026 · Version 1.0.0**
+**🜘lmtlssss🜐 · 22 December 2026 · Version 1.0.1**
 
-[Read at aquarius♒︎lab](https://research.aquariuslab.org/hyper-organization-via-bijective-abilitesophi/) · [Paper](https://zenodo.org/api/records/25530704/files/paper.pdf/content) · [DOI](https://doi.org/10.5281/zenodo.25530704) · [Release](https://github.com/lmtlssss/math/releases/tag/hyper-organization-via-bijective-abilitesophi-v1.0.0)
+[Read at aquarius♒︎lab](https://research.aquariuslab.org/hyper-organization-via-bijective-abilitesophi/) · [Paper](https://zenodo.org/api/records/25532990/files/paper.pdf/content) · [DOI](https://doi.org/10.5281/zenodo.25532990) · [Release](https://github.com/lmtlssss/math/releases/tag/hyper-organization-via-bijective-abilitesophi-v1.0.1)
 
 If you gave me all three shadows of the lights in either of these cubes I could draw you the same square three times. Tell me which point on one wall went with which point on the other and I can tell you which cube you gave me.
 
