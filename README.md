@@ -19,7 +19,7 @@ I set one wire and toss a fair coin for each of the others. I can arrange the wi
 
 A closed circulation carries a computation through repeated returns. Theorem A18(c) states when a change of medium preserves the computation. Theorem A27 gives the work saved by a valid local collision certificate, proves momentum conservation for coupled pods, and separates the predictable trajectory from the new information that crosses the boundary.
 
-The [combined aquarius and pulsar proof ledger](https://github.com/aquariuslab/pulsar) covers 659 theorems and lemmas in 42 Lean 4.35.0 files.
+The [pulsar 1.0.0 release](https://github.com/aquariuslab/pulsar/tree/0db53aebb83324ff31d85c77280a76dac56b9aee) records 659 theorem and lemma entries across 42 Lean 4.35.0 files in the combined aquarius and pulsar proof trees.
 
 ### Earlier measurements and simulations
 
@@ -129,7 +129,7 @@ A cyclotomic divisibility criterion decides equality in an integer-occupancy spe
 
 ### robust amplitude elimination and exact lattice-phase selection
 
-[Paper and exact source](mathematics/analysis/homogeneous-amplitude-elimination/README.md) · [DOI](https://doi.org/10.5281/zenodo.24618350) · [Release](https://github.com/lmtlssss/math/releases/tag/homogeneous-amplitude-elimination-v1.0.0)
+[Paper and exact source](mathematics/analysis/homogeneous-amplitude-elimination/README.md) · [DOI](https://doi.org/10.5281/zenodo.24618350) · [Original release 1.0.0](https://github.com/lmtlssss/math/releases/tag/homogeneous-amplitude-elimination-v1.0.0)
 
 A complete exact selection law for a translating common lattice reduces finite robust designs to residue cells and affine envelopes. It gives rational selection probabilities, expected optima and boundary decisions. A four-design example separates the continuous winner from the phase-selection probabilities. A second theorem proves persistent reversal under arbitrarily fine lattice refinement.
 
@@ -141,7 +141,7 @@ Exact coefficient inequalities classify the stable conjugate-root recurrences wi
 
 ### affine cycles: exact cut defects and minimal retained state
 
-[Paper and exact source](mathematics/analysis/affine-cycles/README.md) · [DOI](https://doi.org/10.5281/zenodo.24618347) · [Release](https://github.com/lmtlssss/math/releases/tag/affine-cycles-v1.0.0)
+[Paper and exact source](mathematics/analysis/affine-cycles/README.md) · [DOI](https://doi.org/10.5281/zenodo.24618347) · [Original release 1.0.0](https://github.com/lmtlssss/math/releases/tag/affine-cycles-v1.0.0)
 
 A transported cyclic cut changes the accumulated affine cost by the prefix-cost row applied to the full-cycle displacement. Exact rank formulas give the minimum linear summaries for all cut defects and all transported cut totals. An affine consistency criterion includes cut-invariant cycles without fixed points. Polynomial derivative coefficients extend the minimum-state result.
 
@@ -149,7 +149,7 @@ A transported cyclic cut changes the accumulated affine cost by the prefix-cost 
 
 Each file is the full **3840 × 2705** native PNG, also archived on Zenodo.
 
-- [Observation-Relative Contraction for Spectral Exact-One Twins / full 4k png](mathematics/discrete-mathematics/spectral-twins-contraction/figures/00-cover-4k.png) · [Zenodo](https://github.com/lmtlssss/math/releases/tag/cyclic-shift-energies-v1.0.0)10.5281/zenodo.24728012)
+- [Observation-Relative Contraction for Spectral Exact-One Twins / full 4k png](mathematics/discrete-mathematics/spectral-twins-contraction/figures/00-cover-4k.png) · [Zenodo](https://doi.org/10.5281/zenodo.24728012)
 - [Cyclic-Shift Energies: Minimal State and Cyclotomic Gaps / full 4k png](mathematics/analysis/cyclic-shift-energies/figures/00-cover-4k.png) · [Zenodo](https://doi.org/10.5281/zenodo.23897127)
 - [Robust Amplitude Elimination and Exact Lattice-Phase Selection / full 4k png](mathematics/analysis/homogeneous-amplitude-elimination/figures/00-cover-4k.png) · [Zenodo](https://doi.org/10.5281/zenodo.24618350)
 - [Sharp Observation Bounds and Minimal Peak Horizons for Damped Recurrences / full 4k png](mathematics/analysis/damped-recurrence-certificates/figures/00-cover-4k.png) · [Zenodo](https://doi.org/10.5281/zenodo.23900237)

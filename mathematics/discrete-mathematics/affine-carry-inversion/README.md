@@ -4,7 +4,7 @@
 
 Mathematics / Discrete mathematics
 
-[Paper](https://github.com/lmtlssss/math/releases/download/affine-carry-note-v1.0.0/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.24618357)
+[Paper](https://zenodo.org/api/records/24618357/files/paper.pdf/content) · [DOI](https://doi.org/10.5281/zenodo.24618357)
 
 For any invertible binary-linear map L on w-bit words, the complete inverse of
 L(a+D)+L(a)=S modulo 2^w is a disjoint union of affine binary cells. Each cell

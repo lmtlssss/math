@@ -4,7 +4,7 @@
 
 Mathematics / Arithmetic automata and exact counting
 
-[Paper](https://github.com/lmtlssss/math/releases/download/shared-input-note-v1.0.0/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.24618369)
+[Paper](https://zenodo.org/api/records/24618369/files/paper.pdf/content) · [DOI](https://doi.org/10.5281/zenodo.24618369)
 
 For m fixed offsets added to the same radix-B input, the joint carry vector at
 cut i has exactly one plus the number of distinct nonzero offset residues

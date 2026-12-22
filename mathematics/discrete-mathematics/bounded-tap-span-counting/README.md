@@ -4,7 +4,7 @@
 
 Mathematics / Discrete mathematics and algorithms
 
-[Paper](https://github.com/lmtlssss/math/releases/download/short-frontier-note-v1.0.0/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.24618362)
+[Paper](https://zenodo.org/api/records/24618362/files/paper.pdf/content) · [DOI](https://doi.org/10.5281/zenodo.24618362)
 
 For `L_w(x) = ROR_r1(x) XOR ROR_r2(x) XOR SHR_s(x)`, solve
 `L_w(a+D) + L_w(a) = S modulo 2^w`, with `0 < s < r1 < r2 < w`.

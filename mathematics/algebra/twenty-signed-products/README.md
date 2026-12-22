@@ -4,7 +4,7 @@
 
 Mathematics / Algebraic complexity
 
-[Paper](https://github.com/lmtlssss/math/releases/download/signed-tensor-note-v1.0.0/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.24618344)
+[Paper](https://zenodo.org/api/records/24618344/files/paper.pdf/content) · [DOI](https://doi.org/10.5281/zenodo.24618344)
 
 The composition tensor of the specified twelve-element monoid has an integer
 factorization with twenty signed rank-one terms. Its nonnegative rank is

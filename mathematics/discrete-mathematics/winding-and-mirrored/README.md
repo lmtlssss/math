@@ -4,7 +4,7 @@
 
 Mathematics / Discrete mathematics
 
-[Paper](https://github.com/colony-technology/math/releases/download/winding-and-mirrored-v1.0.0/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.24618375)
+[Paper](https://zenodo.org/api/records/24618375/files/paper.pdf/content) · [DOI](https://doi.org/10.5281/zenodo.24618375)
 
 The Hilbert map of order k and its mirror image join into one closed Hamiltonian cycle of the periodic 2^(k+1) × 2^k rectangle. The first sheet is traversed forward and the mirrored sheet backward. Every cell occurs once, every step is a unit step, and for every k ≥ 1 the cycle winds once around the periodic direction. The mirror carries the cycle onto its reversal, which winds once in the opposite sense.
 

@@ -4,7 +4,7 @@
 
 Mathematics / Algebra
 
-[Paper](https://github.com/lmtlssss/math/releases/download/binary-algebra-note-v1.0.0/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.24618340)
+[Paper](https://zenodo.org/api/records/24618340/files/paper.pdf/content) · [DOI](https://doi.org/10.5281/zenodo.24618340)
 
 On 32-bit vectors over F2, set
 

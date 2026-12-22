@@ -4,7 +4,7 @@
 
 Mathematics / Discrete mathematics
 
-[Paper](https://github.com/lmtlssss/math/releases/download/three-bit-note-v1.0.0/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.24618370)
+[Paper](https://zenodo.org/api/records/24618370/files/paper.pdf/content) · [DOI](https://doi.org/10.5281/zenodo.24618370)
 
 For a word of width w >= 4, consider
 

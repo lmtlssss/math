@@ -4,7 +4,7 @@
 
 Mathematics / Discrete mathematics
 
-[Paper](https://github.com/colony-technology/math/releases/download/unifier-v1.0.0/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.24618372)
+[Paper](https://zenodo.org/api/records/24618372/files/paper.pdf/content) · [DOI](https://doi.org/10.5281/zenodo.24618372)
 
 Every function f factors as f = enc ∘ τ ∘ dec. Here dec is a surjection onto the exact contraction of f's own observations, τ is a bijection onto the retained keys, and enc is an injection. Any two such factorizations differ by unique bijections. The cost of f is the length of the trit key of its values, ⌈log₃ m⌉ for m values. That length is necessary and sufficient, and for a product of two functions it is additive up to one trit.
 

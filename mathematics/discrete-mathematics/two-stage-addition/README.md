@@ -4,7 +4,7 @@
 
 Mathematics / Discrete mathematics
 
-[Paper](https://github.com/lmtlssss/math/releases/download/addition-state-note-v1.0.0/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.24618293)
+[Paper](https://zenodo.org/api/records/24618293/files/paper.pdf/content) · [DOI](https://doi.org/10.5281/zenodo.24618293)
 
 For fixed radix-B operands C,S,H, add C+S+a modulo B, then add H+b.
 The incoming carries a,b each range over zero and one. The response consists

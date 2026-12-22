@@ -4,7 +4,7 @@
 
 Mathematics / Enumerative combinatorics
 
-[Paper](https://github.com/lmtlssss/math/releases/download/cascade-carry-note-v1.0.0/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.24618367)
+[Paper](https://zenodo.org/api/records/24618367/files/paper.pdf/content) · [DOI](https://doi.org/10.5281/zenodo.24618367)
 
 For radix B >= 2, fix operands x0,...,xk. At stage i, add xi and an independently
 variable bit ai to the preceding residue. Retain the final residue and every

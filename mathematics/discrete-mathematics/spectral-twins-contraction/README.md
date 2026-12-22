@@ -4,7 +4,7 @@
 
 Mathematics / Discrete mathematics
 
-[Paper](https://github.com/colony-technology/math/releases/download/spectral-twins-contraction-v1.1.1/paper.pdf) · [DOI](https://doi.org/10.5281/zenodo.24728012)
+[Paper](https://zenodo.org/api/records/24728012/files/paper.pdf/content) · [DOI](https://doi.org/10.5281/zenodo.24728012)
 
 Rooke Alan Poole's Spectral Twin Benchmark (`PST-009-U` and `PST-009-S`) exhibits two connected strict cubic nine-variable, nine-clause positive ternary exact-one satisfiability instances whose incidence matrices share identical singular spectra, all Gram power traces, integer Smith normal form `diag(1, 1, 1, 1, 1, 1, 1, 1, 0)`, and rank eight over every field, while yielding opposite Boolean model counts `N(A_U) = 0` and `N(A_S) = 1`.
 
