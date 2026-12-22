@@ -9,12 +9,23 @@ mathematical papers and lean 4 proofs by **🜘lmtlssss🜐**.
 
 I set one wire and toss a fair coin for each of the others. I can arrange the wires reversibly so that you can leave any one of them out and read independent fair coins on all the rest. One complete reading tells you which way I set the first wire. I ask how far a relation can travel in this sense, then how often I have to let you back into the machine to read a single number. For Shannon entropy I get two prices for the reading. One comes from a small share of the probability divided among many places. The other comes from moving the share itself. I get $\Theta(\sqrt{N/\varepsilon}+(\ln N)/\varepsilon)$ queries for an error of $\varepsilon$ bits on $N$ labels. The proof in Lean begins with a blank register and ends with the probability of reading the right interval.
 
+[Theorem 4](mathematics/discrete-mathematics/hyper-organization-via-bijective-abilitesophi/lean/JointPrice.lean) gives the tight quantum query bound. For $N\ge 2$ and any fixed $0<\varepsilon\le 1/32$ bits, it reduces to $\Theta(\sqrt N)$. A query applies the purification unitary or its inverse. The estimate succeeds with probability at least $2/3$.
+
 ## aquarius♒︎lab
 
-[Aquarius: Exact Reading and Writing in a Closed Circulation](https://aquariuslab.org/)  
+[Aquarius: Exact Reading and Writing in a Closed Circulation](https://aquariuslab.org/#paper)
+
+20 December 2026 · Version 2.2.2 · [DOI 10.5281/zenodo.25464866](https://doi.org/10.5281/zenodo.25464866) · [All versions](https://doi.org/10.5281/zenodo.24620018) · [Paper and Lean source](https://github.com/aquariuslab/pulsar/tree/main/paper)
+
+A closed circulation carries a computation through repeated returns. Theorem A18(c) states when a change of medium preserves the computation. Theorem A27 gives the work saved by a valid local collision certificate, proves momentum conservation for coupled pods, and separates the predictable trajectory from the new information that crosses the boundary.
+
+The [combined aquarius and pulsar proof ledger](https://github.com/aquariuslab/pulsar) covers 659 theorems and lemmas in 42 Lean 4.35.0 files.
+
+### Earlier measurements and simulations
+
 2 December 2026 · Version 1.8.0 · Concept DOI: [10.5281/zenodo.24620018](https://doi.org/10.5281/zenodo.24620018) (v1.8.0: [10.5281/zenodo.24756098](https://doi.org/10.5281/zenodo.24756098))
 
-Unifies eleven papers from this archive into one boundary-locked reversible architecture (Theorems A0 to A19, including `A19_nested_boundary_erasure`): nesting erasure-free reversible computers inside one fixed boundary locks mandatory Landauer cost to the boundary cut while scaling interior computation across 15 orders of magnitude on stock GPUs today (`4.76e10 TOPS/W` CRT at flat `22.04 mJ` pass, `57.585` bits/particle, `405x` EPFL `twenty`) and to `23,400 TOPS/W` gross INT8 (`11.7M TOPS/W` gate-level, `6.7M x` Tesla T4) in 300 K monocrystalline sapphire simulation. All 148 Lean 4.35.0 declarations across 18 modules are machine-checked on standard axioms alone with zero sorry (proved).
+Version 1.8.0 unifies eleven papers from this archive into one boundary-locked reversible architecture (Theorems A0 to A19, including `A19_nested_boundary_erasure`): nesting erasure-free reversible computers inside one fixed boundary locks mandatory Landauer cost to the boundary cut while scaling interior computation across 15 orders of magnitude on stock GPUs today (`4.76e10 TOPS/W` CRT at flat `22.04 mJ` pass, `57.585` bits/particle, `405x` EPFL `twenty`) and to `23,400 TOPS/W` gross INT8 (`11.7M TOPS/W` gate-level, `6.7M x` Tesla T4) in 300 K monocrystalline sapphire simulation. All 148 Lean 4.35.0 declarations across 18 modules are machine-checked on standard axioms alone with zero sorry (proved).
 
 ## spectral twins contraction
 

@@ -10,6 +10,8 @@ I set one wire and toss a fair coin for each of the others. I can arrange the wi
 
 ## Theorem 4
 
+For $N\ge 2$ labels and $0<\varepsilon\le 1/32$ bits, $Q(N,\varepsilon)$ counts the least worst-case number of queries that estimate Shannon entropy with probability at least $2/3$ of being within $\varepsilon$ bits. One query applies the purification unitary $U$ or its inverse $U^\dagger$. At fixed $\varepsilon$ the bound is $\Theta(\sqrt N)$.
+
 Write $R=\sqrt{N/\varepsilon}+(\ln N)/\varepsilon$. The formal proof gives $2^{-119}R\le Q\le240000004R$. I’ve left the constants in so that you can see where the two variables enter. You can change the number of labels, the accuracy and the dimension of the second register without changing either constant.
 
 [Abilitesophi.Plain.shannon](lean/JointPrice.lean) · [Lean 4.35.0](VERIFICATION.md) · [Audit](evidence/lean_axioms.txt)

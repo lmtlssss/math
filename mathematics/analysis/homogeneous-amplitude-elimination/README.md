@@ -3,11 +3,11 @@
 **🜘lmtlssss🜐 · 28 November 2026 · Version 1.1.0**
 DOI: [10.5281/zenodo.24618350](https://doi.org/10.5281/zenodo.24618350)
 
-A complete exact selection law for a translating common lattice reduces finite robust designs to residue cells and affine envelopes. It gives rational selection probabilities, expected optima and boundary decisions. A four-design example separates the continuous winner from the phase-selection probabilities. A second theorem proves persistent reversal under arbitrarily fine lattice refinement.
+For a finite family of designs, a translating common lattice reduces the choice under all scenario constraints to residue cells and affine envelopes. It gives rational selection probabilities, expected optima and boundary decisions. A four-design example separates the continuous winner from the phase-selection probabilities. A second theorem proves persistent reversal under arbitrarily fine lattice refinement.
 
 ## Principal contribution
 
-The principal contributions are the common-lattice phase-selection law, its exact probability and expectation formula, and the persistent-refinement reversal theorem. Scalar monotonicity, interval elimination, homogeneity and line-envelope geometry are established foundations, not separate originality claims.
+Move the lattice once and the same shift applies to every design. The common phase determines which designs are available and which of them wins. The phase-selection law gives the exact probability of each choice and the expected optimum. The refinement theorem shows how the winner can reverse at arbitrarily fine spacing. The proofs build on scalar monotonicity, interval elimination, homogeneity and line-envelope geometry.
 
 ## Full-resolution mathematical figure
 
@@ -24,9 +24,9 @@ The release includes `paper.pdf`, `00-cover.png` at native 3840-pixel width, `ho
 
 ## Reproduce
 
-Run `python3 verify.py --output evidence/verification.json`, then `python3 verify_extension.py`, from this directory. The second command writes the current figure certificate. Use Python 3.11 or later and the dependencies in `requirements.txt`. The exact checks are: 2400 direct grid instances, including 1533 feasible cases; 200 exact independently propagated state-scaling steps; exact design reversal and empty-grid interval.
+Run `python3 verify.py --output evidence/verification.json`, then `python3 verify_extension.py`, from this directory. The second command writes the current figure certificate. Use Python 3.11 or later and the dependencies in `requirements.txt`. The verifier checks 2400 grid instances, including 1533 feasible cases. It propagates the state independently for 200 scaling steps and checks the design reversal and empty-grid interval exactly.
 
-The principal-discovery checks are: An exact four-design phase diagram, independent origin comparisons and 400 direct grid enumerations; 425 strict refinement-reversal comparisons; exact boundary ties and one-sided feasibility events.
+The second program checks the four-design phase diagram against independent choices of origin and 400 direct grid enumerations. It checks 425 strict reversals under refinement, exact boundary ties and one-sided feasibility events.
 
 Typeset with `xelatex -interaction=nonstopmode -halt-on-error paper.tex` twice. The manuscript uses Latin Modern and Noto Sans Symbols, following earlier notes in the series. The release PDF was also built natively with `tectonic --keep-logs paper.tex` (Tectonic 0.17.0).
 
