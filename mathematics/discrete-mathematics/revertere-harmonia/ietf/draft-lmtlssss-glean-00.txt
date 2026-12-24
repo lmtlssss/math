@@ -1,0 +1,1120 @@
+
+
+
+
+Network Working Group                                           lmtlssss
+Internet-Draft                                         colony.technology
+Intended status: Informational                          24 December 2026
+Expires: 27 June 2027
+
+
+  The glean Law Language for Reversible State Computation in softspace
+                        draft-lmtlssss-glean-00
+
+Abstract
+
+   This document specifies glean, the language in which the laws of
+   softspace are written.  A glean world declares registers, and a law
+   changes them by statements that each have a way back that follows
+   from the form of the statement.  Every law is therefore a bijection
+   of the states of its world, and its inverse is the same text read
+   from its end.  The document gives the source form in ABNF, the
+   meaning of each statement, the derivation of the way back, the
+   conditions under which a law is refused, the form in which lent
+   registers are returned empty, the seal by which a closed world states
+   everything it takes from outside, the checked build, and conformance
+   vectors.  The properties relied on are theorems of the accompanying
+   paper, machine-checked in Lean 4.
+
+Status of This Memo
+
+   This Internet-Draft is submitted in full conformance with the
+   provisions of BCP 78 and BCP 79.
+
+   Internet-Drafts are working documents of the Internet Engineering
+   Task Force (IETF).  Note that other groups may also distribute
+   working documents as Internet-Drafts.  The list of current Internet-
+   Drafts is at https://datatracker.ietf.org/drafts/current/.
+
+   Internet-Drafts are draft documents valid for a maximum of six months
+   and may be updated, replaced, or obsoleted by other documents at any
+   time.  It is inappropriate to use Internet-Drafts as reference
+   material or to cite them other than as "work in progress."
+
+   This Internet-Draft will expire on 27 June 2027.
+
+Copyright Notice
+
+   Copyright (c) 2026 IETF Trust and the persons identified as the
+   document authors.  All rights reserved.
+
+
+
+
+
+
+lmtlssss                  Expires 27 June 2027                  [Page 1]
+
+Internet-Draft           The glean Law Language            December 2026
+
+
+   This document is subject to BCP 78 and the IETF Trust's Legal
+   Provisions Relating to IETF Documents (https://trustee.ietf.org/
+   license-info) in effect on the date of publication of this document.
+   Please review these documents carefully, as they describe your rights
+   and restrictions with respect to this document.  Code Components
+   extracted from this document must include Revised BSD License text as
+   described in Section 4.e of the Trust Legal Provisions and are
+   provided without warranty as described in the Revised BSD License.
+
+Table of Contents
+
+   1.  Introduction  . . . . . . . . . . . . . . . . . . . . . . . .   3
+   2.  Conventions and Requirements Language . . . . . . . . . . . .   3
+   3.  Terminology and System Model  . . . . . . . . . . . . . . . .   3
+   4.  Source Form . . . . . . . . . . . . . . . . . . . . . . . . .   4
+     4.1.  Embedding . . . . . . . . . . . . . . . . . . . . . . . .   4
+     4.2.  Grammar . . . . . . . . . . . . . . . . . . . . . . . . .   4
+     4.3.  Numbers . . . . . . . . . . . . . . . . . . . . . . . . .   6
+   5.  Meaning of Statements . . . . . . . . . . . . . . . . . . . .   6
+     5.1.  Changes . . . . . . . . . . . . . . . . . . . . . . . . .   6
+     5.2.  Exchanges . . . . . . . . . . . . . . . . . . . . . . . .   6
+     5.3.  Where, How Often, and When  . . . . . . . . . . . . . . .   7
+     5.4.  Stamps  . . . . . . . . . . . . . . . . . . . . . . . . .   7
+     5.5.  Laws and Parts within Laws  . . . . . . . . . . . . . . .   7
+     5.6.  Borrowing . . . . . . . . . . . . . . . . . . . . . . . .   7
+     5.7.  Rungs . . . . . . . . . . . . . . . . . . . . . . . . . .   7
+     5.8.  Tables and Looks  . . . . . . . . . . . . . . . . . . . .   8
+   6.  The Way Back  . . . . . . . . . . . . . . . . . . . . . . . .   8
+   7.  Refusals  . . . . . . . . . . . . . . . . . . . . . . . . . .  10
+   8.  Strung Borrowings . . . . . . . . . . . . . . . . . . . . . .  11
+   9.  Closed Worlds and the Seal  . . . . . . . . . . . . . . . . .  11
+   10. The Checked Build . . . . . . . . . . . . . . . . . . . . . .  12
+   11. Printed Form  . . . . . . . . . . . . . . . . . . . . . . . .  13
+   12. Conformance . . . . . . . . . . . . . . . . . . . . . . . . .  13
+     12.1.  A Law and Its Way Back . . . . . . . . . . . . . . . . .  13
+     12.2.  Refused Laws . . . . . . . . . . . . . . . . . . . . . .  14
+     12.3.  Refused Worlds . . . . . . . . . . . . . . . . . . . . .  15
+   13. Security Considerations . . . . . . . . . . . . . . . . . . .  16
+   14. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  16
+   15. References  . . . . . . . . . . . . . . . . . . . . . . . . .  16
+     15.1.  Normative References . . . . . . . . . . . . . . . . . .  16
+     15.2.  Informative References . . . . . . . . . . . . . . . . .  17
+   Appendix A.  The Theorems Relied On . . . . . . . . . . . . . . .  18
+   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  20
+   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  20
+
+
+
+
+
+
+lmtlssss                  Expires 27 June 2027                  [Page 2]
+
+Internet-Draft           The glean Law Language            December 2026
+
+
+1.  Introduction
+
+   The softspace system model [I-D.lmtlssss-softspace] has four parts:
+   an interior state set S, interior maps that are bijections of S, a
+   boundary cut for what enters and leaves, and an observation map onto
+   a quotient.  That document specifies how such a state is carried and
+   sealed.  It leaves open how an interior map is written so that it is
+   a bijection by construction and so that its inverse never has to be
+   written at all.
+
+   glean is that writing.  A glean source text declares a world, which
+   is the state set S, and laws, which are interior maps.  An
+   implementation reads a law once, in the forward direction, decides
+   from the form of its statements that it loses nothing, and derives
+   the inverse from the same text.  A law that could lose something is
+   refused where it stands, with the reason.  The decision does not
+   evaluate any expression of the law.  It inspects which registers each
+   statement changes and which it reads.
+
+   The properties this document relies on are proved in [REVERTERE],
+   where they are numbered R0 to R10 and checked in Lean 4 [LEAN4].
+   Appendix A lists them beside the sections that use them.  The
+   reference implementation is glean 0.7.0 [glean], and each statement
+   of this document about refusals, the seal and the checked build
+   describes that implementation.
+
+   This document specifies the language.  The carriage, sealing and
+   nesting of the state a law acts on are specified in
+   [I-D.lmtlssss-softspace].
+
+2.  Conventions and Requirements Language
+
+   The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
+   "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and
+   "OPTIONAL" in this document are to be interpreted as described in BCP
+   14 [RFC2119] [RFC8174] when, and only when, they appear in all
+   capitals, as shown here.
+
+   The grammar is given in ABNF [RFC5234].  Tokens are separated by
+   white space, which the rules leave out.  The seal is a JSON object
+   [RFC8259].
+
+3.  Terminology and System Model
+
+   A register is a named array of whole numbers of one type.  A place is
+   one element of a register.  A world is a named set of registers, and
+   a state of the world gives a number to every place.  The world is the
+   interior state set S of Section 3 of [I-D.lmtlssss-softspace].
+
+
+
+lmtlssss                  Expires 27 June 2027                  [Page 3]
+
+Internet-Draft           The glean Law Language            December 2026
+
+
+   A statement changes places of the world.  A law is a named sequence
+   of statements together with what it is given, and it is an interior
+   map of the world.  A part is a named sequence of statements that a
+   law can do and undo.  The way back of a law is its inverse, derived
+   as in Section 6.
+
+   A lent register is a register that is no part of the state.  It is
+   nothing, that is zero, before it is borrowed and nothing after it is
+   given back, and it exists only inside a borrowing.  A borrowing is a
+   block that has the use of a stated number of places of one lent
+   register.
+
+   A fn is a named expression over what it is given.  A table and a look
+   belong to open worlds.  A table is an array that program text outside
+   glean keeps, and a look is a call to such text that makes tables from
+   the registers it is handed and changes no register.
+
+   A stamp is a register with a clock.  It holds its starting number
+   until a statement strikes it with the value of the clock, once.
+
+   A closed world is a world all of which is written in glean.  Its seal
+   (Section 9) lists everything a world takes from outside, and for a
+   closed world that list is empty.
+
+   A date is one application of a law.  A law that is applied again and
+   again is said to be run date after date.
+
+4.  Source Form
+
+4.1.  Embedding
+
+   glean 0.7.0 is embedded in Lean 4.35.0.  A source text is a Lean
+   module that imports glean.speak and contains glean commands.  This
+   document specifies the commands world, law and part.  A comment
+   begins with two hyphens and runs to the end of the line.  Names
+   follow the rules for Lean identifiers.  An implementation in another
+   host MUST accept the grammar of Section 4.2 and MAY differ in
+   comments and in the text that surrounds the commands.
+
+4.2.  Grammar
+
+
+
+
+
+
+
+
+
+
+
+lmtlssss                  Expires 27 June 2027                  [Page 4]
+
+Internet-Draft           The glean Law Language            December 2026
+
+
+   world     = "world" name ["closed"] "where"
+               "registers" 1*register
+               ["fns" *fn] ["tables" *table] ["looks" *look]
+   register  = name "[" [size *("," size)] "]" ":" type
+               ["is" string] ["lent"] [clock]
+   size      = name ["<" expr]
+   type      = "i8" / "i16" / "i32" / "i64"
+             / "u8" / "u16" / "u32" / "u64" / range
+   range     = ["-"] number "..<" number ["as" name]
+   clock     = "struck" "at" expr "from" ["-"] number
+   fn        = name "(" [names] ")" "=" expr
+   table     = name "(" [names] ")" "is" string ["all" string]
+   look      = name "(" [names] ")" "is" string
+               ["of" names] "makes" names
+   names     = name *("," name)
+
+   law       = "law" name "(" [names] ")" "of" name block
+             / "law" name "of" name string block
+   part      = "part" name "of" name block
+
+   block     = "{" *statement "}"
+   statement = block / change / turn / swap / trade / when / let
+             / each / once / with / do / undo / rungs / borrow
+   change    = place ("+=" / "-=" / "^=") expr
+   turn      = "turn" place
+   swap      = place "<->" place
+   trade     = "trade" place "by" expr "," place "by" expr
+   when      = "when" expr statement
+   let       = "let" name "=" expr
+   each      = "each" name "<" expr statement
+   once      = "once" place "when" expr statement
+   with      = "with" name "(" [exprs] ")" statement
+   do        = "do" name [renaming]
+   undo      = "undo" name [renaming]
+   renaming  = "where" name "=" name *("," name "=" name)
+   rungs     = "rungs" name "of" expr statement
+   borrow    = "borrow" name "[" number "]" statement
+
+   place     = name "[" [exprs] "]"
+   exprs     = expr *("," expr)
+   expr      = number / name / place / name "(" [exprs] ")"
+             / "(" expr ")" / unary expr / expr binary expr
+             / expr "?" expr ":" expr
+   unary     = "-" / "!" / "~"
+   binary    = "*" / "/" / "%" / "+" / "-" / "<<" / ">>"
+             / "<" / "<=" / ">" / ">=" / "==" / "!="
+             / "&" / "^" / "|" / "&&" / "||"
+
+
+
+
+lmtlssss                  Expires 27 June 2027                  [Page 5]
+
+Internet-Draft           The glean Law Language            December 2026
+
+
+   The binary operators bind in the order in which the rule lists them,
+   by line, the first line most tightly: multiplication, division and
+   remainder; addition and subtraction; shifts; comparisons; bitwise
+   and, exclusive or, and inclusive or, each more loosely than the one
+   before it; logical and; logical or.  The conditional binds most
+   loosely.  The unary operators bind more tightly than any binary
+   operator.
+
+4.3.  Numbers
+
+   A register of type i8 to u64 holds the signed or unsigned whole
+   numbers of that width.  A register of type lo ..< hi holds the whole
+   numbers from lo up to and excluding hi.  In both cases the numbers a
+   register holds form a circle: a change that would pass one end
+   arrives at the other.  The count of numbers on the circle is called
+   its size.
+
+   An expression is evaluated in 64-bit signed whole numbers, with
+   division and remainder as in C.  An expression whose value would
+   leave that range is outside this document; the words addl, subl,
+   mull, shll and shrl of glean 0.7.0 go round at the ends in its place.
+   glean 0.7.0 provides, as fns that an implementation prints with the
+   law, words for numbers with thirty-two bits after the point and words
+   for the single and double formats of [IEEE754], each with one answer
+   on every machine.  These words are named in [glean] and are outside
+   the grammar.
+
+5.  Meaning of Statements
+
+5.1.  Changes
+
+   The statement a[i] += e adds the value of e to the place a[i] on the
+   circle of a.  The statement a[i] -= e subtracts it.  The statement
+   a[i] ^= e replaces the offset of a[i] from the least number of its
+   circle by the exclusive or of that offset and e, and is available
+   only where the size of the circle of a is a power of two.  The
+   statement turn a[i] replaces a[i] by its negative on the circle.
+
+   In each case the place is changed by what the place itself does not
+   say.  It is the one instruction of the language, and Theorem R0 of
+   [REVERTERE] is the proof that it can be undone.
+
+5.2.  Exchanges
+
+   The statement a[i] <-> b[j] exchanges the numbers of two places whose
+   registers have circles of one size.
+
+
+
+
+
+lmtlssss                  Expires 27 June 2027                  [Page 6]
+
+Internet-Draft           The glean Law Language            December 2026
+
+
+   The statement trade a[i] by m, b[j] by n exchanges a remainder of
+   each place for a remainder of the other.  With x the number in a[i]
+   and y the number in b[j], and with division rounding toward negative
+   infinity, a[i] becomes floor(x / m) * n + (y mod n) and b[j] becomes
+   floor(y / n) * m + (x mod m).  The moduli m and n MUST be positive.
+
+5.3.  Where, How Often, and When
+
+   The statement each x < n S does S once for each value of x from 0 up
+   to n - 1.  The statement when c S does S if c is not zero.  The
+   statement let x = e names the value of e for the rest of the block.
+
+   None of these is a branch on data in the sense that the path of the
+   law depends on what S changes.  Section 7 requires that S change
+   nothing that n, c or e reads, so that the way back finds the same
+   count, the same condition and the same value.
+
+5.4.  Stamps
+
+   A register declared struck at CLOCK from START is a stamp.  The
+   statement once a[i] when c S acts when a[i] holds START and c is not
+   zero: it puts the value of CLOCK into a[i] and does S.  On the way
+   back it acts when a[i] holds the value of CLOCK: it undoes S and puts
+   START into a[i].  The condition c is not evaluated on the way back.
+
+5.5.  Laws and Parts within Laws
+
+   The statement do NAME does the statements of the law or part NAME.
+   The statement undo NAME does its way back.  With where a = b, the
+   statements are said of register b wherever NAME names register a.
+
+5.6.  Borrowing
+
+   The statement borrow t[n] S gives S the use of the places t[0] to t[n
+   - 1] of the lent register t.  The places are zero when S begins.
+   They MUST be zero when S ends.  Section 8 gives the form in which
+   that follows from the text.
+
+5.7.  Rungs
+
+   The statement rungs j of n S does S once for each bit of n that is
+   one among the positions 0 to 62, with j the position of the bit, from
+   the lowest position upward.  It is used with a law in which rung j
+   stands for two to the power j dates, so that n dates are crossed in
+   one step for every bit n is written with.  On the way back the same
+   rungs are taken from the highest position downward.
+
+
+
+
+
+lmtlssss                  Expires 27 June 2027                  [Page 7]
+
+Internet-Draft           The glean Law Language            December 2026
+
+
+5.8.  Tables and Looks
+
+   The statement with f(args) S calls the look f and does S with the
+   tables f makes.  A look changes no register.  Tables and looks are
+   available in open worlds only.
+
+6.  The Way Back
+
+   An implementation MUST derive the way back of every law from the text
+   of the law, by the rules of this section.  It MUST NOT accept a way
+   back written by hand.
+
+   The way back of a sequence of statements is the sequence of their
+   ways back in the opposite order.  The way back of each statement is
+   given below.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+lmtlssss                  Expires 27 June 2027                  [Page 8]
+
+Internet-Draft           The glean Law Language            December 2026
+
+
+     +============================+=================================+
+     | Statement                  | Way back                        |
+     +============================+=================================+
+     | a[i] += e                  | a[i] -= e                       |
+     +----------------------------+---------------------------------+
+     | a[i] -= e                  | a[i] += e                       |
+     +----------------------------+---------------------------------+
+     | a[i] ^= e                  | the same statement              |
+     +----------------------------+---------------------------------+
+     | turn a[i]                  | the same statement              |
+     +----------------------------+---------------------------------+
+     | a[i] <-> b[j]              | the same statement              |
+     +----------------------------+---------------------------------+
+     | trade a[i] by m, b[j] by n | trade a[i] by n, b[j] by m      |
+     +----------------------------+---------------------------------+
+     | when c S                   | when c and the way back of S    |
+     +----------------------------+---------------------------------+
+     | let x = e and the rest R   | let x = e and the way back of R |
+     +----------------------------+---------------------------------+
+     | each x < n S               | the way back of S for x from n  |
+     |                            | - 1 down to 0                   |
+     +----------------------------+---------------------------------+
+     | once a[i] when c S         | as in Section 5.4               |
+     +----------------------------+---------------------------------+
+     | with f(args) S             | with f(args) and the way back   |
+     |                            | of S                            |
+     +----------------------------+---------------------------------+
+     | do NAME                    | undo NAME                       |
+     +----------------------------+---------------------------------+
+     | undo NAME                  | do NAME                         |
+     +----------------------------+---------------------------------+
+     | rungs j of n S             | the way back of S on the same   |
+     |                            | rungs, highest first            |
+     +----------------------------+---------------------------------+
+     | borrow t[n] S              | borrow t[n] and the way back of |
+     |                            | S                               |
+     +----------------------------+---------------------------------+
+
+                                 Table 1
+
+   For a law that is not refused, the law followed by its way back
+   leaves every place as it was, and so does the way back followed by
+   the law (Theorem R1).  The derivation evaluates no expression
+   (Theorem R2).
+
+
+
+
+
+
+
+lmtlssss                  Expires 27 June 2027                  [Page 9]
+
+Internet-Draft           The glean Law Language            December 2026
+
+
+7.  Refusals
+
+   An implementation MUST refuse a law or a world to which any rule of
+   this section applies, MUST report the statement or the declaration
+   and the rule, and MUST NOT print any part of a refused law.  In the
+   rules, a statement writes the registers it changes, and an expression
+   reads the registers it names.
+
+   1.   A change of a[i] whose expression, or whose index, reads a.
+
+   2.   An exclusive or on a register whose circle is not a power of two
+        in size.
+
+   3.   An exchange of two places whose registers have circles of
+        different sizes, or whose indices read either register.
+
+   4.   A trade of a register with itself, or one whose indices or
+        moduli read either register.
+
+   5.   A when, a let or an each whose statement writes a register that
+        its condition, its value or its count reads.
+
+   6.   A once on a register that has no clock; one whose statement
+        writes the stamp; one whose clock or index reads the stamp; and
+        one whose statement writes a register that its clock or index
+        reads.
+
+   7.   A with whose statement writes a register that the look is asked
+        with or was handed, or a register that the clock of such a
+        register reads.
+
+   8.   A use of a lent register outside a borrowing of it; a use of a
+        place of it past the number that was borrowed; and a lent
+        register whose declaration gives it a count.
+
+   9.   A closed world that has a table or a look, or a register that is
+        neither laid by the implementation nor lent; and, in a closed
+        world, a call of a fn that is not written in the world, and a
+        law that does not name what it is given.
+
+   10.  A fn whose expression reads a register.
+
+   Rules 1 to 7 are the conditions under which a statement is a lawful
+   letter, or a word of lawful letters, in the sense of [REVERTERE].  A
+   law that passes them is a bijection of the states of its world.
+
+
+
+
+
+
+lmtlssss                  Expires 27 June 2027                 [Page 10]
+
+Internet-Draft           The glean Law Language            December 2026
+
+
+8.  Strung Borrowings
+
+   A borrowing is strung when its statement has three parts in this
+   order: a sequence B of statements; a sequence R of statements that
+   write no register that B writes or reads; and the way back of B.  B
+   is the braid and R is the reading.
+
+   For a strung borrowing, the lent places are zero when the statement
+   ends, every register that R does not write holds what it held when
+   the statement began, and the registers R writes hold what R put
+   there.  This is Theorem R4.  It asks nothing of the numbers, and it
+   holds for every state.
+
+   The usual way to write a strung borrowing is borrow t[n] { do P R
+   undo P } with P a part.
+
+   An implementation SHOULD decide for each borrowing whether it is
+   strung.  For a borrowing that is not strung, or that the
+   implementation has not decided, the requirement of Section 5.6 that
+   the places be zero at the end is a question about the numbers, and
+   the checked build (Section 10) MUST ask it. glean 0.7.0 asks it of
+   every borrowing.
+
+9.  Closed Worlds and the Seal
+
+   For every world an implementation MUST be able to give the seal, a
+   JSON object with these members.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+lmtlssss                  Expires 27 June 2027                 [Page 11]
+
+Internet-Draft           The glean Law Language            December 2026
+
+
+        +===========+=============================================+
+        | Member    | Value                                       |
+        +===========+=============================================+
+        | glean     | the version of the implementation, a string |
+        +-----------+---------------------------------------------+
+        | world     | the name of the world                       |
+        +-----------+---------------------------------------------+
+        | closed    | true if the world is declared closed        |
+        +-----------+---------------------------------------------+
+        | bytes     | the size of the state in bytes, as an       |
+        |           | expression in a string                      |
+        +-----------+---------------------------------------------+
+        | registers | an array with, for each register, its name, |
+        |           | its type, the least number it holds (from), |
+        |           | the size of its circle (numbers), and how   |
+        |           | many places it has in each direction (laid) |
+        +-----------+---------------------------------------------+
+        | lent      | the names of the lent registers             |
+        +-----------+---------------------------------------------+
+        | fns       | the names of the fns                        |
+        +-----------+---------------------------------------------+
+        | laws      | an array with, for each law, its name, what |
+        |           | it is given, the number of its rungs, and   |
+        |           | the names it asks of the world              |
+        +-----------+---------------------------------------------+
+        | foreign   | everything the world takes that the         |
+        |           | implementation did not print                |
+        +-----------+---------------------------------------------+
+
+                                  Table 2
+
+   For a closed world the member foreign MUST be the empty array.  A
+   verifier that holds a seal with closed true and foreign empty knows
+   that every byte of the state and every instruction of every law was
+   laid or printed by the implementation.
+
+10.  The Checked Build
+
+   Four requirements are about the numbers of a run.  An implementation
+   MUST provide a build in which each of them is examined wherever it
+   arises, and counted.
+
+   1.  What two registers trade is counted in ones and fits the circle
+       of the register that receives it.
+
+   2.  A stamp is struck by a value of the clock that it can hold and
+       does not hold yet.
+
+
+
+
+lmtlssss                  Expires 27 June 2027                 [Page 12]
+
+Internet-Draft           The glean Law Language            December 2026
+
+
+   3.  What was borrowed is zero when it is given back.
+
+   4.  A look sees afterwards what it saw before.
+
+   The checked build MUST report how many numbers were examined and how
+   many were wrong. glean 0.7.0 selects it with the C macro GLEAN_TRUE
+   and reports "N numbers were asked for and M of them were wrong".  A
+   conforming run reports M equal to zero.
+
+11.  Printed Form
+
+   glean 0.7.0 prints C.  For a world W it prints a type W whose every
+   byte belongs to a register.  For a law NAME it prints two functions,
+   NAME and NAME_back, that take a pointer to a W followed by what the
+   law is given.  An implementation that prints another language MUST
+   print the law and its way back from the one source text, and MUST lay
+   the registers so that a state of the world is one contiguous object
+   with no byte that is no register's.
+
+12.  Conformance
+
+   An implementation conforms to this document if it accepts the grammar
+   of Section 4.2, gives each statement the meaning of Section 5,
+   derives the way back as in Section 6, refuses as in Section 7, gives
+   the seal of Section 9 and provides the checked build of Section 10.
+   The refused laws and worlds of this section are the reference
+   implementation's own tests [glean]. glean 0.7.0 was given every
+   vector of this section, and the runs are kept with [REVERTERE].
+
+12.1.  A Law and Its Way Back
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+lmtlssss                  Expires 27 June 2027                 [Page 13]
+
+Internet-Draft           The glean Law Language            December 2026
+
+
+   world one closed where
+     registers
+       place[k < 1]  : i64
+       word[k < 1]   : i64
+       turned[k < 1] : i64
+       t[k] : i64 lent
+
+   part down of one { place[0] += word[0] }
+   law figure() of one {
+     turned[0] -= word[0]
+     do down
+     turned[0] -= place[0]
+     undo down
+     turned[0] -= place[0]
+   }
+   part below of one { t[0] += place[0]  t[0] += word[0] }
+   law figure_lent() of one {
+     turned[0] -= word[0]
+     borrow t[1] { do below  turned[0] -= t[0]  undo below }
+     turned[0] -= place[0]
+   }
+
+   From the state in which place, word and turned hold 4, 29 and 67,
+   each of the two laws MUST leave 4, 29 and 1, and the way back of each
+   MUST leave 4, 29 and 67.  The borrowing in the second law is strung.
+   In the checked build the run MUST report no wrong number, and the
+   seal MUST have closed true and foreign empty.
+
+12.2.  Refused Laws
+
+   Each law of this section MUST be refused, under the rule named beside
+   it.  In the open world small, the registers x and v hold 32-bit
+   signed numbers, n holds one, d holds the numbers 0 ..< 100, met is a
+   stamp, and the look pulls is handed x and makes the table pull.
+
+   v[0] += v[0] * 3                                  -- rule 1
+   each i < 63 { v[i] += v[i + 1] }                  -- rule 1
+   d[0] ^= 5                                         -- rule 2
+   d[0] <-> x[0]                                     -- rule 3
+   trade v[0] by x[1], x[0] by 7                     -- rule 4
+   when v[0] > 7 { v[1] += 1 }                       -- rule 5
+   let k = x[0]  x[k] += 1                           -- rule 5
+   each i < n[0] { n[0] += 1 }                       -- rule 5
+   once met[0] when 1 { met[1] += 1 }                -- rule 6
+   with pulls() { each i < 64 {
+     v[i] += pull(i)  x[i] += v[i] } }               -- rule 7
+
+
+
+
+
+lmtlssss                  Expires 27 June 2027                 [Page 14]
+
+Internet-Draft           The glean Law Language            December 2026
+
+
+   In the closed world shut, the register a holds 32-bit signed numbers
+   and t is lent.
+
+   law c1(k) of shut { a[0] += outside(k) }          -- rule 9
+   law c2 of shut "shut *w" { a[1] += 1 }            -- rule 9
+   law c3() of shut { t[0] ^= a[0] }                 -- rule 8
+   law c4() of shut {
+     borrow t[2] { t[2] ^= a[0]  t[2] ^= a[0] } }    -- rule 8
+
+12.3.  Refused Worlds
+
+   Each world of this section MUST be refused, under the rule named
+   beside it.
+
+   world loose closed where                          -- rule 9
+     registers
+       a[i < 4] : i32
+     tables
+       far(i) is "F->far[$i]"
+
+   world lent closed where                           -- rule 9
+     registers
+       a[i < 4] : i32
+       b[] : i32 is "S->b"
+
+   world leans closed where                          -- rule 9
+     registers
+       a[i < 4] : i32
+     fns
+       twice(k) = outside(k) * 2
+
+   world keeps where                                 -- rule 10
+     registers
+       a[i < 4] : i32
+     fns
+       peeks(k) = a[k] + 1
+
+   world wide closed where                           -- rule 8
+     registers
+       a[i < 4] : i32
+       t[k < 8] : i32 lent
+
+
+
+
+
+
+
+
+
+
+lmtlssss                  Expires 27 June 2027                 [Page 15]
+
+Internet-Draft           The glean Law Language            December 2026
+
+
+13.  Security Considerations
+
+   A law is a bijection of the state it is given, so a law cannot
+   destroy state: whatever it did, its way back restores.  This holds
+   for the state of the world and for nothing else.  What a law hands
+   across the boundary of [I-D.lmtlssss-softspace] is outside it, and a
+   way back does not recall it.
+
+   The decision that a law loses nothing is made on the form of its
+   statements, and the printed code is trusted to mean what the
+   statements mean.  The checked build examines the four requirements
+   that depend on the numbers, on the runs it is given.  A deployment
+   that relies on a law for states it has not run in the checked build
+   relies, for the borrowings that are not strung and for trades, stamps
+   and looks, on an argument that the numbers will fit.
+
+   A lent register is zero outside its borrowing, so a strung borrowing
+   leaves no residue of the work it carried.  This concerns the contents
+   of the state.  It says nothing of the time a law takes or of the
+   memory it touches, and an implementation that needs those to be
+   independent of the data has to arrange it separately.
+
+   The seal of a closed world lets a verifier confirm that a world takes
+   nothing from outside.  It is a statement by the implementation, and
+   it is as trustworthy as the implementation that gave it.  A verifier
+   that needs more SHOULD rebuild the seal from the source text.
+
+14.  IANA Considerations
+
+   This document has no IANA actions.
+
+15.  References
+
+15.1.  Normative References
+
+   [I-D.lmtlssss-softspace]
+              lmtlssss, "softspace and softerspace. Boundary-Locked and
+              Nested Reversible State Spaces, Nested softspace Thinking,
+              Pure-softspace Training, Boundary-Cut Fanout, and
+              Verifiable Cavity Memory", Work in Progress, Internet-
+              Draft, draft-lmtlssss-softspace-04, 17 December 2026,
+              <https://datatracker.ietf.org/doc/draft-lmtlssss-
+              softspace/>.
+
+   [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
+              Requirement Levels", BCP 14, RFC 2119,
+              DOI 10.17487/RFC2119, March 1997,
+              <https://www.rfc-editor.org/rfc/rfc2119>.
+
+
+
+lmtlssss                  Expires 27 June 2027                 [Page 16]
+
+Internet-Draft           The glean Law Language            December 2026
+
+
+   [RFC5234]  Crocker, D., Ed. and P. Overell, "Augmented BNF for Syntax
+              Specifications: ABNF", STD 68, RFC 5234,
+              DOI 10.17487/RFC5234, January 2008,
+              <https://www.rfc-editor.org/rfc/rfc5234>.
+
+   [RFC8174]  Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC
+              2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
+              May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
+
+   [RFC8259]  Bray, T., Ed., "The JavaScript Object Notation (JSON) Data
+              Interchange Format", STD 90, RFC 8259,
+              DOI 10.17487/RFC8259, December 2017,
+              <https://www.rfc-editor.org/rfc/rfc8259>.
+
+15.2.  Informative References
+
+   [BENNETT]  Bennett, C. H., "Logical Reversibility of Computation",
+              IBM Journal of Research and Development 17, pp. 525-532,
+              DOI 10.1147/rd.176.0525, 1973,
+              <https://doi.org/10.1147/rd.176.0525>.
+
+   [glean]    colony.technology, "glean, a Lean 4.35.0 toolchain in
+              softspace and the language its laws are written in",
+              Version 0.7.0, December 2026,
+              <https://git.colony.technology/glean>.
+
+   [IEEE754]  IEEE, "IEEE Standard for Floating-Point Arithmetic",
+              IEEE 754-2019, DOI 10.1109/IEEESTD.2019.8766229, 2019,
+              <https://doi.org/10.1109/IEEESTD.2019.8766229>.
+
+   [LANDAUER] Landauer, R., "Irreversibility and Heat Generation in the
+              Computing Process", IBM Journal of Research and
+              Development 5, pp. 183-191, DOI 10.1147/rd.53.0183, 1961,
+              <https://doi.org/10.1147/rd.53.0183>.
+
+   [LEAN4]    de Moura, L. and S. Ullrich, "The Lean 4 Theorem Prover
+              and Programming Language", Automated Deduction, CADE 28,
+              Lecture Notes in Computer Science 12699,
+              DOI 10.1007/978-3-030-79876-5_37, 2021,
+              <https://doi.org/10.1007/978-3-030-79876-5_37>.
+
+   [REVERTERE]
+              lmtlssss, "revertere harmonia. Harmonic programming
+              linguistics for reversible state computation", Version
+              1.0.1, 24 December 2026,
+              <https://doi.org/10.5281/zenodo.25609328>.
+
+
+
+
+
+lmtlssss                  Expires 27 June 2027                 [Page 17]
+
+Internet-Draft           The glean Law Language            December 2026
+
+
+Appendix A.  The Theorems Relied On
+
+   The theorems are those of [REVERTERE].  Each is checked in Lean
+   4.35.0 with no library beyond its core, on the axioms propext and
+   Quot.sound at most.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+lmtlssss                  Expires 27 June 2027                 [Page 18]
+
+Internet-Draft           The glean Law Language            December 2026
+
+
+   +=========+=============================================+===========+
+   | Theorem | Statement                                   | Used in   |
+   +=========+=============================================+===========+
+   | R0      | A lawful letter followed by its inverse     | Section   |
+   |         | leaves every place as it was.               | 5.1       |
+   +---------+---------------------------------------------+-----------+
+   | R1      | A lawful word followed by its way back      | Section   |
+   |         | leaves every place as it was, and           | 6         |
+   |         | conversely.                                 |           |
+   +---------+---------------------------------------------+-----------+
+   | R2      | R0 and R1 use of an expression only which   | Section   |
+   |         | places it reads.                            | 6,        |
+   |         |                                             | Section   |
+   |         |                                             | 7         |
+   +---------+---------------------------------------------+-----------+
+   | R3      | Where a law has a way back, the states      |           |
+   |         | compatible with a terminal constraint are   |           |
+   |         | the image of the constraint under the way   |           |
+   |         | back.                                       |           |
+   +---------+---------------------------------------------+-----------+
+   | R4      | A braid, a reading apart from it, and the   | Section   |
+   |         | way back of the braid leave nothing changed | 8         |
+   |         | but what the reading wrote.                 |           |
+   +---------+---------------------------------------------+-----------+
+   | R5      | Words that write and read separate places   |           |
+   |         | can be done in either order.                |           |
+   +---------+---------------------------------------------+-----------+
+   | R6      | A law that returns in one world returns in  |           |
+   |         | every world of a nest.                      |           |
+   +---------+---------------------------------------------+-----------+
+   | R7      | An ordinary program that writes each wire   | Section   |
+   |         | once, laid on wires that are zero, computes | 8         |
+   |         | what the ordinary machine computes, and its |           |
+   |         | way back is the same sequence reversed.     |           |
+   +---------+---------------------------------------------+-----------+
+   | R8      | A law run for k dates is undone by its way  | Section   |
+   |         | back run for k dates.                       | 3         |
+   +---------+---------------------------------------------+-----------+
+   | R9      | With as many lent places as places, every   |           |
+   |         | bijection of the states is a lawful word.   |           |
+   +---------+---------------------------------------------+-----------+
+   | R10     | A word followed by its turn is its own turn | Section   |
+   |         | and leaves every place as it was.           | 12.1      |
+   +---------+---------------------------------------------+-----------+
+
+                                  Table 3
+
+
+
+
+
+lmtlssss                  Expires 27 June 2027                 [Page 19]
+
+Internet-Draft           The glean Law Language            December 2026
+
+
+Acknowledgments
+
+   The reversible lift of a rule, the contract between a native law and
+   the ordinary machine it stands for, and the minimal reversible
+   allocation that a borrowing realizes are due to J. "greebledmind" A.
+   The construction by which a computation copies its answer and undoes
+   its work is due to Bennett [BENNETT], and the cost of erasure that a
+   law avoids is due to Landauer [LANDAUER].
+
+Author's Address
+
+   lmtlssss
+   colony.technology
+   Email: lmtlssss@colony.technology
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+lmtlssss                  Expires 27 June 2027                 [Page 20]

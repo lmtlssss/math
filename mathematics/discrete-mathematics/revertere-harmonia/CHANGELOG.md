@@ -1,0 +1,11 @@
+# Version 1.0.1 · 24 December 2026
+
+[Paper](paper.pdf) · [DOI 10.5281/zenodo.25609328](https://doi.org/10.5281/zenodo.25609328) · [Release](https://github.com/lmtlssss/math/releases/tag/revertere-harmonia-v1.0.1)
+
+Each theorem and its proof share a page. Figure 1 has more room for the two directions of time. The words, equations and proofs are the same.
+
+# Version 1.0.0 · 24 December 2026
+
+One sentence of Heraclitus runs through the paper: what is at variance with itself agrees with itself, a back-turning harmony, as of the bow and the lyre. The paper sets out a language in which every sentence is strung that way, proves eleven theorems of it in Lean 4.35.0, and sets the calculus beside glean 0.7.0 as it stands. The figure of the paper says the sentence in numerals: 29, turned, reads 67, and 67 less 29, less 33, less 4, is 1.
+
+The release holds the paper, one Lean module, the executable verification with its receipt, the figure as a closed world of glean, and the Internet-Draft draft-lmtlssss-glean-00, with every vector of it run through glean 0.7.0.

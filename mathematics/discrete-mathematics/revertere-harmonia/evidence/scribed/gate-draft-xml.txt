@@ -1,0 +1,6 @@
+scribed gate: PASS  draft-lmtlssss-glean-00.xml  sha256=84380eefeb44059c...
+  lint      PASS (0/266 flagged)
+  operator  PASS (dist=0.0 slop=0.00 sab=0.00)
+  ranker    PASS (score=86.09)
+  meter     FAIL (cadence=19% blended=0% synthetic=81% via=proxy bar=94%)
+exit 0

@@ -15,7 +15,8 @@
       "mathematics/discrete-mathematics/ternary-braiding-of-ordered-dimensions/lean/Distinguish.lean",
       "mathematics/discrete-mathematics/ternary-braiding-of-ordered-dimensions/lean/Brunnian.lean",
       "mathematics/discrete-mathematics/ternary-braiding-of-ordered-dimensions/lean/ThreadTheorem.lean",
-      "mathematics/discrete-mathematics/ternary-braiding-of-ordered-dimensions/lean/Independent.lean"
+      "mathematics/discrete-mathematics/ternary-braiding-of-ordered-dimensions/lean/Independent.lean",
+      "mathematics/discrete-mathematics/revertere-harmonia/lean/Revertere.lean"
     ],
     "required_theorems": [
       "capped_impl_violates_full_domain",

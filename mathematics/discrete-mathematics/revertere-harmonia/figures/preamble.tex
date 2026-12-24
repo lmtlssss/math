@@ -1,0 +1,8 @@
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\IfFontExistsTF{cmunrm.otf}{\newfontfamily\ionic{cmunrm.otf}}{\IfFontExistsTF{Times New Roman}{\newfontfamily\ionic{Times New Roman}}{\newfontfamily\ionic{Arial Unicode MS}}}
+\usepackage{amsmath,amssymb,graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\newcommand{\bk}[1]{\overline{#1}}
+\newcommand{\turned}[1]{\rotatebox[origin=c]{180}{#1}}

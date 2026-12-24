@@ -1,0 +1,11 @@
+one: 67 less 29, less 33, less 4, is 1, 45d2c3449862df83, returned
+one: 67 less 29, less 33, less 4, is 1, 45d2c3449862df83, returned
+2 numbers were asked for and 0 of them were wrong
+one: 67 less 29, less 33, less 4, is 1, 45d2c3449862df83, returned
+{"glean": "0.7.0", "world": "one", "closed": true, "bytes": "sizeof(int64_t) * (1) + sizeof(int64_t) * (1) + sizeof(int64_t) * (1)",
+ "registers": [{"name": "place", "type": "int64_t", "from": -9223372036854775808, "numbers": 18446744073709551616, "laid": ["1"]}, {"name": "word", "type": "int64_t", "from": -9223372036854775808, "numbers": 18446744073709551616, "laid": ["1"]}, {"name": "turned", "type": "int64_t", "from": -9223372036854775808, "numbers": 18446744073709551616, "laid": ["1"]}, {"name": "t", "type": "int64_t", "from": -9223372036854775808, "numbers": 18446744073709551616, "laid": []}],
+ "lent": ["t"],
+ "fns": [],
+ "laws": [{"name": "figure", "given": "one *w", "rungs": 0, "asks": []}, {"name": "figure_lent", "given": "one *w", "rungs": 0, "asks": []}],
+ "foreign": []}
+exit 0

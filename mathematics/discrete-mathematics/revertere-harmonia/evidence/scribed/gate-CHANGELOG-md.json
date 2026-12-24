@@ -1,0 +1,53 @@
+{
+  "schema": "colony.scribe.gate.v1",
+  "version": "1.0.0",
+  "file": "CHANGELOG.md",
+  "sha256": "693196aff899979f4e889060047709d439ae4d4818c8256490973238e821568f",
+  "status": "PASS",
+  "checks": {
+    "lint": {
+      "ok": true,
+      "flagged": 0,
+      "total": 10,
+      "hits": []
+    },
+    "operator": {
+      "ok": true,
+      "dist": 0.0,
+      "slop_load": 0.0,
+      "self_sabotage": 0.0,
+      "top_actions": []
+    },
+    "ranker": {
+      "ok": true,
+      "score": 65.85,
+      "hard_pass": true
+    },
+    "factdiff": {
+      "ok": true,
+      "checked": false,
+      "summary": null
+    },
+    "meter": {
+      "ok": false,
+      "mode": "reference",
+      "available": true,
+      "checked": true,
+      "bar": 94,
+      "skipped_reason": null,
+      "result": {
+        "cadence_score": 0,
+        "editorial_pct": 0,
+        "blended_pct": 0,
+        "synthetic_pct": 100,
+        "fraction_editorial": 0.0,
+        "fraction_blended": 0.0,
+        "fraction_synthetic": 1.0,
+        "words": 165,
+        "paragraphs": 6,
+        "elapsed_s": 7.45,
+        "via": "proxy"
+      }
+    }
+  }
+}

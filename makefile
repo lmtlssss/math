@@ -10,6 +10,7 @@ VERIFY_FULL_SRC := mathematics/discrete-mathematics/two-stage-addition/verify_fu
 CHECK_SMALL_SRC := mathematics/discrete-mathematics/bounded-tap-span-counting/check_small.cpp
 FRONTIER_SRC    := mathematics/discrete-mathematics/bounded-tap-span-counting/frontier.cpp
 
+LEAN_ROOT_REVERTERE := mathematics/discrete-mathematics/revertere-harmonia/lean
 LEAN_ROOT_TERNARY := mathematics/discrete-mathematics/ternary-braiding-of-ordered-dimensions/lean
 LEAN_ROOT_ABILITESOPHI := mathematics/discrete-mathematics/hyper-organization-via-bijective-abilitesophi/lean
 LEAN_ROOT_SPECTRAL  := mathematics/discrete-mathematics/spectral-twins-contraction/lean
@@ -17,7 +18,7 @@ LEAN_ROOT_THREE_BIT := mathematics/discrete-mathematics/three-bit-cyclic-inversi
 LEAN_ROOT_UNIFIER   := mathematics/discrete-mathematics/unifier/lean
 LEAN_ROOT_WINDING   := mathematics/discrete-mathematics/winding-and-mirrored/lean
 
-.PHONY: all verify_full check_small frontier test lean-reverse-uno lean-spectral-twins lean-three-bit lean-unifier lean-winding lean-abilitesophi lean-ternary lean-all lean-toolchains clean
+.PHONY: all verify_full check_small frontier test lean-reverse-uno lean-spectral-twins lean-three-bit lean-unifier lean-winding lean-abilitesophi lean-ternary lean-revertere lean-all lean-toolchains clean
 
 all: verify_full check_small frontier
 
@@ -52,11 +53,11 @@ lean-reverse-uno:
 	$(LEAN) -DwarningAsError=true proofs/lean/reverse_uno.lean
 
 lean-toolchains:
-	@for root in $(LEAN_ROOT_SPECTRAL) $(LEAN_ROOT_THREE_BIT) $(LEAN_ROOT_UNIFIER) $(LEAN_ROOT_WINDING) $(LEAN_ROOT_ABILITESOPHI) $(LEAN_ROOT_TERNARY); do \
+	@for root in $(LEAN_ROOT_SPECTRAL) $(LEAN_ROOT_THREE_BIT) $(LEAN_ROOT_UNIFIER) $(LEAN_ROOT_WINDING) $(LEAN_ROOT_ABILITESOPHI) $(LEAN_ROOT_TERNARY) $(LEAN_ROOT_REVERTERE); do \
 		tc=$$(cat "$$root/lean-toolchain" | tr -d '[:space:]'); \
 		test "$$tc" = "leanprover/lean4:v4.35.0" || (echo "toolchain mismatch in $$root: $$tc"; exit 1); \
 	done
-	@echo "all 5 lean project roots pinned to leanprover/lean4:v4.35.0"
+	@echo "all 7 lean project roots pinned to leanprover/lean4:v4.35.0"
 
 lean-spectral-twins:
 	cd $(LEAN_ROOT_SPECTRAL) && $(LAKE) build SpectralTwins && $(LAKE) env $(LEAN) -DwarningAsError=true AxiomCheck.lean
@@ -76,7 +77,10 @@ lean-abilitesophi:
 lean-ternary:
 	bash "$(LEAN_ROOT_TERNARY)/check.sh"
 
-lean-all: lean-ternary lean-abilitesophi lean-reverse-uno lean-toolchains lean-spectral-twins lean-three-bit lean-unifier lean-winding
+lean-revertere:
+	LEAN="$(LEAN)" bash "$(LEAN_ROOT_REVERTERE)/check.sh"
+
+lean-all: lean-revertere lean-ternary lean-abilitesophi lean-reverse-uno lean-toolchains lean-spectral-twins lean-three-bit lean-unifier lean-winding
 
 clean:
 	rm -rf $(BUILD_DIR)

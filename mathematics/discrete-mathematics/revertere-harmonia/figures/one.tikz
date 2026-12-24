@@ -1,0 +1,9 @@
+\begin{tikzpicture}[>=Stealth]
+\node[font=\fontsize{46}{50}\selectfont] at (-4.3,0) {1};
+\node[font=\fontsize{30}{34}\selectfont] at (-3.1,0) {=};
+\node[font=\fontsize{30}{34}\selectfont] at (-1.25,0) {29};
+\node[font=\fontsize{30}{34}\selectfont] at (1.25,0) {\turned{29}};
+\draw[<->, line width=0.9pt] (0,-0.42) -- (0,0.42);
+\node[font=\fontsize{30}{34}\selectfont] at (0.1,1.45) {4};
+\node[font=\fontsize{30}{34}\selectfont] at (0,-1.5) {33};
+\end{tikzpicture}

@@ -1,0 +1,53 @@
+{
+  "schema": "colony.scribe.gate.v1",
+  "version": "1.0.0",
+  "file": "draft-lmtlssss-glean-00.xml",
+  "sha256": "84380eefeb44059c5619f376a2840b56e5883977704602c72d5212c23d7ed69b",
+  "status": "PASS",
+  "checks": {
+    "lint": {
+      "ok": true,
+      "flagged": 0,
+      "total": 266,
+      "hits": []
+    },
+    "operator": {
+      "ok": true,
+      "dist": 0.0,
+      "slop_load": 0.0,
+      "self_sabotage": 0.0,
+      "top_actions": []
+    },
+    "ranker": {
+      "ok": true,
+      "score": 86.09,
+      "hard_pass": true
+    },
+    "factdiff": {
+      "ok": true,
+      "checked": false,
+      "summary": null
+    },
+    "meter": {
+      "ok": false,
+      "mode": "reference",
+      "available": true,
+      "checked": true,
+      "bar": 94,
+      "skipped_reason": null,
+      "result": {
+        "cadence_score": 19,
+        "editorial_pct": 19,
+        "blended_pct": 0,
+        "synthetic_pct": 81,
+        "fraction_editorial": 0.19,
+        "fraction_blended": 0.0,
+        "fraction_synthetic": 0.81,
+        "words": 3799,
+        "paragraphs": 177,
+        "elapsed_s": 11.36,
+        "via": "proxy"
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+\begin{tikzpicture}[>=Stealth, every node/.style={font=\small}, box/.style={draw, minimum width=8mm, minimum height=7mm}]
+\foreach \i/\t in {0/$\ell_1$,1/$\ell_2$,2/$\cdots$,3/$\ell_n$} \node[box] at (\i*0.95,0) {\t};
+\node[box, fill=black!10] at (4.5,0) {$r$};
+\foreach \i/\t in {0/$\bk{\ell_n}$,1/$\cdots$,2/$\bk{\ell_2}$,3/$\bk{\ell_1}$} \node[box] at (6.15+\i*0.95,0) {\t};
+\draw (-0.45,-0.75) -- node[below=2pt] {the braid $b$} (3.3,-0.75);
+\draw (-0.45,-0.65) -- (-0.45,-0.85); \draw (3.3,-0.65) -- (3.3,-0.85);
+\draw (5.7,-0.75) -- node[below=2pt] {its way back $\bk{b}$} (9.45,-0.75);
+\draw (5.7,-0.65) -- (5.7,-0.85); \draw (9.45,-0.65) -- (9.45,-0.85);
+\node[below=2pt] at (4.5,-0.75) {the reading};
+\draw[->] (-1.9,0.9) -- node[above] {lent places: nothing} (0.3,0.9);
+\draw[->] (8.7,0.9) -- node[above] {nothing again} (10.9,0.9);
+\end{tikzpicture}

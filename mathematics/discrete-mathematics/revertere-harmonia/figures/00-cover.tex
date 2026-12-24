@@ -1,0 +1,20 @@
+\documentclass{article}
+\usepackage[paperwidth=3840bp,paperheight=2160bp,margin=0pt]{geometry}
+\input{preamble.tex}
+\pagestyle{empty}
+\begin{document}
+\noindent\begin{tikzpicture}[>=Stealth, x=1bp, y=1bp]
+\fill[white] (0,0) rectangle (3840,2160);
+\useasboundingbox (0,0) rectangle (3840,2160);
+\begin{scope}[shift={(2060,1180)}]
+\node[font=\fontsize{560}{600}\selectfont] at (-1180,0) {1};
+\node[font=\fontsize{360}{400}\selectfont] at (-840,0) {=};
+\node[font=\fontsize{360}{400}\selectfont] at (-330,0) {29};
+\node[font=\fontsize{360}{400}\selectfont] at (330,0) {\turned{29}};
+\draw[<->, line width=10pt] (0,-110) -- (0,110);
+\node[font=\fontsize{360}{400}\selectfont] at (26,400) {4};
+\node[font=\fontsize{360}{400}\selectfont] at (0,-410) {33};
+\end{scope}
+\node[font=\ionic\fontsize{44}{50}\selectfont] at (1920,250) {\addfontfeature{LetterSpace=22}ΟΥΞΥΝΙΑΣΙΝΟΚΩΣΔΙΑΦΕΡΟΜΕΝΟΝΕΩΥΤΩΙΟΜΟΛΟΓΕΕΙΠΑΛΙΝΤΡΟΠΟΣΑΡΜΟΝΙΗΟΚΩΣΠΕΡΤΟΞΟΥΚΑΙΛΥΡΗΣ};
+\end{tikzpicture}
+\end{document}

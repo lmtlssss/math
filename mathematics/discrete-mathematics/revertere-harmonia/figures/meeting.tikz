@@ -1,0 +1,9 @@
+\begin{tikzpicture}[>=Stealth, every node/.style={font=\small}]
+\node[draw, rounded corners, minimum width=14mm, minimum height=8mm] (A) at (0,0) {$A$};
+\node[draw, rounded corners, minimum width=14mm, minimum height=8mm] (B) at (12,0) {$B$};
+\node[draw, circle, minimum size=9mm] (D) at (6,0) {$D_t$};
+\draw[->] (A) -- node[above] {advancing past $w^{t}(A)$} (D);
+\draw[->] (B) -- node[above] {retarding future $\bk{w}^{\,\tau-t}(B)$} (D);
+\draw[->, dashed] (D) to[bend left=28] node[below] {$\bk{w}^{\,t}$} (A);
+\draw[->, dashed] (D) to[bend right=28] node[below] {$w^{\tau-t}$} (B);
+\end{tikzpicture}

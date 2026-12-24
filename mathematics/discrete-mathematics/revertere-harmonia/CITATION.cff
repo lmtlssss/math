@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite the paper when using this result."
+title: "revertere harmonia: harmonic programming linguistics for reversible state computation"
+authors:
+  - name: "🜘lmtlssss🜐"
+version: 1.0.1
+doi: "10.5281/zenodo.25609328"
+url: "https://research.aquariuslab.org/revertere-harmonia/"
+date-released: 2026-12-24
+license: CC-BY-4.0
+type: article

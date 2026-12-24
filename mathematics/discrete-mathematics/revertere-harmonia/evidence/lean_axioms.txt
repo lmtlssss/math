@@ -1,0 +1,36 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Revertere.run_inv' depends on axioms: [propext, Quot.sound]
+'Revertere.returns' depends on axioms: [propext, Quot.sound]
+'Revertere.forth' depends on axioms: [propext, Quot.sound]
+'Revertere.adjunction' does not depend on any axioms
+'Revertere.retardation_is_advancement' depends on axioms: [propext, Quot.sound]
+'Revertere.one_way_through' does not depend on any axioms
+'Revertere.lent_comes_back' depends on axioms: [propext, Quot.sound]
+'Revertere.harmony' depends on axioms: [propext, Quot.sound]
+'Revertere.octave' depends on axioms: [propext, Quot.sound]
+'Revertere.octave_back' does not depend on any axioms
+'Revertere.the_bow' depends on axioms: [propext, Quot.sound]
+'Revertere.bow_length' depends on axioms: [propext, Quot.sound]
+'Revertere.strung_agrees' depends on axioms: [propext]
+'Revertere.strung_read' depends on axioms: [propext]
+'Revertere.strung_one_word' depends on axioms: [propext, Quot.sound]
+'Revertere.even_self_turned' depends on axioms: [propext, Quot.sound]
+'Revertere.the_row' does not depend on any axioms
+'Revertere.one' depends on axioms: [propext, Quot.sound]
+'Revertere.self_turned_undoes_itself' depends on axioms: [propext, Quot.sound]
+'Revertere.self_turned_even_is_one' depends on axioms: [propext, Quot.sound]
+'Revertere.moved_keeps' depends on axioms: [propext]
+'Revertere.figure_lawful' depends on axioms: [propext, Quot.sound]
+'Revertere.figure_down' depends on axioms: [Quot.sound]
+'Revertere.figure_up' depends on axioms: [Quot.sound]
+'Revertere.figure_stops' does not depend on any axioms
+'Revertere.a_unit_is_left' depends on axioms: [propext, Quot.sound]
+'Revertere.inv_run' depends on axioms: [propext, Quot.sound]
+'Revertere.run_comm' depends on axioms: [propext, Quot.sound]
+'Revertere.fixed_law_returns' depends on axioms: [propext, Quot.sound]
+'Revertere.trace_kept' does not depend on any axioms
+'Revertere.together' depends on axioms: [propext]
+'Revertere.lawful_moved' depends on axioms: [propext, Quot.sound]
+'Revertere.palindrome' depends on axioms: [propext]
+'Revertere.braid_computes' depends on axioms: [propext, Quot.sound]
+'Revertere.contract_kept' depends on axioms: [propext, Quot.sound]

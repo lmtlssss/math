@@ -1,0 +1,2266 @@
+<!DOCTYPE html>
+<html lang="en" class="Internet-Draft">
+<head>
+<meta charset="utf-8">
+<meta content="Common,Latin" name="scripts">
+<meta content="initial-scale=1.0" name="viewport">
+<title>The glean Law Language for Reversible State Computation in softspace</title>
+<meta content="lmtlssss" name="author">
+<meta content="
+       
+This document specifies glean, the language in which the laws of softspace are written. A glean world declares registers, and a law changes them by statements that each have a way back that follows from the form of the statement. Every law is therefore a bijection of the states of its world, and its inverse is the same text read from its end. The document gives the source form in ABNF, the meaning of each statement, the derivation of the way back, the conditions under which a law is refused, the form in which lent registers are returned empty, the seal by which a closed world states everything it takes from outside, the checked build, and conformance vectors. The properties relied on are theorems of the accompanying paper, machine-checked in Lean 4.
+       
+    " name="description">
+<meta content="xml2rfc 3.31.0" name="generator">
+<meta content="reversible computation" name="keyword">
+<meta content="softspace" name="keyword">
+<meta content="programming language" name="keyword">
+<meta content="draft-lmtlssss-glean-00" name="ietf.draft">
+<!-- Generator version information:
+  xml2rfc 3.31.0
+    Python 3.9.6
+    ConfigArgParse 1.10.2
+    google-i18n-address 3.1.1
+    intervaltree 3.2.1
+    Jinja2 3.1.6
+    lxml 6.2.1
+    platformdirs 4.4.0
+    pycountry 24.6.1
+    pypdf 6.21.4
+    PyYAML 6.0.3
+    requests 2.32.5
+    wcwidth 0.9.6
+-->
+<link href="draft-lmtlssss-glean-00.xml" rel="alternate" type="application/rfc+xml">
+<link href="#copyright" rel="license">
+<style type="text/css">/*
+
+  NOTE: Changes at the bottom of this file overrides some earlier settings.
+
+  Once the style has stabilized and has been adopted as an official RFC style,
+  this can be consolidated so that style settings occur only in one place, but
+  for now the contents of this file consists first of the initial CSS work as
+  provided to the RFC Formatter (xml2rfc) work, followed by itemized and
+  commented changes found necessary during the development of the v3
+  formatters.
+
+*/
+
+/* fonts */
+@import url('https://static.ietf.org/fonts/noto-sans/import.css'); /* Sans-serif */
+@import url('https://static.ietf.org/fonts/noto-serif/import.css'); /* Serif (print) */
+@import url('https://static.ietf.org/fonts/roboto-mono/import.css'); /* Monospace */
+
+:root {
+  --font-sans: 'Noto Sans', Arial, Helvetica, sans-serif;
+  --font-serif: 'Noto Serif', 'Times', 'Times New Roman', serif;
+  --font-mono: 'Roboto Mono', Courier, 'Courier New', monospace;
+}
+
+@viewport {
+  zoom: 1.0;
+}
+@-ms-viewport {
+  width: extend-to-zoom;
+  zoom: 1.0;
+}
+/* general and mobile first */
+html {
+}
+body {
+  max-width: 90%;
+  margin: 1.5em auto;
+  color: #222;
+  background-color: #fff;
+  font-size: 14px;
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  scroll-behavior: smooth;
+  overflow-wrap: break-word;
+}
+.ears {
+  display: none;
+}
+
+/* headings */
+#title, h1, h2, h3, h4, h5, h6 {
+  margin: 1em 0 0.5em;
+  font-weight: bold;
+  line-height: 1.3;
+}
+#title {
+  clear: both;
+  border-bottom: 1px solid #ddd;
+  margin: 0 0 0.5em 0;
+  padding: 1em 0 0.5em;
+}
+.author {
+  padding-bottom: 4px;
+}
+h1 {
+  font-size: 26px;
+  margin: 1em 0;
+}
+h2 {
+  font-size: 22px;
+  margin-top: -20px;  /* provide offset for in-page anchors */
+  padding-top: 33px;
+}
+h3 {
+  font-size: 18px;
+  margin-top: -36px;  /* provide offset for in-page anchors */
+  padding-top: 42px;
+}
+h4 {
+  font-size: 16px;
+  margin-top: -36px;  /* provide offset for in-page anchors */
+  padding-top: 42px;
+}
+h5, h6 {
+  font-size: 14px;
+}
+#n-copyright-notice {
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 1em;
+  margin-bottom: 1em;
+}
+/* general structure */
+p {
+  padding: 0;
+  margin: 0 0 1em 0;
+  text-align: left;
+}
+div, span {
+  position: relative;
+}
+div {
+  margin: 0;
+}
+.alignRight.art-text {
+  background-color: #f9f9f9;
+  border: 1px solid #eee;
+  border-radius: 3px;
+  padding: 1em 1em 0;
+  margin-bottom: 1.5em;
+}
+.alignRight.art-text pre {
+  padding: 0;
+}
+.alignRight {
+  margin: 1em 0;
+}
+.alignRight > *:first-child {
+  border: none;
+  margin: 0;
+  float: right;
+  clear: both;
+}
+.alignRight > *:nth-child(2) {
+  clear: both;
+  display: block;
+  border: none;
+}
+svg {
+  display: block;
+}
+@media print {
+  svg {
+    max-height: 850px;
+    max-width: 660px;
+  }
+}
+svg[font-family~="serif" i], svg [font-family~="serif" i] {
+  font-family: var(--font-serif);
+}
+svg[font-family~="sans-serif" i], svg [font-family~="sans-serif" i] {
+  font-family: var(--font-sans);
+}
+svg[font-family~="monospace" i], svg [font-family~="monospace" i] {
+  font-family: var(--font-mono);
+}
+.alignCenter.art-text {
+  background-color: #f9f9f9;
+  border: 1px solid #eee;
+  border-radius: 3px;
+  padding: 1em 1em 0;
+  margin-bottom: 1.5em;
+}
+.alignCenter.art-text pre {
+  padding: 0;
+}
+.alignCenter {
+  margin: 1em 0;
+}
+.alignCenter > *:first-child {
+  display: table;
+  border: none;
+  margin: 0 auto;
+}
+
+/* lists */
+ol, ul {
+  padding: 0;
+  margin: 0 0 1em 2em;
+}
+ol ol, ul ul, ol ul, ul ol {
+  margin-left: 1em;
+}
+li {
+  margin: 0 0 0.25em 0;
+}
+.ulCompact li {
+  margin: 0;
+}
+ul.empty, .ulEmpty {
+  list-style-type: none;
+}
+ul.empty li, .ulEmpty li {
+  margin-top: 0.5em;
+}
+ul.ulBare, li.ulBare {
+  margin-left: 0em !important;
+}
+ul.compact, .ulCompact,
+ol.compact, .olCompact {
+  line-height: 100%;
+  margin: 0 0 0 2em;
+}
+
+/* definition lists */
+dl {
+}
+dl > dt {
+  float: left;
+  margin-right: 1em;
+}
+/* 
+dl.nohang > dt {
+  float: none;
+}
+*/
+dl > dd {
+  margin-bottom: .8em;
+  min-height: 1.3em;
+}
+dl.compact > dd, .dlCompact > dd {
+  margin-bottom: 0em;
+}
+dl > dd > dl {
+  margin-top: 0.5em;
+  margin-bottom: 0em;
+}
+
+/* links */
+a {
+  text-decoration: none;
+}
+a[href] {
+  color: #22e; /* Arlen: WCAG 2019 */
+}
+a[href]:hover {
+  background-color: #f2f2f2;
+}
+figcaption a[href],
+a[href].selfRef {
+  color: #222;
+}
+/* XXX probably not this:
+a.selfRef:hover {
+  background-color: transparent;
+  cursor: default;
+} */
+
+/* Figures */
+tt, code, pre {
+  background-color: #f9f9f9;
+  font-family: var(--font-mono);
+}
+pre {
+  border: 1px solid #eee;
+  margin: 0;
+  padding: 1em;
+}
+img {
+  max-width: 100%;
+}
+figure {
+  margin: 0;
+}
+figure blockquote {
+  margin: 0.8em 0.4em 0.4em;
+}
+figcaption {
+  font-style: italic;
+  margin: 0 0 1em 0;
+}
+@media screen {
+  pre {
+    overflow-x: auto;
+    max-width: 100%;
+    max-width: calc(100% - 22px);
+  }
+}
+
+/* aside, blockquote */
+aside, blockquote {
+  margin-left: 0;
+  padding: 1.2em 2em;
+}
+blockquote {
+  background-color: #f9f9f9;
+  color: #111; /* Arlen: WCAG 2019 */
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  margin: 1em 0;
+}
+blockquote > *:last-child {
+  margin-bottom: 0;
+}
+cite {
+  display: block;
+  text-align: right;
+  font-style: italic;
+}
+.xref {
+  overflow-wrap: normal;
+}
+
+/* tables */
+table {
+  width: 100%;
+  margin: 0 0 1em;
+  border-collapse: collapse;
+  border: 1px solid #eee;
+}
+th, td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.5em 0.75em;
+}
+th {
+  text-align: left;
+  background-color: #e9e9e9;
+}
+tr:nth-child(2n+1) > td {
+  background-color: #f5f5f5;
+}
+table caption {
+  font-style: italic;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+table p {
+  /* XXX to avoid bottom margin on table row signifiers. If paragraphs should
+     be allowed within tables more generally, it would be far better to select on a class. */
+  margin: 0;
+}
+
+/* pilcrow */
+a.pilcrow {
+  color: #666; /* Arlen: AHDJ 2019 */
+  text-decoration: none;
+  visibility: hidden;
+  user-select: none;
+  -ms-user-select: none;
+  -o-user-select:none;
+  -moz-user-select: none;
+  -khtml-user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+@media screen {
+  aside:hover > a.pilcrow,
+  p:hover > a.pilcrow,
+  blockquote:hover > a.pilcrow,
+  div:hover > a.pilcrow,
+  li:hover > a.pilcrow,
+  pre:hover > a.pilcrow {
+    visibility: visible;
+  }
+  a.pilcrow:hover {
+    background-color: transparent;
+  }
+}
+
+/* misc */
+hr {
+  border: 0;
+  border-top: 1px solid #eee;
+}
+.bcp14 {
+  font-variant: small-caps;
+}
+
+.role {
+  font-variant: all-small-caps;
+}
+
+/* info block */
+#identifiers {
+  margin: 0;
+  font-size: 0.9em;
+}
+#identifiers dt {
+  width: 3em;
+  clear: left;
+}
+#identifiers dd {
+  float: left;
+  margin-bottom: 0;
+}
+/* Fix PDF info block run off issue */
+@media print {
+  #identifiers dd {
+    max-width: 100%;
+  }
+}
+#identifiers .authors .author {
+  display: inline-block;
+  margin-right: 1.5em;
+}
+#identifiers .authors .org {
+  font-style: italic;
+}
+
+/* The prepared/rendered info at the very bottom of the page */
+.docInfo {
+  color: #666; /* Arlen: WCAG 2019 */
+  font-size: 0.9em;
+  font-style: italic;
+  margin-top: 2em;
+}
+.docInfo .prepared {
+  float: left;
+}
+.docInfo .prepared {
+  float: right;
+}
+
+/* table of contents */
+#toc  {
+  padding: 0.75em 0 2em 0;
+  margin-bottom: 1em;
+}
+nav.toc ul {
+  margin: 0 0.5em 0 0;
+  padding: 0;
+  list-style: none;
+}
+nav.toc li {
+  line-height: 1.3em;
+  margin: 0.75em 0;
+  padding-left: 1.2em;
+  text-indent: -1.2em;
+}
+/* references */
+.references dt {
+  text-align: right;
+  font-weight: bold;
+  min-width: 7em;
+}
+.references dd {
+  margin-left: 8em;
+  overflow: auto;
+}
+
+.refInstance {
+  margin-bottom: 1.25em;
+}
+
+.refSubseries {
+  margin-bottom: 1.25em;
+}
+
+.references .ascii {
+  margin-bottom: 0.25em;
+}
+
+/* index */
+.index ul {
+  margin: 0 0 0 1em;
+  padding: 0;
+  list-style: none;
+}
+.index ul ul {
+  margin: 0;
+}
+.index li {
+  margin: 0;
+  text-indent: -2em;
+  padding-left: 2em;
+  padding-bottom: 5px;
+}
+.indexIndex {
+  margin: 0.5em 0 1em;
+}
+.index a {
+  font-weight: 700;
+}
+/* make the index two-column on all but the smallest screens */
+@media (min-width: 600px) {
+  .index ul {
+    -moz-column-count: 2;
+    -moz-column-gap: 20px;
+  }
+  .index ul ul {
+    -moz-column-count: 1;
+    -moz-column-gap: 0;
+  }
+}
+
+/* authors */
+address.vcard {
+  font-style: normal;
+  margin: 1em 0;
+}
+
+address.vcard .nameRole {
+  font-weight: 700;
+  margin-left: 0;
+}
+address.vcard .label {
+  font-family: var(--font-sans);
+  margin: 0.5em 0;
+}
+address.vcard .type {
+  display: none;
+}
+.alternative-contact {
+  margin: 1.5em 0 1em;
+}
+hr.addr {
+  border-top: 1px dashed;
+  margin: 0;
+  color: #ddd;
+  max-width: calc(100% - 16px);
+}
+
+/* temporary notes */
+.rfcEditorRemove::before {
+  position: absolute;
+  top: 0.2em;
+  right: 0.2em;
+  padding: 0.2em;
+  content: "The RFC Editor will remove this note";
+  color: #9e2a00; /* Arlen: WCAG 2019 */
+  background-color: #ffd; /* Arlen: WCAG 2019 */
+}
+.rfcEditorRemove {
+  position: relative;
+  padding-top: 1.8em;
+  background-color: #ffd; /* Arlen: WCAG 2019 */
+  border-radius: 3px;
+}
+.cref {
+  background-color: #ffd; /* Arlen: WCAG 2019 */
+  padding: 2px 4px;
+}
+.crefSource {
+  font-style: italic;
+}
+/* alternative layout for smaller screens */
+@media screen and (max-width: 1023px) {
+  body {
+    padding-top: 2em;
+  }
+  #title {
+    padding: 1em 0;
+  }
+  h1 {
+    font-size: 24px;
+  }
+  h2 {
+    font-size: 20px;
+    margin-top: -18px;  /* provide offset for in-page anchors */
+    padding-top: 38px;
+  }
+  #identifiers dd {
+    max-width: 60%;
+  }
+  #toc {
+    position: fixed;
+    z-index: 2;
+    top: 0;
+    right: 0;
+    padding: 0;
+    margin: 0;
+    background-color: inherit;
+    border-bottom: 1px solid #ccc;
+  }
+  #toc h2 {
+    margin: -1px 0 0 0;
+    padding: 4px 0 4px 6px;
+    padding-right: 1em;
+    min-width: 190px;
+    font-size: 1.1em;
+    text-align: right;
+    background-color: #444;
+    color: white;
+    cursor: pointer;
+  }
+  #toc h2::before { /* css hamburger */
+    float: right;
+    position: relative;
+    width: 1em;
+    height: 1px;
+    left: -164px;
+    margin: 6px 0 0 0;
+    background: white none repeat scroll 0 0;
+    box-shadow: 0 4px 0 0 white, 0 8px 0 0 white;
+    content: "";
+  }
+  #toc nav {
+    display: none;
+    padding: 0.5em 1em 1em;
+    overflow: auto;
+    height: calc(100vh - 48px);
+    border-left: 1px solid #ddd;
+  }
+}
+
+/* alternative layout for wide screens */
+@media screen and (min-width: 1024px) {
+  body {
+    max-width: 724px;
+    margin: 42px auto;
+    padding-left: 1.5em;
+    padding-right: 29em;
+  }
+  #toc {
+    position: fixed;
+    top: 42px;
+    right: 42px;
+    width: 25%;
+    margin: 0;
+    padding: 0 1em;
+    z-index: 1;
+  }
+  #toc h2 {
+    border-top: none;
+    border-bottom: 1px solid #ddd;
+    font-size: 1em;
+    font-weight: normal;
+    margin: 0;
+    padding: 0.25em 1em 1em 0;
+  }
+  #toc nav {
+    display: block;
+    height: calc(90vh - 84px);
+    bottom: 0;
+    padding: 0.5em 0 0;
+    overflow: auto;
+  }
+  img { /* future proofing */
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* pagination */
+@media print {
+  body {
+    width: 100%;
+  }
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+  #n-copyright-notice {
+    border-bottom: none;
+  }
+  #toc, #n-introduction {
+    page-break-before: always;
+  }
+  #toc {
+    border-top: none;
+    padding-top: 0;
+  }
+  figure, pre {
+    page-break-inside: avoid;
+  }
+  figure {
+    overflow: scroll;
+  }
+  .breakable pre {
+    break-inside: auto;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    page-break-after: avoid;
+  }
+  h2+*, h3+*, h4+*, h5+*, h6+* {
+    page-break-before: avoid;
+  }
+  pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-size: 10pt;
+  }
+  table {
+    border: 1px solid #ddd;
+  }
+  td {
+    border-top: 1px solid #ddd;
+  }
+}
+
+/* This is commented out here, as the string-set: doesn't
+   pass W3C validation currently */
+/*
+.ears thead .left {
+  string-set: ears-top-left content();
+}
+
+.ears thead .center {
+  string-set: ears-top-center content();
+}
+
+.ears thead .right {
+  string-set: ears-top-right content();
+}
+
+.ears tfoot .left {
+  string-set: ears-bottom-left content();
+}
+
+.ears tfoot .center {
+  string-set: ears-bottom-center content();
+}
+
+.ears tfoot .right {
+  string-set: ears-bottom-right content();
+}
+*/
+
+@page :first {
+  padding-top: 0;
+  @top-left {
+    content: normal;
+    border: none;
+  }
+  @top-center {
+    content: normal;
+    border: none;
+  }
+  @top-right {
+    content: normal;
+    border: none;
+  }
+}
+
+@page {
+  size: A4;
+  margin-bottom: 45mm;
+  padding-top: 20px;
+  /* The following is commented out here, but set appropriately by in code, as
+     the content depends on the document */
+  /*
+  @top-left {
+    content: 'Internet-Draft';
+    vertical-align: bottom;
+    border-bottom: solid 1px #ccc;
+  }
+  @top-left {
+    content: string(ears-top-left);
+    vertical-align: bottom;
+    border-bottom: solid 1px #ccc;
+  }
+  @top-center {
+    content: string(ears-top-center);
+    vertical-align: bottom;
+    border-bottom: solid 1px #ccc;
+  }
+  @top-right {
+    content: string(ears-top-right);
+    vertical-align: bottom;
+    border-bottom: solid 1px #ccc;
+  }
+  @bottom-left {
+    content: string(ears-bottom-left);
+    vertical-align: top;
+    border-top: solid 1px #ccc;
+  }
+  @bottom-center {
+    content: string(ears-bottom-center);
+    vertical-align: top;
+    border-top: solid 1px #ccc;
+  }
+  @bottom-right {
+      content: '[Page ' counter(page) ']';
+      vertical-align: top;
+      border-top: solid 1px #ccc;
+  }
+  */
+
+}
+
+/* Changes introduced to fix issues found during implementation */
+/* Make sure links are clickable even if overlapped by following H* */
+a {
+  z-index: 2;
+}
+/* Separate body from document info even without intervening H1 */
+section {
+  clear: both;
+}
+
+
+/* Top align author divs, to avoid names without organization dropping level with org names */
+.author {
+  vertical-align: top;
+}
+
+/* Leave room in document info to show Internet-Draft on one line */
+#identifiers dt {
+  width: 8em;
+}
+
+/* Don't waste quite as much whitespace between label and value in doc info */
+#identifiers dd {
+  margin-left: 1em;
+}
+
+/* Give floating toc a background color (needed when it's a div inside section */
+#toc {
+  background-color: white;
+}
+
+/* Make the collapsed ToC header render white on gray also when it's a link */
+@media screen and (max-width: 1023px) {
+  #toc h2 a,
+  #toc h2 a:link,
+  #toc h2 a:focus,
+  #toc h2 a:hover,
+  #toc a.toplink,
+  #toc a.toplink:hover {
+    color: white;
+    background-color: #444;
+    text-decoration: none;
+  }
+}
+
+/* Give the bottom of the ToC some whitespace */
+@media screen and (min-width: 1024px) {
+  #toc {
+    padding: 0 0 1em 1em;
+  }
+}
+
+/* Style section numbers with more space between number and title */
+.section-number {
+  padding-right: 0.5em;
+}
+
+/* prevent monospace from becoming overly large */
+tt, code, pre {
+  font-size: 95%;
+}
+
+/* Fix the height/width aspect for ascii art*/
+.sourcecode pre,
+.art-text pre {
+  line-height: 1.12;
+}
+
+
+/* Add styling for a link in the ToC that points to the top of the document */
+a.toplink {
+  float: right;
+  margin-right: 0.5em;
+}
+
+/* Fix the dl styling to match the RFC 7992 attributes */
+dl > dt,
+dl.dlParallel > dt {
+  float: left;
+  margin-right: 1em;
+}
+dl.dlNewline > dt {
+  float: none;
+}
+
+/* Provide styling for table cell text alignment */
+table td.text-left,
+table th.text-left {
+  text-align: left;
+}
+table td.text-center,
+table th.text-center {
+  text-align: center;
+}
+table td.text-right,
+table th.text-right {
+  text-align: right;
+}
+
+/* Make the alternative author contact information look less like just another
+   author, and group it closer with the primary author contact information */
+.alternative-contact {
+  margin: 0.5em 0 0.25em 0;
+}
+address .non-ascii {
+  margin: 0 0 0 2em;
+}
+
+/* With it being possible to set tables with alignment
+  left, center, and right, { width: 100%; } does not make sense */
+table {
+  width: auto;
+}
+
+/* Avoid reference text that sits in a block with very wide left margin,
+   because of a long floating dt label.*/
+.references dd {
+  overflow: visible;
+}
+
+/* Control caption placement */
+caption {
+  caption-side: bottom;
+}
+
+/* Limit the width of the author address vcard, so names in right-to-left
+   script don't end up on the other side of the page. */
+
+address.vcard {
+  max-width: 30em;
+  margin-right: auto;
+}
+
+/* For address alignment dependent on LTR or RTL scripts */
+address div.left {
+  text-align: left;
+}
+address div.right {
+  text-align: right;
+}
+
+/* Provide table alignment support.  We can't use the alignX classes above
+   since they do unwanted things with caption and other styling. */
+table.right {
+ margin-left: auto;
+ margin-right: 0;
+}
+table.center {
+ margin-left: auto;
+ margin-right: auto;
+}
+table.left {
+ margin-left: 0;
+ margin-right: auto;
+}
+
+/* Give the table caption label the same styling as the figcaption */
+caption a[href] {
+  color: #222;
+}
+
+@media print {
+  .toplink {
+    display: none;
+  }
+
+  /* avoid overwriting the top border line with the ToC header */
+  #toc {
+    padding-top: 1px;
+  }
+
+  /* Avoid page breaks inside dl and author address entries */
+  .vcard {
+    page-break-inside: avoid;
+  }
+
+}
+/* Tweak the bcp14 keyword presentation */
+.bcp14 {
+  font-variant: small-caps;
+  font-weight: bold;
+  font-size: 0.9em;
+}
+/* Tweak the invisible space above H* in order not to overlay links in text above */
+ h2 {
+  margin-top: -18px;  /* provide offset for in-page anchors */
+  padding-top: 31px;
+ }
+ h3 {
+  margin-top: -18px;  /* provide offset for in-page anchors */
+  padding-top: 24px;
+ }
+ h4 {
+  margin-top: -18px;  /* provide offset for in-page anchors */
+  padding-top: 24px;
+ }
+/* Float artwork pilcrow to the right */
+@media screen {
+  .artwork a.pilcrow {
+    display: block;
+    line-height: 0.7;
+    margin-top: 0.15em;
+  }
+}
+/* Make pilcrows on dd visible */
+@media screen {
+  dd:hover > a.pilcrow {
+    visibility: visible;
+  }
+}
+/* Make the placement of figcaption match that of a table's caption
+   by removing the figure's added bottom margin */
+.alignLeft.art-text,
+.alignCenter.art-text,
+.alignRight.art-text {
+   margin-bottom: 0;
+}
+.alignLeft,
+.alignCenter,
+.alignRight {
+  margin: 1em 0 0 0;
+}
+/* In print, the pilcrow won't show on hover, so prevent it from taking up space,
+   possibly even requiring a new line */
+@media print {
+  a.pilcrow {
+    display: none;
+  }
+}
+/* Styling for the external metadata */
+div#external-metadata {
+  background-color: #eee;
+  padding: 0.5em;
+  margin-bottom: 0.5em;
+  display: none;
+}
+div#internal-metadata {
+  padding: 0.5em;                       /* to match the external-metadata padding */
+}
+/* Styling for title RFC Number */
+h1#rfcnum {
+  clear: both;
+  margin: 0 0 -1em;
+  padding: 1em 0 0 0;
+}
+/* Make .olPercent look the same as <ol><li> */
+dl.olPercent > dd {
+  margin-bottom: 0.25em;
+  min-height: initial;
+}
+/* Give aside some styling to set it apart */
+aside {
+  border-left: 1px solid #ddd;
+  margin: 1em 0 1em 2em;
+  padding: 0.2em 2em;
+}
+aside > dl,
+aside > ol,
+aside > ul,
+aside > table,
+aside > p {
+  margin-bottom: 0.5em;
+}
+/* Additional page break settings */
+@media print {
+  figcaption, table caption {
+    page-break-before: avoid;
+  }
+}
+/* Font size adjustments for print */
+@media print {
+  body  { font-size: 10pt;      line-height: normal; max-width: 96%; }
+  h1    { font-size: 1.72em;    padding-top: 1.5em; } /* 1*1.2*1.2*1.2 */
+  h2    { font-size: 1.44em;    padding-top: 1.5em; } /* 1*1.2*1.2 */
+  h3    { font-size: 1.2em;     padding-top: 1.5em; } /* 1*1.2 */
+  h4    { font-size: 1em;       padding-top: 1.5em; }
+  h5, h6 { font-size: 1em;      margin: initial; padding: 0.5em 0 0.3em; }
+}
+/* Sourcecode margin in print, when there's no pilcrow */
+@media print {
+  .artwork,
+  .artwork > pre,
+  .sourcecode {
+    margin-bottom: 1em;
+  }
+}
+/* Avoid narrow tables forcing too narrow table captions, which may render badly */
+table {
+  min-width: 20em;
+}
+/* ol type a */
+ol.type-a { list-style-type: lower-alpha; }
+ol.type-A { list-style-type: upper-alpha; }
+ol.type-i { list-style-type: lower-roman; }
+ol.type-I { list-style-type: upper-roman; }
+/* Apply the print table and row borders in general, on request from the RPC,
+and increase the contrast between border and odd row background slightly */
+table {
+  border: 1px solid #ddd;
+}
+td {
+  border-top: 1px solid #ddd;
+}
+tr {
+  break-inside: avoid;
+}
+tr:nth-child(2n+1) > td {
+  background-color: #f8f8f8;
+}
+/* Use style rules to govern display of the TOC. */
+@media screen and (max-width: 1023px) {
+  #toc nav { display: none; }
+  #toc.active nav { display: block; }
+}
+/* Add support for keepWithNext */
+.keepWithNext {
+  break-after: avoid-page;
+  break-after: avoid-page;
+}
+/* Add support for keepWithPrevious */
+.keepWithPrevious {
+  break-before: avoid-page;
+}
+/* Change the approach to avoiding breaks inside artwork etc. */
+figure, pre, table, .artwork, .sourcecode  {
+  break-before: auto;
+  break-after: auto;
+}
+/* Avoid breaks between <dt> and <dd> */
+dl {
+  break-before: auto;
+  break-inside: auto;
+}
+dt {
+  break-before: auto;
+  break-after: avoid-page;
+}
+dd {
+  break-before: avoid-page;
+  break-after: auto;
+  orphans: 3;
+  widows: 3
+}
+span.break, dd.break {
+  margin-bottom: 0;
+  min-height: 0;
+  break-before: auto;
+  break-inside: auto;
+  break-after: auto;
+}
+/* Undo break-before ToC */
+@media print {
+  #toc {
+    break-before: auto;
+  }
+}
+/* Text in compact lists should not get extra bottom margin space,
+   since that would makes the list not compact */
+ul.compact p, .ulCompact p,
+ol.compact p, .olCompact p {
+ margin: 0;
+}
+/* But the list as a whole needs the extra space at the end */
+section ul.compact,
+section .ulCompact,
+section ol.compact,
+section .olCompact {
+  margin-bottom: 1em;                    /* same as p not within ul.compact etc. */
+}
+/* The tt and code background above interferes with for instance table cell
+   backgrounds.  Changed to something a bit more selective. */
+tt, code {
+  background-color: transparent;
+}
+p tt, p code, li tt, li code, dt tt, dt code {
+  background-color: #f8f8f8;
+}
+/* Tweak the pre margin -- 0px doesn't come out well */
+pre {
+   margin-top: 0.5px;
+}
+/* Tweak the compact list text */
+ul.compact, .ulCompact,
+ol.compact, .olCompact,
+dl.compact, .dlCompact {
+  line-height: normal;
+}
+/* Don't add top margin for nested lists */
+li > ul, li > ol, li > dl,
+dd > ul, dd > ol, dd > dl,
+dl > dd > dl {
+  margin-top: initial;
+}
+/* Elements that should not be rendered on the same line as a <dt> */
+/* This should match the element list in writer.text.TextWriter.render_dl() */
+dd > div.artwork:first-child,
+dd > aside:first-child,
+dd > blockquote:first-child,
+dd > figure:first-child,
+dd > ol:first-child,
+dd > div.sourcecode:first-child,
+dd > table:first-child,
+dd > ul:first-child {
+  clear: left;
+}
+/* fix for weird browser behaviour when <dd/> is empty */
+dt+dd:empty::before{
+  content: "\00a0";
+}
+/* Make paragraph spacing inside <li> smaller than in body text, to fit better within the list */
+li > p {
+  margin-bottom: 0.5em
+}
+/* Don't let p margin spill out from inside list items */
+li > p:last-of-type:only-child {
+  margin-bottom: 0;
+}
+</style>
+<link href="rfc-local.css" rel="stylesheet" type="text/css">
+<script type="application/javascript">async function addMetadata(){try{const e=document.styleSheets[0].cssRules;for(let t=0;t<e.length;t++)if(/#identifiers/.exec(e[t].selectorText)){const a=e[t].cssText.replace("#identifiers","#external-updates");document.styleSheets[0].insertRule(a,document.styleSheets[0].cssRules.length)}}catch(e){console.log(e)}const e=document.getElementById("external-metadata");if(e)try{var t,a="",o=function(e){const t=document.getElementsByTagName("meta");for(let a=0;a<t.length;a++)if(t[a].getAttribute("name")===e)return t[a].getAttribute("content");return""}("rfc.number");if(o){t="https://www.rfc-editor.org/rfc/rfc"+o+".json";try{const e=await fetch(t);a=await e.json()}catch(e){t=document.URL.indexOf("html")>=0?document.URL.replace(/html$/,"json"):document.URL+".json";const o=await fetch(t);a=await o.json()}}if(!a)return;e.style.display="block";const s="",d="https://datatracker.ietf.org/doc",n="https://datatracker.ietf.org/ipr/search",c="https://www.rfc-editor.org/info",l=a.doc_id.toLowerCase(),i=a.doc_id.slice(0,3).toLowerCase(),f=a.doc_id.slice(3).replace(/^0+/,""),u={status:"Status",obsoletes:"Obsoletes",obsoleted_by:"Obsoleted By",updates:"Updates",updated_by:"Updated By",see_also:"See Also",errata_url:"Errata"};let h="<dl style='overflow:hidden' id='external-updates'>";["status","obsoletes","obsoleted_by","updates","updated_by","see_also","errata_url"].forEach(e=>{if("status"==e){a[e]=a[e].toLowerCase();var t=a[e].split(" "),o=t.length,w="",p=1;for(let e=0;e<o;e++)p<o?w=w+r(t[e])+" ":w+=r(t[e]),p++;a[e]=w}else if("obsoletes"==e||"obsoleted_by"==e||"updates"==e||"updated_by"==e){var g,m="",b=1;g=a[e].length;for(let t=0;t<g;t++)a[e][t]&&(a[e][t]=String(a[e][t]).toLowerCase(),m=b<g?m+"<a href='"+s+"/rfc/".concat(a[e][t])+"'>"+a[e][t].slice(3)+"</a>, ":m+"<a href='"+s+"/rfc/".concat(a[e][t])+"'>"+a[e][t].slice(3)+"</a>",b++);a[e]=m}else if("see_also"==e){var y,L="",C=1;y=a[e].length;for(let t=0;t<y;t++)if(a[e][t]){a[e][t]=String(a[e][t]);var _=a[e][t].slice(0,3),v=a[e][t].slice(3).replace(/^0+/,"");L=C<y?"RFC"!=_?L+"<a href='"+s+"/info/"+_.toLowerCase().concat(v.toLowerCase())+"'>"+_+" "+v+"</a>, ":L+"<a href='"+s+"/info/"+_.toLowerCase().concat(v.toLowerCase())+"'>"+v+"</a>, ":"RFC"!=_?L+"<a href='"+s+"/info/"+_.toLowerCase().concat(v.toLowerCase())+"'>"+_+" "+v+"</a>":L+"<a href='"+s+"/info/"+_.toLowerCase().concat(v.toLowerCase())+"'>"+v+"</a>",C++}a[e]=L}else if("errata_url"==e){var R="";R=a[e]?R+"<a href='"+a[e]+"'>Errata exist</a> | <a href='"+d+"/"+l+"'>Datatracker</a>| <a href='"+n+"/?"+i+"="+f+"&submit="+i+"'>IPR</a> | <a href='"+c+"/"+l+"'>Info page</a>":"<a href='"+d+"/"+l+"'>Datatracker</a> | <a href='"+n+"/?"+i+"="+f+"&submit="+i+"'>IPR</a> | <a href='"+c+"/"+l+"'>Info page</a>",a[e]=R}""!=a[e]?"Errata"==u[e]?h+=`<dt>More info:</dt><dd>${a[e]}</dd>`:h+=`<dt>${u[e]}:</dt><dd>${a[e]}</dd>`:"Errata"==u[e]&&(h+=`<dt>More info:</dt><dd>${a[e]}</dd>`)}),h+="</dl>",e.innerHTML=h}catch(e){console.log(e)}else console.log("Could not locate metadata <div> element");function r(e){return e.charAt(0).toUpperCase()+e.slice(1)}}window.removeEventListener("load",addMetadata),window.addEventListener("load",addMetadata);</script>
+</head>
+<body class="xml2rfc">
+<table class="ears">
+<thead><tr>
+<td class="left">Internet-Draft</td>
+<td class="center">The glean Law Language</td>
+<td class="right">December 2026</td>
+</tr></thead>
+<tfoot><tr>
+<td class="left">lmtlssss</td>
+<td class="center">Expires 27 June 2027</td>
+<td class="right">[Page]</td>
+</tr></tfoot>
+</table>
+<div id="external-metadata" class="document-information"></div>
+<div id="internal-metadata" class="document-information">
+<dl id="identifiers">
+<dt class="label-workgroup">Workgroup:</dt>
+<dd class="workgroup">Network Working Group</dd>
+<dt class="label-internet-draft">Internet-Draft:</dt>
+<dd class="internet-draft">draft-lmtlssss-glean-00</dd>
+<dt class="label-published">Published:</dt>
+<dd class="published">
+<time datetime="2026-12-24" class="published">24 December 2026</time>
+    </dd>
+<dt class="label-intended-status">Intended Status:</dt>
+<dd class="intended-status">Informational</dd>
+<dt class="label-expires">Expires:</dt>
+<dd class="expires"><time datetime="2027-06-27">27 June 2027</time></dd>
+<dt class="label-authors">Author:</dt>
+<dd class="authors">
+<div class="author">
+      <div class="author-name">lmtlssss</div>
+<div class="org">colony.technology</div>
+</div>
+</dd>
+</dl>
+</div>
+<h1 id="title">The glean Law Language for Reversible State Computation in softspace</h1>
+<section id="section-abstract">
+      <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
+<p id="section-abstract-1">
+This document specifies glean, the language in which the laws of softspace are written. A glean world declares registers, and a law changes them by statements that each have a way back that follows from the form of the statement. Every law is therefore a bijection of the states of its world, and its inverse is the same text read from its end. The document gives the source form in ABNF, the meaning of each statement, the derivation of the way back, the conditions under which a law is refused, the form in which lent registers are returned empty, the seal by which a closed world states everything it takes from outside, the checked build, and conformance vectors. The properties relied on are theorems of the accompanying paper, machine-checked in Lean 4.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+</section>
+<div id="status-of-memo">
+<section id="section-boilerplate.1">
+        <h2 id="name-status-of-this-memo">
+<a href="#name-status-of-this-memo" class="section-name selfRef">Status of This Memo</a>
+        </h2>
+<p id="section-boilerplate.1-1">
+        This Internet-Draft is submitted in full conformance with the
+        provisions of BCP 78 and BCP 79.<a href="#section-boilerplate.1-1" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.1-2">
+        Internet-Drafts are working documents of the Internet Engineering Task
+        Force (IETF). Note that other groups may also distribute working
+        documents as Internet-Drafts. The list of current Internet-Drafts is
+        at <span><a href="https://datatracker.ietf.org/drafts/current/">https://datatracker.ietf.org/drafts/current/</a></span>.<a href="#section-boilerplate.1-2" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.1-3">
+        Internet-Drafts are draft documents valid for a maximum of six months
+        and may be updated, replaced, or obsoleted by other documents at any
+        time. It is inappropriate to use Internet-Drafts as reference
+        material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.1-4">
+        This Internet-Draft will expire on 27 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="copyright">
+<section id="section-boilerplate.2">
+        <h2 id="name-copyright-notice">
+<a href="#name-copyright-notice" class="section-name selfRef">Copyright Notice</a>
+        </h2>
+<p id="section-boilerplate.2-1">
+            Copyright (c) 2026 IETF Trust and the persons identified as the
+            document authors. All rights reserved.<a href="#section-boilerplate.2-1" class="pilcrow">¶</a></p>
+<p id="section-boilerplate.2-2">
+            This document is subject to BCP 78 and the IETF Trust's Legal
+            Provisions Relating to IETF Documents
+            (<span><a href="https://trustee.ietf.org/license-info">https://trustee.ietf.org/license-info</a></span>) in effect on the date of
+            publication of this document. Please review these documents
+            carefully, as they describe your rights and restrictions with
+            respect to this document. Code Components extracted from this
+            document must include Revised BSD License text as described in
+            Section 4.e of the Trust Legal Provisions and are provided without
+            warranty as described in the Revised BSD License.<a href="#section-boilerplate.2-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="toc">
+<section id="section-toc.1">
+        <a href="#" onclick="scroll(0,0)" class="toplink">▲</a><h2 id="name-table-of-contents">
+<a href="#name-table-of-contents" class="section-name selfRef">Table of Contents</a>
+        </h2>
+<nav class="toc"><ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1">
+            <p id="section-toc.1-1.1.1" class="keepWithNext"><a href="#section-1" class="auto internal xref">1</a>.  <a href="#name-introduction" class="internal xref">Introduction</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.2">
+            <p id="section-toc.1-1.2.1" class="keepWithNext"><a href="#section-2" class="auto internal xref">2</a>.  <a href="#name-conventions-and-requirement" class="internal xref">Conventions and Requirements Language</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3">
+            <p id="section-toc.1-1.3.1" class="keepWithNext"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-terminology-and-system-mode" class="internal xref">Terminology and System Model</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4">
+            <p id="section-toc.1-1.4.1"><a href="#section-4" class="auto internal xref">4</a>.  <a href="#name-source-form" class="internal xref">Source Form</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.1">
+                <p id="section-toc.1-1.4.2.1.1"><a href="#section-4.1" class="auto internal xref">4.1</a>.  <a href="#name-embedding" class="internal xref">Embedding</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.2">
+                <p id="section-toc.1-1.4.2.2.1"><a href="#section-4.2" class="auto internal xref">4.2</a>.  <a href="#name-grammar" class="internal xref">Grammar</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.3">
+                <p id="section-toc.1-1.4.2.3.1"><a href="#section-4.3" class="auto internal xref">4.3</a>.  <a href="#name-numbers" class="internal xref">Numbers</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5">
+            <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-meaning-of-statements" class="internal xref">Meaning of Statements</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.1">
+                <p id="section-toc.1-1.5.2.1.1"><a href="#section-5.1" class="auto internal xref">5.1</a>.  <a href="#name-changes" class="internal xref">Changes</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.2">
+                <p id="section-toc.1-1.5.2.2.1"><a href="#section-5.2" class="auto internal xref">5.2</a>.  <a href="#name-exchanges" class="internal xref">Exchanges</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.3">
+                <p id="section-toc.1-1.5.2.3.1"><a href="#section-5.3" class="auto internal xref">5.3</a>.  <a href="#name-where-how-often-and-when" class="internal xref">Where, How Often, and When</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.4">
+                <p id="section-toc.1-1.5.2.4.1"><a href="#section-5.4" class="auto internal xref">5.4</a>.  <a href="#name-stamps" class="internal xref">Stamps</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.5">
+                <p id="section-toc.1-1.5.2.5.1"><a href="#section-5.5" class="auto internal xref">5.5</a>.  <a href="#name-laws-and-parts-within-laws" class="internal xref">Laws and Parts within Laws</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.6">
+                <p id="section-toc.1-1.5.2.6.1"><a href="#section-5.6" class="auto internal xref">5.6</a>.  <a href="#name-borrowing" class="internal xref">Borrowing</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.7">
+                <p id="section-toc.1-1.5.2.7.1"><a href="#section-5.7" class="auto internal xref">5.7</a>.  <a href="#name-rungs" class="internal xref">Rungs</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.8">
+                <p id="section-toc.1-1.5.2.8.1"><a href="#section-5.8" class="auto internal xref">5.8</a>.  <a href="#name-tables-and-looks" class="internal xref">Tables and Looks</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6">
+            <p id="section-toc.1-1.6.1"><a href="#section-6" class="auto internal xref">6</a>.  <a href="#name-the-way-back" class="internal xref">The Way Back</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7">
+            <p id="section-toc.1-1.7.1"><a href="#section-7" class="auto internal xref">7</a>.  <a href="#name-refusals" class="internal xref">Refusals</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8">
+            <p id="section-toc.1-1.8.1"><a href="#section-8" class="auto internal xref">8</a>.  <a href="#name-strung-borrowings" class="internal xref">Strung Borrowings</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9">
+            <p id="section-toc.1-1.9.1"><a href="#section-9" class="auto internal xref">9</a>.  <a href="#name-closed-worlds-and-the-seal" class="internal xref">Closed Worlds and the Seal</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10">
+            <p id="section-toc.1-1.10.1"><a href="#section-10" class="auto internal xref">10</a>. <a href="#name-the-checked-build" class="internal xref">The Checked Build</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11">
+            <p id="section-toc.1-1.11.1"><a href="#section-11" class="auto internal xref">11</a>. <a href="#name-printed-form" class="internal xref">Printed Form</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12">
+            <p id="section-toc.1-1.12.1"><a href="#section-12" class="auto internal xref">12</a>. <a href="#name-conformance" class="internal xref">Conformance</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.1">
+                <p id="section-toc.1-1.12.2.1.1"><a href="#section-12.1" class="auto internal xref">12.1</a>.  <a href="#name-a-law-and-its-way-back" class="internal xref">A Law and Its Way Back</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.2">
+                <p id="section-toc.1-1.12.2.2.1"><a href="#section-12.2" class="auto internal xref">12.2</a>.  <a href="#name-refused-laws" class="internal xref">Refused Laws</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.3">
+                <p id="section-toc.1-1.12.2.3.1"><a href="#section-12.3" class="auto internal xref">12.3</a>.  <a href="#name-refused-worlds" class="internal xref">Refused Worlds</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13">
+            <p id="section-toc.1-1.13.1"><a href="#section-13" class="auto internal xref">13</a>. <a href="#name-security-considerations" class="internal xref">Security Considerations</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14">
+            <p id="section-toc.1-1.14.1"><a href="#section-14" class="auto internal xref">14</a>. <a href="#name-iana-considerations" class="internal xref">IANA Considerations</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15">
+            <p id="section-toc.1-1.15.1"><a href="#section-15" class="auto internal xref">15</a>. <a href="#name-references" class="internal xref">References</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15.2.1">
+                <p id="section-toc.1-1.15.2.1.1"><a href="#section-15.1" class="auto internal xref">15.1</a>.  <a href="#name-normative-references" class="internal xref">Normative References</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15.2.2">
+                <p id="section-toc.1-1.15.2.2.1"><a href="#section-15.2" class="auto internal xref">15.2</a>.  <a href="#name-informative-references" class="internal xref">Informative References</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16">
+            <p id="section-toc.1-1.16.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-the-theorems-relied-on" class="internal xref">The Theorems Relied On</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.17">
+            <p id="section-toc.1-1.17.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.18">
+            <p id="section-toc.1-1.18.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
+</li>
+        </ul>
+</nav>
+</section>
+</div>
+<div id="intro">
+<section id="section-1">
+      <h2 id="name-introduction">
+<a href="#section-1" class="section-number selfRef">1. </a><a href="#name-introduction" class="section-name selfRef">Introduction</a>
+      </h2>
+<p id="section-1-1">
+The softspace system model <span>[<a href="#I-D.lmtlssss-softspace" class="cite xref">I-D.lmtlssss-softspace</a>]</span> has four parts: an interior state set S, interior maps that are bijections of S, a boundary cut for what enters and leaves, and an observation map onto a quotient. That document specifies how such a state is carried and sealed. It leaves open how an interior map is written so that it is a bijection by construction and so that its inverse never has to be written at all.<a href="#section-1-1" class="pilcrow">¶</a></p>
+<p id="section-1-2">
+glean is that writing. A glean source text declares a world, which is the state set S, and laws, which are interior maps. An implementation reads a law once, in the forward direction, decides from the form of its statements that it loses nothing, and derives the inverse from the same text. A law that could lose something is refused where it stands, with the reason. The decision does not evaluate any expression of the law. It inspects which registers each statement changes and which it reads.<a href="#section-1-2" class="pilcrow">¶</a></p>
+<p id="section-1-3">
+The properties this document relies on are proved in <span>[<a href="#REVERTERE" class="cite xref">REVERTERE</a>]</span>, where they are numbered R0 to R10 and checked in Lean 4 <span>[<a href="#LEAN4" class="cite xref">LEAN4</a>]</span>. <a href="#theorems" class="auto internal xref">Appendix A</a> lists them beside the sections that use them. The reference implementation is glean 0.7.0 <span>[<a href="#glean" class="cite xref">glean</a>]</span>, and each statement of this document about refusals, the seal and the checked build describes that implementation.<a href="#section-1-3" class="pilcrow">¶</a></p>
+<p id="section-1-4">
+This document specifies the language. The carriage, sealing and nesting of the state a law acts on are specified in <span>[<a href="#I-D.lmtlssss-softspace" class="cite xref">I-D.lmtlssss-softspace</a>]</span>.<a href="#section-1-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="conventions">
+<section id="section-2">
+      <h2 id="name-conventions-and-requirement">
+<a href="#section-2" class="section-number selfRef">2. </a><a href="#name-conventions-and-requirement" class="section-name selfRef">Conventions and Requirements Language</a>
+      </h2>
+<p id="section-2-1">
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 <span>[<a href="#RFC2119" class="cite xref">RFC2119</a>]</span> <span>[<a href="#RFC8174" class="cite xref">RFC8174</a>]</span> when, and only when, they appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶</a></p>
+<p id="section-2-2">
+The grammar is given in ABNF <span>[<a href="#RFC5234" class="cite xref">RFC5234</a>]</span>. Tokens are separated by white space, which the rules leave out. The seal is a JSON object <span>[<a href="#RFC8259" class="cite xref">RFC8259</a>]</span>.<a href="#section-2-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="terms">
+<section id="section-3">
+      <h2 id="name-terminology-and-system-mode">
+<a href="#section-3" class="section-number selfRef">3. </a><a href="#name-terminology-and-system-mode" class="section-name selfRef">Terminology and System Model</a>
+      </h2>
+<p id="section-3-1">
+A register is a named array of whole numbers of one type. A place is one element of a register. A world is a named set of registers, and a state of the world gives a number to every place. The world is the interior state set S of <span><a href="https://datatracker.ietf.org/doc/html/draft-lmtlssss-softspace-04#section-3" class="relref">Section 3</a> of [<a href="#I-D.lmtlssss-softspace" class="cite xref">I-D.lmtlssss-softspace</a>]</span>.<a href="#section-3-1" class="pilcrow">¶</a></p>
+<p id="section-3-2">
+A statement changes places of the world. A law is a named sequence of statements together with what it is given, and it is an interior map of the world. A part is a named sequence of statements that a law can do and undo. The way back of a law is its inverse, derived as in <a href="#wayback" class="auto internal xref">Section 6</a>.<a href="#section-3-2" class="pilcrow">¶</a></p>
+<p id="section-3-3">
+A lent register is a register that is no part of the state. It is nothing, that is zero, before it is borrowed and nothing after it is given back, and it exists only inside a borrowing. A borrowing is a block that has the use of a stated number of places of one lent register.<a href="#section-3-3" class="pilcrow">¶</a></p>
+<p id="section-3-4">
+A fn is a named expression over what it is given. A table and a look belong to open worlds. A table is an array that program text outside glean keeps, and a look is a call to such text that makes tables from the registers it is handed and changes no register.<a href="#section-3-4" class="pilcrow">¶</a></p>
+<p id="section-3-5">
+A stamp is a register with a clock. It holds its starting number until a statement strikes it with the value of the clock, once.<a href="#section-3-5" class="pilcrow">¶</a></p>
+<p id="section-3-6">
+A closed world is a world all of which is written in glean. Its seal (<a href="#seal" class="auto internal xref">Section 9</a>) lists everything a world takes from outside, and for a closed world that list is empty.<a href="#section-3-6" class="pilcrow">¶</a></p>
+<p id="section-3-7">
+A date is one application of a law. A law that is applied again and again is said to be run date after date.<a href="#section-3-7" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="source">
+<section id="section-4">
+      <h2 id="name-source-form">
+<a href="#section-4" class="section-number selfRef">4. </a><a href="#name-source-form" class="section-name selfRef">Source Form</a>
+      </h2>
+<div id="embedding">
+<section id="section-4.1">
+        <h3 id="name-embedding">
+<a href="#section-4.1" class="section-number selfRef">4.1. </a><a href="#name-embedding" class="section-name selfRef">Embedding</a>
+        </h3>
+<p id="section-4.1-1">
+glean 0.7.0 is embedded in Lean 4.35.0. A source text is a Lean module that imports <code>glean.speak</code> and contains glean commands. This document specifies the commands <code>world</code>, <code>law</code> and <code>part</code>. A comment begins with two hyphens and runs to the end of the line. Names follow the rules for Lean identifiers. An implementation in another host MUST accept the grammar of <a href="#grammar" class="auto internal xref">Section 4.2</a> and MAY differ in comments and in the text that surrounds the commands.<a href="#section-4.1-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="grammar">
+<section id="section-4.2">
+        <h3 id="name-grammar">
+<a href="#section-4.2" class="section-number selfRef">4.2. </a><a href="#name-grammar" class="section-name selfRef">Grammar</a>
+        </h3>
+<div class="lang-abnf sourcecode" id="section-4.2-1">
+<pre>
+world     = "world" name ["closed"] "where"
+            "registers" 1*register
+            ["fns" *fn] ["tables" *table] ["looks" *look]
+register  = name "[" [size *("," size)] "]" ":" type
+            ["is" string] ["lent"] [clock]
+size      = name ["&lt;" expr]
+type      = "i8" / "i16" / "i32" / "i64"
+          / "u8" / "u16" / "u32" / "u64" / range
+range     = ["-"] number "..&lt;" number ["as" name]
+clock     = "struck" "at" expr "from" ["-"] number
+fn        = name "(" [names] ")" "=" expr
+table     = name "(" [names] ")" "is" string ["all" string]
+look      = name "(" [names] ")" "is" string
+            ["of" names] "makes" names
+names     = name *("," name)
+
+law       = "law" name "(" [names] ")" "of" name block
+          / "law" name "of" name string block
+part      = "part" name "of" name block
+
+block     = "{" *statement "}"
+statement = block / change / turn / swap / trade / when / let
+          / each / once / with / do / undo / rungs / borrow
+change    = place ("+=" / "-=" / "^=") expr
+turn      = "turn" place
+swap      = place "&lt;-&gt;" place
+trade     = "trade" place "by" expr "," place "by" expr
+when      = "when" expr statement
+let       = "let" name "=" expr
+each      = "each" name "&lt;" expr statement
+once      = "once" place "when" expr statement
+with      = "with" name "(" [exprs] ")" statement
+do        = "do" name [renaming]
+undo      = "undo" name [renaming]
+renaming  = "where" name "=" name *("," name "=" name)
+rungs     = "rungs" name "of" expr statement
+borrow    = "borrow" name "[" number "]" statement
+
+place     = name "[" [exprs] "]"
+exprs     = expr *("," expr)
+expr      = number / name / place / name "(" [exprs] ")"
+          / "(" expr ")" / unary expr / expr binary expr
+          / expr "?" expr ":" expr
+unary     = "-" / "!" / "~"
+binary    = "*" / "/" / "%" / "+" / "-" / "&lt;&lt;" / "&gt;&gt;"
+          / "&lt;" / "&lt;=" / "&gt;" / "&gt;=" / "==" / "!="
+          / "&amp;" / "^" / "|" / "&amp;&amp;" / "||"
+</pre><a href="#section-4.2-1" class="pilcrow">¶</a>
+</div>
+<p id="section-4.2-2">
+The binary operators bind in the order in which the rule lists them, by line, the first line most tightly: multiplication, division and remainder; addition and subtraction; shifts; comparisons; bitwise and, exclusive or, and inclusive or, each more loosely than the one before it; logical and; logical or. The conditional binds most loosely. The unary operators bind more tightly than any binary operator.<a href="#section-4.2-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="numbers">
+<section id="section-4.3">
+        <h3 id="name-numbers">
+<a href="#section-4.3" class="section-number selfRef">4.3. </a><a href="#name-numbers" class="section-name selfRef">Numbers</a>
+        </h3>
+<p id="section-4.3-1">
+A register of type <code>i8</code> to <code>u64</code> holds the signed or unsigned whole numbers of that width. A register of type <code>lo ..&lt; hi</code> holds the whole numbers from lo up to and excluding hi. In both cases the numbers a register holds form a circle: a change that would pass one end arrives at the other. The count of numbers on the circle is called its size.<a href="#section-4.3-1" class="pilcrow">¶</a></p>
+<p id="section-4.3-2">
+An expression is evaluated in 64-bit signed whole numbers, with division and remainder as in C. An expression whose value would leave that range is outside this document; the words addl, subl, mull, shll and shrl of glean 0.7.0 go round at the ends in its place. glean 0.7.0 provides, as fns that an implementation prints with the law, words for numbers with thirty-two bits after the point and words for the single and double formats of <span>[<a href="#IEEE754" class="cite xref">IEEE754</a>]</span>, each with one answer on every machine. These words are named in <span>[<a href="#glean" class="cite xref">glean</a>]</span> and are outside the grammar.<a href="#section-4.3-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<div id="meaning">
+<section id="section-5">
+      <h2 id="name-meaning-of-statements">
+<a href="#section-5" class="section-number selfRef">5. </a><a href="#name-meaning-of-statements" class="section-name selfRef">Meaning of Statements</a>
+      </h2>
+<div id="changes">
+<section id="section-5.1">
+        <h3 id="name-changes">
+<a href="#section-5.1" class="section-number selfRef">5.1. </a><a href="#name-changes" class="section-name selfRef">Changes</a>
+        </h3>
+<p id="section-5.1-1">
+The statement <code>a[i] += e</code> adds the value of e to the place a[i] on the circle of a. The statement <code>a[i] -= e</code> subtracts it. The statement <code>a[i] ^= e</code> replaces the offset of a[i] from the least number of its circle by the exclusive or of that offset and e, and is available only where the size of the circle of a is a power of two. The statement <code>turn a[i]</code> replaces a[i] by its negative on the circle.<a href="#section-5.1-1" class="pilcrow">¶</a></p>
+<p id="section-5.1-2">
+In each case the place is changed by what the place itself does not say. It is the one instruction of the language, and Theorem R0 of <span>[<a href="#REVERTERE" class="cite xref">REVERTERE</a>]</span> is the proof that it can be undone.<a href="#section-5.1-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="exchanges">
+<section id="section-5.2">
+        <h3 id="name-exchanges">
+<a href="#section-5.2" class="section-number selfRef">5.2. </a><a href="#name-exchanges" class="section-name selfRef">Exchanges</a>
+        </h3>
+<p id="section-5.2-1">
+The statement <code>a[i] &lt;-&gt; b[j]</code> exchanges the numbers of two places whose registers have circles of one size.<a href="#section-5.2-1" class="pilcrow">¶</a></p>
+<p id="section-5.2-2">
+The statement <code>trade a[i] by m, b[j] by n</code> exchanges a remainder of each place for a remainder of the other. With x the number in a[i] and y the number in b[j], and with division rounding toward negative infinity, a[i] becomes floor(x / m) * n + (y mod n) and b[j] becomes floor(y / n) * m + (x mod m). The moduli m and n MUST be positive.<a href="#section-5.2-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="blocks">
+<section id="section-5.3">
+        <h3 id="name-where-how-often-and-when">
+<a href="#section-5.3" class="section-number selfRef">5.3. </a><a href="#name-where-how-often-and-when" class="section-name selfRef">Where, How Often, and When</a>
+        </h3>
+<p id="section-5.3-1">
+The statement <code>each x &lt; n S</code> does S once for each value of x from 0 up to n - 1. The statement <code>when c S</code> does S if c is not zero. The statement <code>let x = e</code> names the value of e for the rest of the block.<a href="#section-5.3-1" class="pilcrow">¶</a></p>
+<p id="section-5.3-2">
+None of these is a branch on data in the sense that the path of the law depends on what S changes. <a href="#refusals" class="auto internal xref">Section 7</a> requires that S change nothing that n, c or e reads, so that the way back finds the same count, the same condition and the same value.<a href="#section-5.3-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="stamps">
+<section id="section-5.4">
+        <h3 id="name-stamps">
+<a href="#section-5.4" class="section-number selfRef">5.4. </a><a href="#name-stamps" class="section-name selfRef">Stamps</a>
+        </h3>
+<p id="section-5.4-1">
+A register declared <code>struck at CLOCK from START</code> is a stamp. The statement <code>once a[i] when c S</code> acts when a[i] holds START and c is not zero: it puts the value of CLOCK into a[i] and does S. On the way back it acts when a[i] holds the value of CLOCK: it undoes S and puts START into a[i]. The condition c is not evaluated on the way back.<a href="#section-5.4-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="laws-in-laws">
+<section id="section-5.5">
+        <h3 id="name-laws-and-parts-within-laws">
+<a href="#section-5.5" class="section-number selfRef">5.5. </a><a href="#name-laws-and-parts-within-laws" class="section-name selfRef">Laws and Parts within Laws</a>
+        </h3>
+<p id="section-5.5-1">
+The statement <code>do NAME</code> does the statements of the law or part NAME. The statement <code>undo NAME</code> does its way back. With <code>where a = b</code>, the statements are said of register b wherever NAME names register a.<a href="#section-5.5-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="borrowing">
+<section id="section-5.6">
+        <h3 id="name-borrowing">
+<a href="#section-5.6" class="section-number selfRef">5.6. </a><a href="#name-borrowing" class="section-name selfRef">Borrowing</a>
+        </h3>
+<p id="section-5.6-1">
+The statement <code>borrow t[n] S</code> gives S the use of the places t[0] to t[n - 1] of the lent register t. The places are zero when S begins. They MUST be zero when S ends. <a href="#strung" class="auto internal xref">Section 8</a> gives the form in which that follows from the text.<a href="#section-5.6-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="rungs">
+<section id="section-5.7">
+        <h3 id="name-rungs">
+<a href="#section-5.7" class="section-number selfRef">5.7. </a><a href="#name-rungs" class="section-name selfRef">Rungs</a>
+        </h3>
+<p id="section-5.7-1">
+The statement <code>rungs j of n S</code> does S once for each bit of n that is one among the positions 0 to 62, with j the position of the bit, from the lowest position upward. It is used with a law in which rung j stands for two to the power j dates, so that n dates are crossed in one step for every bit n is written with. On the way back the same rungs are taken from the highest position downward.<a href="#section-5.7-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="looks">
+<section id="section-5.8">
+        <h3 id="name-tables-and-looks">
+<a href="#section-5.8" class="section-number selfRef">5.8. </a><a href="#name-tables-and-looks" class="section-name selfRef">Tables and Looks</a>
+        </h3>
+<p id="section-5.8-1">
+The statement <code>with f(args) S</code> calls the look f and does S with the tables f makes. A look changes no register. Tables and looks are available in open worlds only.<a href="#section-5.8-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<div id="wayback">
+<section id="section-6">
+      <h2 id="name-the-way-back">
+<a href="#section-6" class="section-number selfRef">6. </a><a href="#name-the-way-back" class="section-name selfRef">The Way Back</a>
+      </h2>
+<p id="section-6-1">
+An implementation MUST derive the way back of every law from the text of the law, by the rules of this section. It MUST NOT accept a way back written by hand.<a href="#section-6-1" class="pilcrow">¶</a></p>
+<p id="section-6-2">
+The way back of a sequence of statements is the sequence of their ways back in the opposite order. The way back of each statement is given below.<a href="#section-6-2" class="pilcrow">¶</a></p>
+<table class="center" id="table-1">
+        <caption><a href="#table-1" class="selfRef">Table 1</a></caption>
+<thead>
+          <tr>
+            <th class="text-left" rowspan="1" colspan="1">Statement</th>
+            <th class="text-left" rowspan="1" colspan="1">Way back</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>a[i] += e</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>a[i] -= e</code>
+</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>a[i] -= e</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>a[i] += e</code>
+</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>a[i] ^= e</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">the same statement</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>turn a[i]</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">the same statement</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>a[i] &lt;-&gt; b[j]</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">the same statement</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>trade a[i] by m, b[j] by n</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>trade a[i] by n, b[j] by m</code>
+</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>when c S</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>when c</code> and the way back of S</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>let x = e</code> and the rest R</td>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>let x = e</code> and the way back of R</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>each x &lt; n S</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">the way back of S for x from n - 1 down to 0</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>once a[i] when c S</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">as in <a href="#stamps" class="auto internal xref">Section 5.4</a>
+</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>with f(args) S</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>with f(args)</code> and the way back of S</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>do NAME</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>undo NAME</code>
+</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>undo NAME</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>do NAME</code>
+</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>rungs j of n S</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">the way back of S on the same rungs, highest first</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>borrow t[n] S</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>borrow t[n]</code> and the way back of S</td>
+          </tr>
+        </tbody>
+      </table>
+<p id="section-6-4">
+For a law that is not refused, the law followed by its way back leaves every place as it was, and so does the way back followed by the law (Theorem R1). The derivation evaluates no expression (Theorem R2).<a href="#section-6-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="refusals">
+<section id="section-7">
+      <h2 id="name-refusals">
+<a href="#section-7" class="section-number selfRef">7. </a><a href="#name-refusals" class="section-name selfRef">Refusals</a>
+      </h2>
+<p id="section-7-1">
+An implementation MUST refuse a law or a world to which any rule of this section applies, MUST report the statement or the declaration and the rule, and MUST NOT print any part of a refused law. In the rules, a statement writes the registers it changes, and an expression reads the registers it names.<a href="#section-7-1" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-7-2">
+        <li id="section-7-2.1">
+A change of a[i] whose expression, or whose index, reads a.<a href="#section-7-2.1" class="pilcrow">¶</a>
+</li>
+        <li id="section-7-2.2">
+An exclusive or on a register whose circle is not a power of two in size.<a href="#section-7-2.2" class="pilcrow">¶</a>
+</li>
+        <li id="section-7-2.3">
+An exchange of two places whose registers have circles of different sizes, or whose indices read either register.<a href="#section-7-2.3" class="pilcrow">¶</a>
+</li>
+        <li id="section-7-2.4">
+A trade of a register with itself, or one whose indices or moduli read either register.<a href="#section-7-2.4" class="pilcrow">¶</a>
+</li>
+        <li id="section-7-2.5">
+A <code>when</code>, a <code>let</code> or an <code>each</code> whose statement writes a register that its condition, its value or its count reads.<a href="#section-7-2.5" class="pilcrow">¶</a>
+</li>
+        <li id="section-7-2.6">
+A <code>once</code> on a register that has no clock; one whose statement writes the stamp; one whose clock or index reads the stamp; and one whose statement writes a register that its clock or index reads.<a href="#section-7-2.6" class="pilcrow">¶</a>
+</li>
+        <li id="section-7-2.7">
+A <code>with</code> whose statement writes a register that the look is asked with or was handed, or a register that the clock of such a register reads.<a href="#section-7-2.7" class="pilcrow">¶</a>
+</li>
+        <li id="section-7-2.8">
+A use of a lent register outside a borrowing of it; a use of a place of it past the number that was borrowed; and a lent register whose declaration gives it a count.<a href="#section-7-2.8" class="pilcrow">¶</a>
+</li>
+        <li id="section-7-2.9">
+A closed world that has a table or a look, or a register that is neither laid by the implementation nor lent; and, in a closed world, a call of a fn that is not written in the world, and a law that does not name what it is given.<a href="#section-7-2.9" class="pilcrow">¶</a>
+</li>
+        <li id="section-7-2.10">
+A fn whose expression reads a register.<a href="#section-7-2.10" class="pilcrow">¶</a>
+</li>
+      </ol>
+<p id="section-7-3">
+Rules 1 to 7 are the conditions under which a statement is a lawful letter, or a word of lawful letters, in the sense of <span>[<a href="#REVERTERE" class="cite xref">REVERTERE</a>]</span>. A law that passes them is a bijection of the states of its world.<a href="#section-7-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="strung">
+<section id="section-8">
+      <h2 id="name-strung-borrowings">
+<a href="#section-8" class="section-number selfRef">8. </a><a href="#name-strung-borrowings" class="section-name selfRef">Strung Borrowings</a>
+      </h2>
+<p id="section-8-1">
+A borrowing is strung when its statement has three parts in this order: a sequence B of statements; a sequence R of statements that write no register that B writes or reads; and the way back of B. B is the braid and R is the reading.<a href="#section-8-1" class="pilcrow">¶</a></p>
+<p id="section-8-2">
+For a strung borrowing, the lent places are zero when the statement ends, every register that R does not write holds what it held when the statement began, and the registers R writes hold what R put there. This is Theorem R4. It asks nothing of the numbers, and it holds for every state.<a href="#section-8-2" class="pilcrow">¶</a></p>
+<p id="section-8-3">
+The usual way to write a strung borrowing is <code>borrow t[n] { do P  R  undo P }</code> with P a part.<a href="#section-8-3" class="pilcrow">¶</a></p>
+<p id="section-8-4">
+An implementation SHOULD decide for each borrowing whether it is strung. For a borrowing that is not strung, or that the implementation has not decided, the requirement of <a href="#borrowing" class="auto internal xref">Section 5.6</a> that the places be zero at the end is a question about the numbers, and the checked build (<a href="#checked" class="auto internal xref">Section 10</a>) MUST ask it. glean 0.7.0 asks it of every borrowing.<a href="#section-8-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="seal">
+<section id="section-9">
+      <h2 id="name-closed-worlds-and-the-seal">
+<a href="#section-9" class="section-number selfRef">9. </a><a href="#name-closed-worlds-and-the-seal" class="section-name selfRef">Closed Worlds and the Seal</a>
+      </h2>
+<p id="section-9-1">
+For every world an implementation MUST be able to give the seal, a JSON object with these members.<a href="#section-9-1" class="pilcrow">¶</a></p>
+<table class="center" id="table-2">
+        <caption><a href="#table-2" class="selfRef">Table 2</a></caption>
+<thead>
+          <tr>
+            <th class="text-left" rowspan="1" colspan="1">Member</th>
+            <th class="text-left" rowspan="1" colspan="1">Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>glean</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">the version of the implementation, a string</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>world</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">the name of the world</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>closed</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">true if the world is declared closed</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>bytes</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">the size of the state in bytes, as an expression in a string</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>registers</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">an array with, for each register, its name, its type, the least number it holds (<code>from</code>), the size of its circle (<code>numbers</code>), and how many places it has in each direction (<code>laid</code>)</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>lent</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">the names of the lent registers</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>fns</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">the names of the fns</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>laws</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">an array with, for each law, its name, what it is given, the number of its rungs, and the names it asks of the world</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">
+              <code>foreign</code>
+</td>
+            <td class="text-left" rowspan="1" colspan="1">everything the world takes that the implementation did not print</td>
+          </tr>
+        </tbody>
+      </table>
+<p id="section-9-3">
+For a closed world the member <code>foreign</code> MUST be the empty array. A verifier that holds a seal with <code>closed</code> true and <code>foreign</code> empty knows that every byte of the state and every instruction of every law was laid or printed by the implementation.<a href="#section-9-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="checked">
+<section id="section-10">
+      <h2 id="name-the-checked-build">
+<a href="#section-10" class="section-number selfRef">10. </a><a href="#name-the-checked-build" class="section-name selfRef">The Checked Build</a>
+      </h2>
+<p id="section-10-1">
+Four requirements are about the numbers of a run. An implementation MUST provide a build in which each of them is examined wherever it arises, and counted.<a href="#section-10-1" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-10-2">
+        <li id="section-10-2.1">
+What two registers trade is counted in ones and fits the circle of the register that receives it.<a href="#section-10-2.1" class="pilcrow">¶</a>
+</li>
+        <li id="section-10-2.2">
+A stamp is struck by a value of the clock that it can hold and does not hold yet.<a href="#section-10-2.2" class="pilcrow">¶</a>
+</li>
+        <li id="section-10-2.3">
+What was borrowed is zero when it is given back.<a href="#section-10-2.3" class="pilcrow">¶</a>
+</li>
+        <li id="section-10-2.4">
+A look sees afterwards what it saw before.<a href="#section-10-2.4" class="pilcrow">¶</a>
+</li>
+      </ol>
+<p id="section-10-3">
+The checked build MUST report how many numbers were examined and how many were wrong. glean 0.7.0 selects it with the C macro <code>GLEAN_TRUE</code> and reports "N numbers were asked for and M of them were wrong". A conforming run reports M equal to zero.<a href="#section-10-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="printed">
+<section id="section-11">
+      <h2 id="name-printed-form">
+<a href="#section-11" class="section-number selfRef">11. </a><a href="#name-printed-form" class="section-name selfRef">Printed Form</a>
+      </h2>
+<p id="section-11-1">
+glean 0.7.0 prints C. For a world W it prints a type W whose every byte belongs to a register. For a law NAME it prints two functions, <code>NAME</code> and <code>NAME_back</code>, that take a pointer to a W followed by what the law is given. An implementation that prints another language MUST print the law and its way back from the one source text, and MUST lay the registers so that a state of the world is one contiguous object with no byte that is no register's.<a href="#section-11-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="conformance">
+<section id="section-12">
+      <h2 id="name-conformance">
+<a href="#section-12" class="section-number selfRef">12. </a><a href="#name-conformance" class="section-name selfRef">Conformance</a>
+      </h2>
+<p id="section-12-1">
+An implementation conforms to this document if it accepts the grammar of <a href="#grammar" class="auto internal xref">Section 4.2</a>, gives each statement the meaning of <a href="#meaning" class="auto internal xref">Section 5</a>, derives the way back as in <a href="#wayback" class="auto internal xref">Section 6</a>, refuses as in <a href="#refusals" class="auto internal xref">Section 7</a>, gives the seal of <a href="#seal" class="auto internal xref">Section 9</a> and provides the checked build of <a href="#checked" class="auto internal xref">Section 10</a>. The refused laws and worlds of this section are the reference implementation's own tests <span>[<a href="#glean" class="cite xref">glean</a>]</span>. glean 0.7.0 was given every vector of this section, and the runs are kept with <span>[<a href="#REVERTERE" class="cite xref">REVERTERE</a>]</span>.<a href="#section-12-1" class="pilcrow">¶</a></p>
+<div id="vector-one">
+<section id="section-12.1">
+        <h3 id="name-a-law-and-its-way-back">
+<a href="#section-12.1" class="section-number selfRef">12.1. </a><a href="#name-a-law-and-its-way-back" class="section-name selfRef">A Law and Its Way Back</a>
+        </h3>
+<div class="lang-glean sourcecode" id="section-12.1-1">
+<pre>
+world one closed where
+  registers
+    place[k &lt; 1]  : i64
+    word[k &lt; 1]   : i64
+    turned[k &lt; 1] : i64
+    t[k] : i64 lent
+
+part down of one { place[0] += word[0] }
+law figure() of one {
+  turned[0] -= word[0]
+  do down
+  turned[0] -= place[0]
+  undo down
+  turned[0] -= place[0]
+}
+part below of one { t[0] += place[0]  t[0] += word[0] }
+law figure_lent() of one {
+  turned[0] -= word[0]
+  borrow t[1] { do below  turned[0] -= t[0]  undo below }
+  turned[0] -= place[0]
+}
+</pre><a href="#section-12.1-1" class="pilcrow">¶</a>
+</div>
+<p id="section-12.1-2">
+From the state in which place, word and turned hold 4, 29 and 67, each of the two laws MUST leave 4, 29 and 1, and the way back of each MUST leave 4, 29 and 67. The borrowing in the second law is strung. In the checked build the run MUST report no wrong number, and the seal MUST have <code>closed</code> true and <code>foreign</code> empty.<a href="#section-12.1-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="vector-refused">
+<section id="section-12.2">
+        <h3 id="name-refused-laws">
+<a href="#section-12.2" class="section-number selfRef">12.2. </a><a href="#name-refused-laws" class="section-name selfRef">Refused Laws</a>
+        </h3>
+<p id="section-12.2-1">
+Each law of this section MUST be refused, under the rule named beside it. In the open world small, the registers x and v hold 32-bit signed numbers, n holds one, d holds the numbers 0 ..&lt; 100, met is a stamp, and the look pulls is handed x and makes the table pull.<a href="#section-12.2-1" class="pilcrow">¶</a></p>
+<div class="lang-glean sourcecode" id="section-12.2-2">
+<pre>
+v[0] += v[0] * 3                                  -- rule 1
+each i &lt; 63 { v[i] += v[i + 1] }                  -- rule 1
+d[0] ^= 5                                         -- rule 2
+d[0] &lt;-&gt; x[0]                                     -- rule 3
+trade v[0] by x[1], x[0] by 7                     -- rule 4
+when v[0] &gt; 7 { v[1] += 1 }                       -- rule 5
+let k = x[0]  x[k] += 1                           -- rule 5
+each i &lt; n[0] { n[0] += 1 }                       -- rule 5
+once met[0] when 1 { met[1] += 1 }                -- rule 6
+with pulls() { each i &lt; 64 {
+  v[i] += pull(i)  x[i] += v[i] } }               -- rule 7
+</pre><a href="#section-12.2-2" class="pilcrow">¶</a>
+</div>
+<p id="section-12.2-3">
+In the closed world shut, the register a holds 32-bit signed numbers and t is lent.<a href="#section-12.2-3" class="pilcrow">¶</a></p>
+<div class="lang-glean sourcecode" id="section-12.2-4">
+<pre>
+law c1(k) of shut { a[0] += outside(k) }          -- rule 9
+law c2 of shut "shut *w" { a[1] += 1 }            -- rule 9
+law c3() of shut { t[0] ^= a[0] }                 -- rule 8
+law c4() of shut {
+  borrow t[2] { t[2] ^= a[0]  t[2] ^= a[0] } }    -- rule 8
+</pre><a href="#section-12.2-4" class="pilcrow">¶</a>
+</div>
+</section>
+</div>
+<div id="vector-worlds">
+<section id="section-12.3">
+        <h3 id="name-refused-worlds">
+<a href="#section-12.3" class="section-number selfRef">12.3. </a><a href="#name-refused-worlds" class="section-name selfRef">Refused Worlds</a>
+        </h3>
+<p id="section-12.3-1">
+Each world of this section MUST be refused, under the rule named beside it.<a href="#section-12.3-1" class="pilcrow">¶</a></p>
+<div class="lang-glean sourcecode" id="section-12.3-2">
+<pre>
+world loose closed where                          -- rule 9
+  registers
+    a[i &lt; 4] : i32
+  tables
+    far(i) is "F-&gt;far[$i]"
+
+world lent closed where                           -- rule 9
+  registers
+    a[i &lt; 4] : i32
+    b[] : i32 is "S-&gt;b"
+
+world leans closed where                          -- rule 9
+  registers
+    a[i &lt; 4] : i32
+  fns
+    twice(k) = outside(k) * 2
+
+world keeps where                                 -- rule 10
+  registers
+    a[i &lt; 4] : i32
+  fns
+    peeks(k) = a[k] + 1
+
+world wide closed where                           -- rule 8
+  registers
+    a[i &lt; 4] : i32
+    t[k &lt; 8] : i32 lent
+</pre><a href="#section-12.3-2" class="pilcrow">¶</a>
+</div>
+</section>
+</div>
+</section>
+</div>
+<div id="security">
+<section id="section-13">
+      <h2 id="name-security-considerations">
+<a href="#section-13" class="section-number selfRef">13. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
+      </h2>
+<p id="section-13-1">
+A law is a bijection of the state it is given, so a law cannot destroy state: whatever it did, its way back restores. This holds for the state of the world and for nothing else. What a law hands across the boundary of <span>[<a href="#I-D.lmtlssss-softspace" class="cite xref">I-D.lmtlssss-softspace</a>]</span> is outside it, and a way back does not recall it.<a href="#section-13-1" class="pilcrow">¶</a></p>
+<p id="section-13-2">
+The decision that a law loses nothing is made on the form of its statements, and the printed code is trusted to mean what the statements mean. The checked build examines the four requirements that depend on the numbers, on the runs it is given. A deployment that relies on a law for states it has not run in the checked build relies, for the borrowings that are not strung and for trades, stamps and looks, on an argument that the numbers will fit.<a href="#section-13-2" class="pilcrow">¶</a></p>
+<p id="section-13-3">
+A lent register is zero outside its borrowing, so a strung borrowing leaves no residue of the work it carried. This concerns the contents of the state. It says nothing of the time a law takes or of the memory it touches, and an implementation that needs those to be independent of the data has to arrange it separately.<a href="#section-13-3" class="pilcrow">¶</a></p>
+<p id="section-13-4">
+The seal of a closed world lets a verifier confirm that a world takes nothing from outside. It is a statement by the implementation, and it is as trustworthy as the implementation that gave it. A verifier that needs more SHOULD rebuild the seal from the source text.<a href="#section-13-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="iana">
+<section id="section-14">
+      <h2 id="name-iana-considerations">
+<a href="#section-14" class="section-number selfRef">14. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA Considerations</a>
+      </h2>
+<p id="section-14-1">
+This document has no IANA actions.<a href="#section-14-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<section id="section-15">
+      <h2 id="name-references">
+<a href="#section-15" class="section-number selfRef">15. </a><a href="#name-references" class="section-name selfRef">References</a>
+      </h2>
+<section id="section-15.1">
+        <h3 id="name-normative-references">
+<a href="#section-15.1" class="section-number selfRef">15.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
+        </h3>
+<dl class="references">
+<dt id="I-D.lmtlssss-softspace">[I-D.lmtlssss-softspace]</dt>
+        <dd>
+<span class="refAuthor">lmtlssss</span>, <span class="refTitle">"softspace and softerspace. Boundary-Locked and Nested Reversible State Spaces, Nested softspace Thinking, Pure-softspace Training, Boundary-Cut Fanout, and Verifiable Cavity Memory"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-lmtlssss-softspace-04</span>, <time datetime="2026-12-17" class="refDate">17 December 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/draft-lmtlssss-softspace/">https://datatracker.ietf.org/doc/draft-lmtlssss-softspace/</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC2119">[RFC2119]</dt>
+        <dd>
+<span class="refAuthor">Bradner, S.</span>, <span class="refTitle">"Key words for use in RFCs to Indicate Requirement Levels"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 2119</span>, <span class="seriesInfo">DOI 10.17487/RFC2119</span>, <time datetime="1997-03" class="refDate">March 1997</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc2119">https://www.rfc-editor.org/rfc/rfc2119</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC5234">[RFC5234]</dt>
+        <dd>
+<span class="refAuthor">Crocker, D., Ed.</span> and <span class="refAuthor">P. Overell</span>, <span class="refTitle">"Augmented BNF for Syntax Specifications: ABNF"</span>, <span class="seriesInfo">STD 68</span>, <span class="seriesInfo">RFC 5234</span>, <span class="seriesInfo">DOI 10.17487/RFC5234</span>, <time datetime="2008-01" class="refDate">January 2008</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc5234">https://www.rfc-editor.org/rfc/rfc5234</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8174">[RFC8174]</dt>
+        <dd>
+<span class="refAuthor">Leiba, B.</span>, <span class="refTitle">"Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 8174</span>, <span class="seriesInfo">DOI 10.17487/RFC8174</span>, <time datetime="2017-05" class="refDate">May 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8174">https://www.rfc-editor.org/rfc/rfc8174</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8259">[RFC8259]</dt>
+      <dd>
+<span class="refAuthor">Bray, T., Ed.</span>, <span class="refTitle">"The JavaScript Object Notation (JSON) Data Interchange Format"</span>, <span class="seriesInfo">STD 90</span>, <span class="seriesInfo">RFC 8259</span>, <span class="seriesInfo">DOI 10.17487/RFC8259</span>, <time datetime="2017-12" class="refDate">December 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8259">https://www.rfc-editor.org/rfc/rfc8259</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+</dl>
+</section>
+<section id="section-15.2">
+        <h3 id="name-informative-references">
+<a href="#section-15.2" class="section-number selfRef">15.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
+        </h3>
+<dl class="references">
+<dt id="BENNETT">[BENNETT]</dt>
+        <dd>
+<span class="refAuthor">Bennett, C. H.</span>, <span class="refTitle">"Logical Reversibility of Computation"</span>, <span class="refContent">IBM Journal of Research and Development 17, pp. 525-532</span>, <span class="seriesInfo">DOI 10.1147/rd.176.0525</span>, <time datetime="1973" class="refDate">1973</time>, <span>&lt;<a href="https://doi.org/10.1147/rd.176.0525">https://doi.org/10.1147/rd.176.0525</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="glean">[glean]</dt>
+        <dd>
+<span class="refAuthor">colony.technology</span>, <span class="refTitle">"glean, a Lean 4.35.0 toolchain in softspace and the language its laws are written in"</span>, <span class="refContent">Version 0.7.0</span>, <time datetime="2026-12" class="refDate">December 2026</time>, <span>&lt;<a href="https://git.colony.technology/glean">https://git.colony.technology/glean</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="IEEE754">[IEEE754]</dt>
+        <dd>
+<span class="refAuthor">IEEE</span>, <span class="refTitle">"IEEE Standard for Floating-Point Arithmetic"</span>, <span class="seriesInfo">IEEE 754-2019</span>, <span class="seriesInfo">DOI 10.1109/IEEESTD.2019.8766229</span>, <time datetime="2019" class="refDate">2019</time>, <span>&lt;<a href="https://doi.org/10.1109/IEEESTD.2019.8766229">https://doi.org/10.1109/IEEESTD.2019.8766229</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="LANDAUER">[LANDAUER]</dt>
+        <dd>
+<span class="refAuthor">Landauer, R.</span>, <span class="refTitle">"Irreversibility and Heat Generation in the Computing Process"</span>, <span class="refContent">IBM Journal of Research and Development 5, pp. 183-191</span>, <span class="seriesInfo">DOI 10.1147/rd.53.0183</span>, <time datetime="1961" class="refDate">1961</time>, <span>&lt;<a href="https://doi.org/10.1147/rd.53.0183">https://doi.org/10.1147/rd.53.0183</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="LEAN4">[LEAN4]</dt>
+        <dd>
+<span class="refAuthor">de Moura, L.</span> and <span class="refAuthor">S. Ullrich</span>, <span class="refTitle">"The Lean 4 Theorem Prover and Programming Language"</span>, <span class="refContent">Automated Deduction, CADE 28, Lecture Notes in Computer Science 12699</span>, <span class="seriesInfo">DOI 10.1007/978-3-030-79876-5_37</span>, <time datetime="2021" class="refDate">2021</time>, <span>&lt;<a href="https://doi.org/10.1007/978-3-030-79876-5_37">https://doi.org/10.1007/978-3-030-79876-5_37</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="REVERTERE">[REVERTERE]</dt>
+      <dd>
+<span class="refAuthor">lmtlssss</span>, <span class="refTitle">"revertere harmonia. Harmonic programming linguistics for reversible state computation"</span>, <span class="refContent">Version 1.0.1</span>, <time datetime="2026-12-24" class="refDate">24 December 2026</time>, <span>&lt;<a href="https://doi.org/10.5281/zenodo.25609328">https://doi.org/10.5281/zenodo.25609328</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+</dl>
+</section>
+</section>
+<div id="theorems">
+<section id="appendix-A">
+      <h2 id="name-the-theorems-relied-on">
+<a href="#appendix-A" class="section-number selfRef">Appendix A. </a><a href="#name-the-theorems-relied-on" class="section-name selfRef">The Theorems Relied On</a>
+      </h2>
+<p id="appendix-A-1">
+The theorems are those of <span>[<a href="#REVERTERE" class="cite xref">REVERTERE</a>]</span>. Each is checked in Lean 4.35.0 with no library beyond its core, on the axioms propext and Quot.sound at most.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
+<table class="center" id="table-3">
+        <caption><a href="#table-3" class="selfRef">Table 3</a></caption>
+<thead>
+          <tr>
+            <th class="text-left" rowspan="1" colspan="1">Theorem</th>
+            <th class="text-left" rowspan="1" colspan="1">Statement</th>
+            <th class="text-left" rowspan="1" colspan="1">Used in</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">R0</td>
+            <td class="text-left" rowspan="1" colspan="1">A lawful letter followed by its inverse leaves every place as it was.</td>
+            <td class="text-left" rowspan="1" colspan="1">
+              <a href="#changes" class="auto internal xref">Section 5.1</a>
+</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">R1</td>
+            <td class="text-left" rowspan="1" colspan="1">A lawful word followed by its way back leaves every place as it was, and conversely.</td>
+            <td class="text-left" rowspan="1" colspan="1">
+              <a href="#wayback" class="auto internal xref">Section 6</a>
+</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">R2</td>
+            <td class="text-left" rowspan="1" colspan="1">R0 and R1 use of an expression only which places it reads.</td>
+            <td class="text-left" rowspan="1" colspan="1">
+              <a href="#wayback" class="auto internal xref">Section 6</a>, <a href="#refusals" class="auto internal xref">Section 7</a>
+</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">R3</td>
+            <td class="text-left" rowspan="1" colspan="1">Where a law has a way back, the states compatible with a terminal constraint are the image of the constraint under the way back.</td>
+            <td class="text-left" rowspan="1" colspan="1"></td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">R4</td>
+            <td class="text-left" rowspan="1" colspan="1">A braid, a reading apart from it, and the way back of the braid leave nothing changed but what the reading wrote.</td>
+            <td class="text-left" rowspan="1" colspan="1">
+              <a href="#strung" class="auto internal xref">Section 8</a>
+</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">R5</td>
+            <td class="text-left" rowspan="1" colspan="1">Words that write and read separate places can be done in either order.</td>
+            <td class="text-left" rowspan="1" colspan="1"></td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">R6</td>
+            <td class="text-left" rowspan="1" colspan="1">A law that returns in one world returns in every world of a nest.</td>
+            <td class="text-left" rowspan="1" colspan="1"></td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">R7</td>
+            <td class="text-left" rowspan="1" colspan="1">An ordinary program that writes each wire once, laid on wires that are zero, computes what the ordinary machine computes, and its way back is the same sequence reversed.</td>
+            <td class="text-left" rowspan="1" colspan="1">
+              <a href="#strung" class="auto internal xref">Section 8</a>
+</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">R8</td>
+            <td class="text-left" rowspan="1" colspan="1">A law run for k dates is undone by its way back run for k dates.</td>
+            <td class="text-left" rowspan="1" colspan="1">
+              <a href="#terms" class="auto internal xref">Section 3</a>
+</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">R9</td>
+            <td class="text-left" rowspan="1" colspan="1">With as many lent places as places, every bijection of the states is a lawful word.</td>
+            <td class="text-left" rowspan="1" colspan="1"></td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">R10</td>
+            <td class="text-left" rowspan="1" colspan="1">A word followed by its turn is its own turn and leaves every place as it was.</td>
+            <td class="text-left" rowspan="1" colspan="1">
+              <a href="#vector-one" class="auto internal xref">Section 12.1</a>
+</td>
+          </tr>
+        </tbody>
+      </table>
+</section>
+</div>
+<div id="acknowledgments">
+<section id="appendix-B">
+      <h2 id="name-acknowledgments">
+<a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
+      </h2>
+<p id="appendix-B-1">
+The reversible lift of a rule, the contract between a native law and the ordinary machine it stands for, and the minimal reversible allocation that a borrowing realizes are due to J. "greebledmind" A. The construction by which a computation copies its answer and undoes its work is due to Bennett <span>[<a href="#BENNETT" class="cite xref">BENNETT</a>]</span>, and the cost of erasure that a law avoids is due to Landauer <span>[<a href="#LANDAUER" class="cite xref">LANDAUER</a>]</span>.<a href="#appendix-B-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="authors-addresses">
+<section id="appendix-C">
+      <h2 id="name-authors-address">
+<a href="#name-authors-address" class="section-name selfRef">Author's Address</a>
+      </h2>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">lmtlssss</span></div>
+<div dir="auto" class="left"><span class="org">colony.technology</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:lmtlssss@colony.technology" class="email">lmtlssss@colony.technology</a>
+</div>
+</address>
+</section>
+</div>
+<script>const toc = document.getElementById("toc");
+toc.querySelector("h2").addEventListener("click", e => {
+  toc.classList.toggle("active");
+});
+toc.querySelector("nav").addEventListener("click", e => {
+  toc.classList.remove("active");
+});
+</script>
+</body>
+</html>

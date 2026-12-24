@@ -1,0 +1,616 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rfc xmlns:xi="http://www.w3.org/2001/XInclude" category="info" docName="draft-lmtlssss-glean-00" ipr="trust200902" submissionType="IETF" consensus="false" version="3" xml:lang="en" tocInclude="true" sortRefs="true" symRefs="true">
+  <front>
+    <title abbrev="The glean Law Language">The glean Law Language for Reversible State Computation in softspace</title>
+    <seriesInfo name="Internet-Draft" value="draft-lmtlssss-glean-00"/>
+    <author fullname="lmtlssss">
+      <organization>colony.technology</organization>
+      <address>
+        <email>lmtlssss@colony.technology</email>
+      </address>
+    </author>
+    <date year="2026" month="December" day="24"/>
+    <keyword>reversible computation</keyword>
+    <keyword>softspace</keyword>
+    <keyword>programming language</keyword>
+    <abstract>
+      <t>
+This document specifies glean, the language in which the laws of softspace are written. A glean world declares registers, and a law changes them by statements that each have a way back that follows from the form of the statement. Every law is therefore a bijection of the states of its world, and its inverse is the same text read from its end. The document gives the source form in ABNF, the meaning of each statement, the derivation of the way back, the conditions under which a law is refused, the form in which lent registers are returned empty, the seal by which a closed world states everything it takes from outside, the checked build, and conformance vectors. The properties relied on are theorems of the accompanying paper, machine-checked in Lean 4.
+      </t>
+    </abstract>
+  </front>
+  <middle>
+    <section anchor="intro">
+      <name>Introduction</name>
+      <t>
+The softspace system model <xref target="I-D.lmtlssss-softspace"/> has four parts: an interior state set S, interior maps that are bijections of S, a boundary cut for what enters and leaves, and an observation map onto a quotient. That document specifies how such a state is carried and sealed. It leaves open how an interior map is written so that it is a bijection by construction and so that its inverse never has to be written at all.
+      </t>
+      <t>
+glean is that writing. A glean source text declares a world, which is the state set S, and laws, which are interior maps. An implementation reads a law once, in the forward direction, decides from the form of its statements that it loses nothing, and derives the inverse from the same text. A law that could lose something is refused where it stands, with the reason. The decision does not evaluate any expression of the law. It inspects which registers each statement changes and which it reads.
+      </t>
+      <t>
+The properties this document relies on are proved in <xref target="REVERTERE"/>, where they are numbered R0 to R10 and checked in Lean 4 <xref target="LEAN4"/>. <xref target="theorems"/> lists them beside the sections that use them. The reference implementation is glean 0.7.0 <xref target="glean"/>, and each statement of this document about refusals, the seal and the checked build describes that implementation.
+      </t>
+      <t>
+This document specifies the language. The carriage, sealing and nesting of the state a law acts on are specified in <xref target="I-D.lmtlssss-softspace"/>.
+      </t>
+    </section>
+    <section anchor="conventions">
+      <name>Conventions and Requirements Language</name>
+      <t>
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 <xref target="RFC2119"/> <xref target="RFC8174"/> when, and only when, they appear in all capitals, as shown here.
+      </t>
+      <t>
+The grammar is given in ABNF <xref target="RFC5234"/>. Tokens are separated by white space, which the rules leave out. The seal is a JSON object <xref target="RFC8259"/>.
+      </t>
+    </section>
+    <section anchor="terms">
+      <name>Terminology and System Model</name>
+      <t>
+A register is a named array of whole numbers of one type. A place is one element of a register. A world is a named set of registers, and a state of the world gives a number to every place. The world is the interior state set S of <xref target="I-D.lmtlssss-softspace" section="3"/>.
+      </t>
+      <t>
+A statement changes places of the world. A law is a named sequence of statements together with what it is given, and it is an interior map of the world. A part is a named sequence of statements that a law can do and undo. The way back of a law is its inverse, derived as in <xref target="wayback"/>.
+      </t>
+      <t>
+A lent register is a register that is no part of the state. It is nothing, that is zero, before it is borrowed and nothing after it is given back, and it exists only inside a borrowing. A borrowing is a block that has the use of a stated number of places of one lent register.
+      </t>
+      <t>
+A fn is a named expression over what it is given. A table and a look belong to open worlds. A table is an array that program text outside glean keeps, and a look is a call to such text that makes tables from the registers it is handed and changes no register.
+      </t>
+      <t>
+A stamp is a register with a clock. It holds its starting number until a statement strikes it with the value of the clock, once.
+      </t>
+      <t>
+A closed world is a world all of which is written in glean. Its seal (<xref target="seal"/>) lists everything a world takes from outside, and for a closed world that list is empty.
+      </t>
+      <t>
+A date is one application of a law. A law that is applied again and again is said to be run date after date.
+      </t>
+    </section>
+    <section anchor="source">
+      <name>Source Form</name>
+      <section anchor="embedding">
+        <name>Embedding</name>
+        <t>
+glean 0.7.0 is embedded in Lean 4.35.0. A source text is a Lean module that imports <tt>glean.speak</tt> and contains glean commands. This document specifies the commands <tt>world</tt>, <tt>law</tt> and <tt>part</tt>. A comment begins with two hyphens and runs to the end of the line. Names follow the rules for Lean identifiers. An implementation in another host MUST accept the grammar of <xref target="grammar"/> and MAY differ in comments and in the text that surrounds the commands.
+        </t>
+      </section>
+      <section anchor="grammar">
+        <name>Grammar</name>
+        <sourcecode type="abnf"><![CDATA[
+world     = "world" name ["closed"] "where"
+            "registers" 1*register
+            ["fns" *fn] ["tables" *table] ["looks" *look]
+register  = name "[" [size *("," size)] "]" ":" type
+            ["is" string] ["lent"] [clock]
+size      = name ["<" expr]
+type      = "i8" / "i16" / "i32" / "i64"
+          / "u8" / "u16" / "u32" / "u64" / range
+range     = ["-"] number "..<" number ["as" name]
+clock     = "struck" "at" expr "from" ["-"] number
+fn        = name "(" [names] ")" "=" expr
+table     = name "(" [names] ")" "is" string ["all" string]
+look      = name "(" [names] ")" "is" string
+            ["of" names] "makes" names
+names     = name *("," name)
+
+law       = "law" name "(" [names] ")" "of" name block
+          / "law" name "of" name string block
+part      = "part" name "of" name block
+
+block     = "{" *statement "}"
+statement = block / change / turn / swap / trade / when / let
+          / each / once / with / do / undo / rungs / borrow
+change    = place ("+=" / "-=" / "^=") expr
+turn      = "turn" place
+swap      = place "<->" place
+trade     = "trade" place "by" expr "," place "by" expr
+when      = "when" expr statement
+let       = "let" name "=" expr
+each      = "each" name "<" expr statement
+once      = "once" place "when" expr statement
+with      = "with" name "(" [exprs] ")" statement
+do        = "do" name [renaming]
+undo      = "undo" name [renaming]
+renaming  = "where" name "=" name *("," name "=" name)
+rungs     = "rungs" name "of" expr statement
+borrow    = "borrow" name "[" number "]" statement
+
+place     = name "[" [exprs] "]"
+exprs     = expr *("," expr)
+expr      = number / name / place / name "(" [exprs] ")"
+          / "(" expr ")" / unary expr / expr binary expr
+          / expr "?" expr ":" expr
+unary     = "-" / "!" / "~"
+binary    = "*" / "/" / "%" / "+" / "-" / "<<" / ">>"
+          / "<" / "<=" / ">" / ">=" / "==" / "!="
+          / "&" / "^" / "|" / "&&" / "||"
+]]></sourcecode>
+        <t>
+The binary operators bind in the order in which the rule lists them, by line, the first line most tightly: multiplication, division and remainder; addition and subtraction; shifts; comparisons; bitwise and, exclusive or, and inclusive or, each more loosely than the one before it; logical and; logical or. The conditional binds most loosely. The unary operators bind more tightly than any binary operator.
+        </t>
+      </section>
+      <section anchor="numbers">
+        <name>Numbers</name>
+        <t>
+A register of type <tt>i8</tt> to <tt>u64</tt> holds the signed or unsigned whole numbers of that width. A register of type <tt>lo ..&lt; hi</tt> holds the whole numbers from lo up to and excluding hi. In both cases the numbers a register holds form a circle: a change that would pass one end arrives at the other. The count of numbers on the circle is called its size.
+        </t>
+        <t>
+An expression is evaluated in 64-bit signed whole numbers, with division and remainder as in C. An expression whose value would leave that range is outside this document; the words addl, subl, mull, shll and shrl of glean 0.7.0 go round at the ends in its place. glean 0.7.0 provides, as fns that an implementation prints with the law, words for numbers with thirty-two bits after the point and words for the single and double formats of <xref target="IEEE754"/>, each with one answer on every machine. These words are named in <xref target="glean"/> and are outside the grammar.
+        </t>
+      </section>
+    </section>
+    <section anchor="meaning">
+      <name>Meaning of Statements</name>
+      <section anchor="changes">
+        <name>Changes</name>
+        <t>
+The statement <tt>a[i] += e</tt> adds the value of e to the place a[i] on the circle of a. The statement <tt>a[i] -= e</tt> subtracts it. The statement <tt>a[i] ^= e</tt> replaces the offset of a[i] from the least number of its circle by the exclusive or of that offset and e, and is available only where the size of the circle of a is a power of two. The statement <tt>turn a[i]</tt> replaces a[i] by its negative on the circle.
+        </t>
+        <t>
+In each case the place is changed by what the place itself does not say. It is the one instruction of the language, and Theorem R0 of <xref target="REVERTERE"/> is the proof that it can be undone.
+        </t>
+      </section>
+      <section anchor="exchanges">
+        <name>Exchanges</name>
+        <t>
+The statement <tt>a[i] &lt;-&gt; b[j]</tt> exchanges the numbers of two places whose registers have circles of one size.
+        </t>
+        <t>
+The statement <tt>trade a[i] by m, b[j] by n</tt> exchanges a remainder of each place for a remainder of the other. With x the number in a[i] and y the number in b[j], and with division rounding toward negative infinity, a[i] becomes floor(x / m) * n + (y mod n) and b[j] becomes floor(y / n) * m + (x mod m). The moduli m and n MUST be positive.
+        </t>
+      </section>
+      <section anchor="blocks">
+        <name>Where, How Often, and When</name>
+        <t>
+The statement <tt>each x &lt; n S</tt> does S once for each value of x from 0 up to n - 1. The statement <tt>when c S</tt> does S if c is not zero. The statement <tt>let x = e</tt> names the value of e for the rest of the block.
+        </t>
+        <t>
+None of these is a branch on data in the sense that the path of the law depends on what S changes. <xref target="refusals"/> requires that S change nothing that n, c or e reads, so that the way back finds the same count, the same condition and the same value.
+        </t>
+      </section>
+      <section anchor="stamps">
+        <name>Stamps</name>
+        <t>
+A register declared <tt>struck at CLOCK from START</tt> is a stamp. The statement <tt>once a[i] when c S</tt> acts when a[i] holds START and c is not zero: it puts the value of CLOCK into a[i] and does S. On the way back it acts when a[i] holds the value of CLOCK: it undoes S and puts START into a[i]. The condition c is not evaluated on the way back.
+        </t>
+      </section>
+      <section anchor="laws-in-laws">
+        <name>Laws and Parts within Laws</name>
+        <t>
+The statement <tt>do NAME</tt> does the statements of the law or part NAME. The statement <tt>undo NAME</tt> does its way back. With <tt>where a = b</tt>, the statements are said of register b wherever NAME names register a.
+        </t>
+      </section>
+      <section anchor="borrowing">
+        <name>Borrowing</name>
+        <t>
+The statement <tt>borrow t[n] S</tt> gives S the use of the places t[0] to t[n - 1] of the lent register t. The places are zero when S begins. They MUST be zero when S ends. <xref target="strung"/> gives the form in which that follows from the text.
+        </t>
+      </section>
+      <section anchor="rungs">
+        <name>Rungs</name>
+        <t>
+The statement <tt>rungs j of n S</tt> does S once for each bit of n that is one among the positions 0 to 62, with j the position of the bit, from the lowest position upward. It is used with a law in which rung j stands for two to the power j dates, so that n dates are crossed in one step for every bit n is written with. On the way back the same rungs are taken from the highest position downward.
+        </t>
+      </section>
+      <section anchor="looks">
+        <name>Tables and Looks</name>
+        <t>
+The statement <tt>with f(args) S</tt> calls the look f and does S with the tables f makes. A look changes no register. Tables and looks are available in open worlds only.
+        </t>
+      </section>
+    </section>
+    <section anchor="wayback">
+      <name>The Way Back</name>
+      <t>
+An implementation MUST derive the way back of every law from the text of the law, by the rules of this section. It MUST NOT accept a way back written by hand.
+      </t>
+      <t>
+The way back of a sequence of statements is the sequence of their ways back in the opposite order. The way back of each statement is given below.
+      </t>
+      <table>
+        <thead>
+          <tr><th>Statement</th><th>Way back</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><tt>a[i] += e</tt></td><td><tt>a[i] -= e</tt></td></tr>
+          <tr><td><tt>a[i] -= e</tt></td><td><tt>a[i] += e</tt></td></tr>
+          <tr><td><tt>a[i] ^= e</tt></td><td>the same statement</td></tr>
+          <tr><td><tt>turn a[i]</tt></td><td>the same statement</td></tr>
+          <tr><td><tt>a[i] &lt;-&gt; b[j]</tt></td><td>the same statement</td></tr>
+          <tr><td><tt>trade a[i] by m, b[j] by n</tt></td><td><tt>trade a[i] by n, b[j] by m</tt></td></tr>
+          <tr><td><tt>when c S</tt></td><td><tt>when c</tt> and the way back of S</td></tr>
+          <tr><td><tt>let x = e</tt> and the rest R</td><td><tt>let x = e</tt> and the way back of R</td></tr>
+          <tr><td><tt>each x &lt; n S</tt></td><td>the way back of S for x from n - 1 down to 0</td></tr>
+          <tr><td><tt>once a[i] when c S</tt></td><td>as in <xref target="stamps"/></td></tr>
+          <tr><td><tt>with f(args) S</tt></td><td><tt>with f(args)</tt> and the way back of S</td></tr>
+          <tr><td><tt>do NAME</tt></td><td><tt>undo NAME</tt></td></tr>
+          <tr><td><tt>undo NAME</tt></td><td><tt>do NAME</tt></td></tr>
+          <tr><td><tt>rungs j of n S</tt></td><td>the way back of S on the same rungs, highest first</td></tr>
+          <tr><td><tt>borrow t[n] S</tt></td><td><tt>borrow t[n]</tt> and the way back of S</td></tr>
+        </tbody>
+      </table>
+      <t>
+For a law that is not refused, the law followed by its way back leaves every place as it was, and so does the way back followed by the law (Theorem R1). The derivation evaluates no expression (Theorem R2).
+      </t>
+    </section>
+    <section anchor="refusals">
+      <name>Refusals</name>
+      <t>
+An implementation MUST refuse a law or a world to which any rule of this section applies, MUST report the statement or the declaration and the rule, and MUST NOT print any part of a refused law. In the rules, a statement writes the registers it changes, and an expression reads the registers it names.
+      </t>
+      <ol>
+        <li>
+A change of a[i] whose expression, or whose index, reads a.
+        </li>
+        <li>
+An exclusive or on a register whose circle is not a power of two in size.
+        </li>
+        <li>
+An exchange of two places whose registers have circles of different sizes, or whose indices read either register.
+        </li>
+        <li>
+A trade of a register with itself, or one whose indices or moduli read either register.
+        </li>
+        <li>
+A <tt>when</tt>, a <tt>let</tt> or an <tt>each</tt> whose statement writes a register that its condition, its value or its count reads.
+        </li>
+        <li>
+A <tt>once</tt> on a register that has no clock; one whose statement writes the stamp; one whose clock or index reads the stamp; and one whose statement writes a register that its clock or index reads.
+        </li>
+        <li>
+A <tt>with</tt> whose statement writes a register that the look is asked with or was handed, or a register that the clock of such a register reads.
+        </li>
+        <li>
+A use of a lent register outside a borrowing of it; a use of a place of it past the number that was borrowed; and a lent register whose declaration gives it a count.
+        </li>
+        <li>
+A closed world that has a table or a look, or a register that is neither laid by the implementation nor lent; and, in a closed world, a call of a fn that is not written in the world, and a law that does not name what it is given.
+        </li>
+        <li>
+A fn whose expression reads a register.
+        </li>
+      </ol>
+      <t>
+Rules 1 to 7 are the conditions under which a statement is a lawful letter, or a word of lawful letters, in the sense of <xref target="REVERTERE"/>. A law that passes them is a bijection of the states of its world.
+      </t>
+    </section>
+    <section anchor="strung">
+      <name>Strung Borrowings</name>
+      <t>
+A borrowing is strung when its statement has three parts in this order: a sequence B of statements; a sequence R of statements that write no register that B writes or reads; and the way back of B. B is the braid and R is the reading.
+      </t>
+      <t>
+For a strung borrowing, the lent places are zero when the statement ends, every register that R does not write holds what it held when the statement began, and the registers R writes hold what R put there. This is Theorem R4. It asks nothing of the numbers, and it holds for every state.
+      </t>
+      <t>
+The usual way to write a strung borrowing is <tt>borrow t[n] { do P  R  undo P }</tt> with P a part.
+      </t>
+      <t>
+An implementation SHOULD decide for each borrowing whether it is strung. For a borrowing that is not strung, or that the implementation has not decided, the requirement of <xref target="borrowing"/> that the places be zero at the end is a question about the numbers, and the checked build (<xref target="checked"/>) MUST ask it. glean 0.7.0 asks it of every borrowing.
+      </t>
+    </section>
+    <section anchor="seal">
+      <name>Closed Worlds and the Seal</name>
+      <t>
+For every world an implementation MUST be able to give the seal, a JSON object with these members.
+      </t>
+      <table>
+        <thead>
+          <tr><th>Member</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><tt>glean</tt></td><td>the version of the implementation, a string</td></tr>
+          <tr><td><tt>world</tt></td><td>the name of the world</td></tr>
+          <tr><td><tt>closed</tt></td><td>true if the world is declared closed</td></tr>
+          <tr><td><tt>bytes</tt></td><td>the size of the state in bytes, as an expression in a string</td></tr>
+          <tr><td><tt>registers</tt></td><td>an array with, for each register, its name, its type, the least number it holds (<tt>from</tt>), the size of its circle (<tt>numbers</tt>), and how many places it has in each direction (<tt>laid</tt>)</td></tr>
+          <tr><td><tt>lent</tt></td><td>the names of the lent registers</td></tr>
+          <tr><td><tt>fns</tt></td><td>the names of the fns</td></tr>
+          <tr><td><tt>laws</tt></td><td>an array with, for each law, its name, what it is given, the number of its rungs, and the names it asks of the world</td></tr>
+          <tr><td><tt>foreign</tt></td><td>everything the world takes that the implementation did not print</td></tr>
+        </tbody>
+      </table>
+      <t>
+For a closed world the member <tt>foreign</tt> MUST be the empty array. A verifier that holds a seal with <tt>closed</tt> true and <tt>foreign</tt> empty knows that every byte of the state and every instruction of every law was laid or printed by the implementation.
+      </t>
+    </section>
+    <section anchor="checked">
+      <name>The Checked Build</name>
+      <t>
+Four requirements are about the numbers of a run. An implementation MUST provide a build in which each of them is examined wherever it arises, and counted.
+      </t>
+      <ol>
+        <li>
+What two registers trade is counted in ones and fits the circle of the register that receives it.
+        </li>
+        <li>
+A stamp is struck by a value of the clock that it can hold and does not hold yet.
+        </li>
+        <li>
+What was borrowed is zero when it is given back.
+        </li>
+        <li>
+A look sees afterwards what it saw before.
+        </li>
+      </ol>
+      <t>
+The checked build MUST report how many numbers were examined and how many were wrong. glean 0.7.0 selects it with the C macro <tt>GLEAN_TRUE</tt> and reports "N numbers were asked for and M of them were wrong". A conforming run reports M equal to zero.
+      </t>
+    </section>
+    <section anchor="printed">
+      <name>Printed Form</name>
+      <t>
+glean 0.7.0 prints C. For a world W it prints a type W whose every byte belongs to a register. For a law NAME it prints two functions, <tt>NAME</tt> and <tt>NAME_back</tt>, that take a pointer to a W followed by what the law is given. An implementation that prints another language MUST print the law and its way back from the one source text, and MUST lay the registers so that a state of the world is one contiguous object with no byte that is no register's.
+      </t>
+    </section>
+    <section anchor="conformance">
+      <name>Conformance</name>
+      <t>
+An implementation conforms to this document if it accepts the grammar of <xref target="grammar"/>, gives each statement the meaning of <xref target="meaning"/>, derives the way back as in <xref target="wayback"/>, refuses as in <xref target="refusals"/>, gives the seal of <xref target="seal"/> and provides the checked build of <xref target="checked"/>. The refused laws and worlds of this section are the reference implementation's own tests <xref target="glean"/>. glean 0.7.0 was given every vector of this section, and the runs are kept with <xref target="REVERTERE"/>.
+      </t>
+      <section anchor="vector-one">
+        <name>A Law and Its Way Back</name>
+        <sourcecode type="glean"><![CDATA[
+world one closed where
+  registers
+    place[k < 1]  : i64
+    word[k < 1]   : i64
+    turned[k < 1] : i64
+    t[k] : i64 lent
+
+part down of one { place[0] += word[0] }
+law figure() of one {
+  turned[0] -= word[0]
+  do down
+  turned[0] -= place[0]
+  undo down
+  turned[0] -= place[0]
+}
+part below of one { t[0] += place[0]  t[0] += word[0] }
+law figure_lent() of one {
+  turned[0] -= word[0]
+  borrow t[1] { do below  turned[0] -= t[0]  undo below }
+  turned[0] -= place[0]
+}
+]]></sourcecode>
+        <t>
+From the state in which place, word and turned hold 4, 29 and 67, each of the two laws MUST leave 4, 29 and 1, and the way back of each MUST leave 4, 29 and 67. The borrowing in the second law is strung. In the checked build the run MUST report no wrong number, and the seal MUST have <tt>closed</tt> true and <tt>foreign</tt> empty.
+        </t>
+      </section>
+      <section anchor="vector-refused">
+        <name>Refused Laws</name>
+        <t>
+Each law of this section MUST be refused, under the rule named beside it. In the open world small, the registers x and v hold 32-bit signed numbers, n holds one, d holds the numbers 0 ..&lt; 100, met is a stamp, and the look pulls is handed x and makes the table pull.
+        </t>
+        <sourcecode type="glean"><![CDATA[
+v[0] += v[0] * 3                                  -- rule 1
+each i < 63 { v[i] += v[i + 1] }                  -- rule 1
+d[0] ^= 5                                         -- rule 2
+d[0] <-> x[0]                                     -- rule 3
+trade v[0] by x[1], x[0] by 7                     -- rule 4
+when v[0] > 7 { v[1] += 1 }                       -- rule 5
+let k = x[0]  x[k] += 1                           -- rule 5
+each i < n[0] { n[0] += 1 }                       -- rule 5
+once met[0] when 1 { met[1] += 1 }                -- rule 6
+with pulls() { each i < 64 {
+  v[i] += pull(i)  x[i] += v[i] } }               -- rule 7
+]]></sourcecode>
+        <t>
+In the closed world shut, the register a holds 32-bit signed numbers and t is lent.
+        </t>
+        <sourcecode type="glean"><![CDATA[
+law c1(k) of shut { a[0] += outside(k) }          -- rule 9
+law c2 of shut "shut *w" { a[1] += 1 }            -- rule 9
+law c3() of shut { t[0] ^= a[0] }                 -- rule 8
+law c4() of shut {
+  borrow t[2] { t[2] ^= a[0]  t[2] ^= a[0] } }    -- rule 8
+]]></sourcecode>
+      </section>
+      <section anchor="vector-worlds">
+        <name>Refused Worlds</name>
+        <t>
+Each world of this section MUST be refused, under the rule named beside it.
+        </t>
+        <sourcecode type="glean"><![CDATA[
+world loose closed where                          -- rule 9
+  registers
+    a[i < 4] : i32
+  tables
+    far(i) is "F->far[$i]"
+
+world lent closed where                           -- rule 9
+  registers
+    a[i < 4] : i32
+    b[] : i32 is "S->b"
+
+world leans closed where                          -- rule 9
+  registers
+    a[i < 4] : i32
+  fns
+    twice(k) = outside(k) * 2
+
+world keeps where                                 -- rule 10
+  registers
+    a[i < 4] : i32
+  fns
+    peeks(k) = a[k] + 1
+
+world wide closed where                           -- rule 8
+  registers
+    a[i < 4] : i32
+    t[k < 8] : i32 lent
+]]></sourcecode>
+      </section>
+    </section>
+    <section anchor="security">
+      <name>Security Considerations</name>
+      <t>
+A law is a bijection of the state it is given, so a law cannot destroy state: whatever it did, its way back restores. This holds for the state of the world and for nothing else. What a law hands across the boundary of <xref target="I-D.lmtlssss-softspace"/> is outside it, and a way back does not recall it.
+      </t>
+      <t>
+The decision that a law loses nothing is made on the form of its statements, and the printed code is trusted to mean what the statements mean. The checked build examines the four requirements that depend on the numbers, on the runs it is given. A deployment that relies on a law for states it has not run in the checked build relies, for the borrowings that are not strung and for trades, stamps and looks, on an argument that the numbers will fit.
+      </t>
+      <t>
+A lent register is zero outside its borrowing, so a strung borrowing leaves no residue of the work it carried. This concerns the contents of the state. It says nothing of the time a law takes or of the memory it touches, and an implementation that needs those to be independent of the data has to arrange it separately.
+      </t>
+      <t>
+The seal of a closed world lets a verifier confirm that a world takes nothing from outside. It is a statement by the implementation, and it is as trustworthy as the implementation that gave it. A verifier that needs more SHOULD rebuild the seal from the source text.
+      </t>
+    </section>
+    <section anchor="iana">
+      <name>IANA Considerations</name>
+      <t>
+This document has no IANA actions.
+      </t>
+    </section>
+  </middle>
+  <back>
+    <references>
+      <name>References</name>
+      <references>
+        <name>Normative References</name>
+        <reference anchor="RFC2119" target="https://www.rfc-editor.org/rfc/rfc2119">
+          <front>
+            <title>Key words for use in RFCs to Indicate Requirement Levels</title>
+            <author initials="S." surname="Bradner" fullname="S. Bradner"/>
+            <date year="1997" month="March"/>
+          </front>
+          <seriesInfo name="BCP" value="14"/>
+          <seriesInfo name="RFC" value="2119"/>
+          <seriesInfo name="DOI" value="10.17487/RFC2119"/>
+        </reference>
+        <reference anchor="RFC8174" target="https://www.rfc-editor.org/rfc/rfc8174">
+          <front>
+            <title>Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words</title>
+            <author initials="B." surname="Leiba" fullname="B. Leiba"/>
+            <date year="2017" month="May"/>
+          </front>
+          <seriesInfo name="BCP" value="14"/>
+          <seriesInfo name="RFC" value="8174"/>
+          <seriesInfo name="DOI" value="10.17487/RFC8174"/>
+        </reference>
+        <reference anchor="RFC5234" target="https://www.rfc-editor.org/rfc/rfc5234">
+          <front>
+            <title>Augmented BNF for Syntax Specifications: ABNF</title>
+            <author initials="D." surname="Crocker" fullname="D. Crocker" role="editor"/>
+            <author initials="P." surname="Overell" fullname="P. Overell"/>
+            <date year="2008" month="January"/>
+          </front>
+          <seriesInfo name="STD" value="68"/>
+          <seriesInfo name="RFC" value="5234"/>
+          <seriesInfo name="DOI" value="10.17487/RFC5234"/>
+        </reference>
+        <reference anchor="RFC8259" target="https://www.rfc-editor.org/rfc/rfc8259">
+          <front>
+            <title>The JavaScript Object Notation (JSON) Data Interchange Format</title>
+            <author initials="T." surname="Bray" fullname="T. Bray" role="editor"/>
+            <date year="2017" month="December"/>
+          </front>
+          <seriesInfo name="STD" value="90"/>
+          <seriesInfo name="RFC" value="8259"/>
+          <seriesInfo name="DOI" value="10.17487/RFC8259"/>
+        </reference>
+        <reference anchor="I-D.lmtlssss-softspace" target="https://datatracker.ietf.org/doc/draft-lmtlssss-softspace/">
+          <front>
+            <title>softspace and softerspace. Boundary-Locked and Nested Reversible State Spaces, Nested softspace Thinking, Pure-softspace Training, Boundary-Cut Fanout, and Verifiable Cavity Memory</title>
+            <author fullname="lmtlssss"/>
+            <date year="2026" month="December" day="17"/>
+          </front>
+          <seriesInfo name="Internet-Draft" value="draft-lmtlssss-softspace-04"/>
+        </reference>
+      </references>
+      <references>
+        <name>Informative References</name>
+        <reference anchor="REVERTERE" target="https://doi.org/10.5281/zenodo.25609328">
+          <front>
+            <title>revertere harmonia. Harmonic programming linguistics for reversible state computation</title>
+            <author fullname="lmtlssss"/>
+            <date year="2026" month="December" day="24"/>
+          </front>
+          <refcontent>Version 1.0.1</refcontent>
+        </reference>
+        <reference anchor="glean" target="https://git.colony.technology/glean">
+          <front>
+            <title>glean, a Lean 4.35.0 toolchain in softspace and the language its laws are written in</title>
+            <author>
+              <organization>colony.technology</organization>
+            </author>
+            <date year="2026" month="December"/>
+          </front>
+          <refcontent>Version 0.7.0</refcontent>
+        </reference>
+        <reference anchor="LEAN4" target="https://doi.org/10.1007/978-3-030-79876-5_37">
+          <front>
+            <title>The Lean 4 Theorem Prover and Programming Language</title>
+            <author initials="L." surname="de Moura" fullname="L. de Moura"/>
+            <author initials="S." surname="Ullrich" fullname="S. Ullrich"/>
+            <date year="2021"/>
+          </front>
+          <refcontent>Automated Deduction, CADE 28, Lecture Notes in Computer Science 12699</refcontent>
+          <seriesInfo name="DOI" value="10.1007/978-3-030-79876-5_37"/>
+        </reference>
+        <reference anchor="IEEE754">
+          <front>
+            <title>IEEE Standard for Floating-Point Arithmetic</title>
+            <author>
+              <organization>IEEE</organization>
+            </author>
+            <date year="2019"/>
+          </front>
+          <seriesInfo name="IEEE" value="754-2019"/>
+          <seriesInfo name="DOI" value="10.1109/IEEESTD.2019.8766229"/>
+        </reference>
+        <reference anchor="BENNETT" target="https://doi.org/10.1147/rd.176.0525">
+          <front>
+            <title>Logical Reversibility of Computation</title>
+            <author initials="C. H." surname="Bennett" fullname="C. H. Bennett"/>
+            <date year="1973"/>
+          </front>
+          <refcontent>IBM Journal of Research and Development 17, pp. 525-532</refcontent>
+          <seriesInfo name="DOI" value="10.1147/rd.176.0525"/>
+        </reference>
+        <reference anchor="LANDAUER" target="https://doi.org/10.1147/rd.53.0183">
+          <front>
+            <title>Irreversibility and Heat Generation in the Computing Process</title>
+            <author initials="R." surname="Landauer" fullname="R. Landauer"/>
+            <date year="1961"/>
+          </front>
+          <refcontent>IBM Journal of Research and Development 5, pp. 183-191</refcontent>
+          <seriesInfo name="DOI" value="10.1147/rd.53.0183"/>
+        </reference>
+      </references>
+    </references>
+    <section anchor="theorems">
+      <name>The Theorems Relied On</name>
+      <t>
+The theorems are those of <xref target="REVERTERE"/>. Each is checked in Lean 4.35.0 with no library beyond its core, on the axioms propext and Quot.sound at most.
+      </t>
+      <table>
+        <thead>
+          <tr><th>Theorem</th><th>Statement</th><th>Used in</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>R0</td><td>A lawful letter followed by its inverse leaves every place as it was.</td><td><xref target="changes"/></td></tr>
+          <tr><td>R1</td><td>A lawful word followed by its way back leaves every place as it was, and conversely.</td><td><xref target="wayback"/></td></tr>
+          <tr><td>R2</td><td>R0 and R1 use of an expression only which places it reads.</td><td><xref target="wayback"/>, <xref target="refusals"/></td></tr>
+          <tr><td>R3</td><td>Where a law has a way back, the states compatible with a terminal constraint are the image of the constraint under the way back.</td><td></td></tr>
+          <tr><td>R4</td><td>A braid, a reading apart from it, and the way back of the braid leave nothing changed but what the reading wrote.</td><td><xref target="strung"/></td></tr>
+          <tr><td>R5</td><td>Words that write and read separate places can be done in either order.</td><td></td></tr>
+          <tr><td>R6</td><td>A law that returns in one world returns in every world of a nest.</td><td></td></tr>
+          <tr><td>R7</td><td>An ordinary program that writes each wire once, laid on wires that are zero, computes what the ordinary machine computes, and its way back is the same sequence reversed.</td><td><xref target="strung"/></td></tr>
+          <tr><td>R8</td><td>A law run for k dates is undone by its way back run for k dates.</td><td><xref target="terms"/></td></tr>
+          <tr><td>R9</td><td>With as many lent places as places, every bijection of the states is a lawful word.</td><td></td></tr>
+          <tr><td>R10</td><td>A word followed by its turn is its own turn and leaves every place as it was.</td><td><xref target="vector-one"/></td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section anchor="acknowledgments" numbered="false">
+      <name>Acknowledgments</name>
+      <t>
+The reversible lift of a rule, the contract between a native law and the ordinary machine it stands for, and the minimal reversible allocation that a borrowing realizes are due to J. "greebledmind" A. The construction by which a computation copies its answer and undoes its work is due to Bennett <xref target="BENNETT"/>, and the cost of erasure that a law avoids is due to Landauer <xref target="LANDAUER"/>.
+      </t>
+    </section>
+  </back>
+</rfc>

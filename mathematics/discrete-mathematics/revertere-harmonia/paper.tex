@@ -1,0 +1,722 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,textwidth=155mm,textheight=218mm,centering,footskip=15mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}
+\setmonofont{lmmono10-regular.otf}[Scale=MatchLowercase]
+\IfFontExistsTF{Noto Sans Symbols}{\newfontfamily\authorsymbol{Noto Sans Symbols}}{\IfFontExistsTF{Noto Sans Symbols 2}{\newfontfamily\authorsymbol{Noto Sans Symbols 2}}{\newfontfamily\authorsymbol{Apple Symbols}}}
+\IfFontExistsTF{cmunrm.otf}{\newfontfamily\ionic{cmunrm.otf}}{\IfFontExistsTF{Times New Roman}{\newfontfamily\ionic{Times New Roman}}{\newfontfamily\ionic{Arial Unicode MS}}}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,array,graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+
+% Keep each argument with its proof, diagrams and closing paragraph.
+\usepackage{float}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,margin=5mm,skip=10pt}
+\setlength{\intextsep}{18pt}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\setlength{\skip\footins}{18pt}
+\renewenvironment{abstract}{%
+  \par\small\begin{center}\bfseries\abstractname\end{center}%
+  \noindent\ignorespaces}{\par\medskip}
+
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.9em}{}
+\titlespacing*{\section}{0pt}{6ex plus 1ex minus .4ex}{2.6ex plus .3ex}
+\pagestyle{plain}
+\linespread{1.12}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+
+\newtheoremstyle{airy}{14pt plus 3pt minus 2pt}{14pt plus 3pt minus 2pt}{\itshape}{}{\bfseries}{.}{0.6em}{}
+\newtheoremstyle{airydef}{14pt plus 3pt minus 2pt}{14pt plus 3pt minus 2pt}{\normalfont}{}{\bfseries}{.}{0.6em}{}
+\theoremstyle{airy}
+\newcommand{\thmid}{}
+\newtheorem*{idtheorem}{Theorem~\thmid}
+\newenvironment{theorem}[2][]{\renewcommand{\thmid}{#2}%
+  \if\relax\detokenize{#1}\relax\begin{idtheorem}\else\begin{idtheorem}[#1]\fi}%
+  {\end{idtheorem}}
+\theoremstyle{airydef}
+\newtheorem{definition}{Definition}[section]
+
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\bk}[1]{\overline{#1}}
+\newcommand{\mix}{\mathbin{\oplus}}
+\newcommand{\turned}[1]{\rotatebox[origin=c]{180}{#1}}
+\newcommand{\glyphs}{\resizebox{\linewidth}{!}{\ionic\addfontfeature{LetterSpace=14}ΟΥΞΥΝΙΑΣΙΝΟΚΩΣΔΙΑΦΕΡΟΜΕΝΟΝΕΩΥΤΩΙΟΜΟΛΟΓΕΕΙΠΑΛΙΝΤΡΟΠΟΣΑΡΜΟΝΙΗΟΚΩΣΠΕΡΤΟΞΟΥΚΑΙΛΥΡΗΣ}}
+
+\hypersetup{
+  pdftitle={revertere harmonia: harmonic programming linguistics for reversible state computation},
+  pdfauthor={🜘lmtlssss🜐},
+  pdfsubject={Computer science: a language of reversible state computation},
+  pdfkeywords={reversible computation, programming languages, softspace, glean, compute copy uncompute, Lean 4}}
+
+\title{\vspace{-11mm}\LARGE revertere harmonia\\[9pt]\normalsize harmonic programming linguistics for reversible state computation}
+\author{{\authorsymbol 🜘}\,lmtlssss\,{\authorsymbol 🜐}}
+\date{24 December 2026\\[3pt]\small Version 1.0.1\quad\textperiodcentered\quad \href{https://doi.org/10.5281/zenodo.25609328}{10.5281/zenodo.25609328}}
+
+\begin{document}
+\maketitle\thispagestyle{plain}
+
+\begin{abstract}
+One sentence of Heraclitus runs through this paper: what is at variance with itself agrees with itself, a back-turning harmony, as of the bow and the lyre. A language is set out here in which every sentence is strung that way. A place holds a number, a letter turns one place by what other places say, and a word is letters in order. A letter is lawful by its form alone: it does not read the place it turns, its argument is settled by the places it names, and its two turns undo each other. A lawful word followed by its way back, the same word read backwards with every letter inverted, leaves every place as it was, and nothing in that statement asks what a letter's argument means.
+
+Where an evolution has a way back, the retarding future of a terminal set is the advancing past of that set under the way back. A word on lent places, a reading apart from it, and the word's way back leave nothing in the world but the reading. Words that stand apart may be run in either order, a word that returns in one world returns in every world of a nest, and worlds that keep time together going out keep time together coming back. An ordinary program that writes each of its wires once, laid letter for letter on wires that are nothing, makes what the ordinary machine makes, and its way back is the same braid read backwards. A fixed law run for any number of dates returns in as many, and if each of its crossings reads as one step of an ordinary machine, so does any number of them.
+
+On a world with as many lent places as it has places, every bijection of the states is a lawful word of four letters for each place, strung of the bijection and of its own way back; the lawful words are the bijections, all of them and nothing else. The harmonious function takes a word to the sentence made of the word and its turn. That sentence is its own turn, every even sentence that is its own turn is made so from exactly one word, and it leaves every place as it was. One figure says this in numerals: 29, turned, reads 67, and 67 less 29, less 33, less 4, is 1.
+
+These are Theorems~R0 to~R10, machine-checked in Lean~4 on \code{propext} and \code{Quot.sound} at most. The language is glean, the law language of softspace, and the theorems are its grammar. Measured apart from them, glean reads as closed worlds 59,336 methods of a shipped game's engine, and each says what the Java machine says in 4,172,004 numbers of 4,172,004, with 14,014,592 lent places looked at and every one of them nothing again.
+\end{abstract}
+
+\begingroup\small\raggedright
+\noindent\textit{Keywords.} Reversible computation; programming languages; softspace; \mbox{compute, copy, uncompute;} closed worlds; Lean~4.
+\smallskip
+
+\noindent\textit{2020 Mathematics Subject Classification.} 68N15, 68Q10, 68Q60, 03B70, 20M05, 11A05.
+\par\endgroup
+
+\clearpage
+
+\section{The bow and the lyre}
+
+\medskip
+\noindent\glyphs
+
+\begin{quote}
+\itshape They do not understand how what is at variance with itself agrees with itself: a back-turning harmony, as of the bow and the lyre.
+
+\smallskip\upshape\hfill Heraclitus, fragment~51~\cite{dk}
+\end{quote}
+
+Heraclitus is describing a strung bow. The stave pulls outward and the string pulls it back, and the bow is the two held against each other; drawn and let go, it turns back to the shape it had. The lyre is strung the same way, and what it gives back is a note. He calls the fitting-together of the two pulls a \emph{harmoni\=e}, and the word he sets beside it, \emph{palintropos}, says that it turns back on itself\footnote{The line above sets the sentence in the capitals of his century, with no accents, no breathings and no spaces between words, the iota written on the line~\cite{jeffery}. The edited text is {\ionic οὐ ξυνιᾶσιν ὅκως διαφερόμενον ἑωυτῷ ὁμολογέει· παλίντροπος ἁρμονίη ὅκωσπερ τόξου καὶ λύρης}, from Hippolytus, \emph{Refutation of All Heresies} IX.9, who reads \emph{palintropos}; Plutarch and Porphyry quote the same sentence with \emph{palintonos}, back-stretched~\cite{kahn}.}. His verb for the agreement is \emph{homologeei}: to say the same thing. What is carried apart from itself says the same as itself. Plato has Eryximachus repeat the sentence in the \emph{Symposium} and take the harmony for music~\cite{plato}. Heraclitus has the frame in view first, the thing that stands because it can return.
+
+\emph{Revertere} is the Latin for that turning back, and it is also a command: return. Set beside \emph{harmonia} it is his phrase again. This paper sets out a language in which every sentence is strung that way. Whatever a program of the language does, it can turn back, and the proof that it can is part of what makes it a sentence of the language. The subtitle names the method. It is a linguistics, because every result here is about the form of sentences, their letters and the order they stand in, and none is about what they mean. It is harmonic, because the relations it proves between sentences are those a musician knows: a line and the same line turned, lines that sound together, and lines that keep time at the octave.
+
+The language is glean~\cite{glean}. It was made to write laws for softspace, the closed computational medium of~\cite{softspace}, which four objects specify: an interior state set $S$, bijective interior transitions $f_i$ of $S$, a boundary cut for what enters and leaves, and an observation map $\pi$ from $S$ onto an observable quotient. A glean world declares $S$. Each of its laws is an $f_i$, and glean's kernel proves it one before a line of the law's code is printed. A softerspace is a softspace nested inside a softspace, to any depth, and a law run in every world of a nest is run at every depth at once.
+
+\clearpage
+\medskip
+The thinking is older than the language. J.~``greebledmind''~A. set out its definitions in five papers. \emph{Ars Hermetica Computandi}~\cite{ars} gives the advancing past and the retarding future, the forward image of an initial set and the backward preimage of a terminal one, and defines the softspace as a local computational environment: a state space, an evolution, an inherited constraint, local axioms and a clock. \emph{Principia Computandi Monadica}~\cite{principia} names the meeting of the two directions Da'at, and carries the motto ``\emph{Ex forma, computatio; ex computatione, forma}'': from form, computation; from computation, form. \emph{Native softspace Execution}~\cite{native} and \emph{Computational Closure, Recursion, and softspace}~\cite{closure} give the reversible lift of a rule, $(q,c)\mapsto(q,c\oplus R(q))$, and the contract a native machine must keep with the ordinary machine it stands for. \emph{Generating Functions and softspace}~\cite{genfun} keeps the order in which the letters of a program arrive. Those papers state what a native realization must discharge, each obligation with its acceptance condition~\cite[\S13]{principia}. This paper discharges some of them for one language, says which, and leaves the rest standing as he wrote them.
+
+\medskip
+Behind both stand the results every reversible machine rests on. Landauer showed that erasing a bit leaves at least $k_{\mathrm B}T\ln 2$ of heat~\cite{landauer1961}. Lecerf~\cite{lecerf1963} and Bennett~\cite{bennett1973} showed that a computation can copy its answer and undo its work, erasing nothing. Fredkin and Toffoli built logic from gates that lose nothing~\cite{fredkintoffoli1982,toffoli1980}, and Lutz and Derby wrote a language whose every statement runs both ways~\cite{janus,yokoyama2007}. In \emph{aquarius}~\cite{aquarius} the same turn is taken in water: a network of controlled swaps carries its program along, the answer is copied out of its root, and the network run backward returns every wire (Theorem~A14(c)); the water runs that network (Theorem~A15); and whatever finite sequence of bijective steps a cavity takes, nothing is erased inside the cup (Theorem~A20(b)). In~\cite{braiding} three ordered places are taken, the first two are left alone and each is used once on the third; the third is read, and the same two steps backwards give the place back (Theorem~1 there). The braid of this paper is named for that one.
+
+\medskip
+Sections~\ref{sec:letters} and~\ref{sec:word} give the letters and the words, with the way back. Section~\ref{sec:meeting} is the meeting of the two logical directions, Section~\ref{sec:lent} the lent place, and Section~\ref{sec:harmony} harmony and the octave. Sections~\ref{sec:contract} and~\ref{sec:fixed} keep the contract with an ordinary machine, by a braid and by a fixed law. Section~\ref{sec:bow} strings the bow, and Section~\ref{sec:one} is the sentence of Heraclitus in numerals. Section~\ref{sec:glean} sets the calculus beside glean as it stands, Section~\ref{sec:measured} reports what was measured, and Sections~\ref{sec:exec} and~\ref{sec:formal} say how each claim is checked.
+
+\clearpage
+\section{The letters}\label{sec:letters}
+
+Leucippus and Democritus, Aristotle reports, held that the things there are differ as letters do, and in three ways: in shape, as A from N; in order, as AN from NA; and in position, as a letter from the same letter turned on its side~\cite{aristotle_metaA}. The calculus of this paper has those three and nothing else: letters, their order, and their turning.
+
+Heraclitus says what a turning is: on a circle the beginning and the end are common (fragment~103~\cite{dk}). Every act of glean's kernel is a turn on a circle of numbers. Adding to a place turns it forward on the circle of residues its width allows, and subtracting turns it back by the same arc. An exclusive or turns a place half way round, so that a second turn brings it home. The calculus keeps what these have in common.
+
+\begin{definition}[Places, states, letters]
+Let $P$ be a set of places in which equality can be decided, and $V$ a set of values. A \emph{state} is a map $s:P\to V$. A \emph{letter} $\ell$ consists of a place $z$ that it turns, a finite list of places that it reads, an argument $a$ that takes a state to a value, and two maps $\mathrm{op},\mathrm{un}:V\times V\to V$. It acts on a state by
+\[
+(\ell\cdot s)(z)=\mathrm{op}\bigl(s(z),a(s)\bigr),\qquad (\ell\cdot s)(p)=s(p)\quad(p\ne z).
+\]
+The \emph{inverse} $\bk{\ell}$ is the same letter with $\mathrm{op}$ and $\mathrm{un}$ exchanged.
+\end{definition}
+
+\begin{definition}[Lawful]
+A letter is \emph{lawful} when (i) the place it turns is not among the places it reads; (ii) its argument is settled by the places it names, that is, $a(s)=a(t)$ whenever $s$ and $t$ agree on the places it reads; and (iii) its two turns undo each other, $\mathrm{un}(\mathrm{op}(v,x),x)=v$ and $\mathrm{op}(\mathrm{un}(v,x),x)=v$ for all $v$ and $x$.
+\end{definition}
+
+\begin{theorem}[The turn]{R0}
+If $\ell$ is lawful, then $\bk{\ell}\cdot(\ell\cdot s)=s$ and $\ell\cdot(\bk{\ell}\cdot s)=s$ for every state $s$.
+\end{theorem}
+
+\begin{proof}
+Off $z$ neither letter changes anything. By (i) the states $s$ and $\ell\cdot s$ agree on the places $\ell$ reads, so by (ii) the argument is the same before and after, and at $z$ the two turns are $\mathrm{un}(\mathrm{op}(s(z),x),x)=s(z)$ by (iii). The second equation is the first for $\bk{\ell}$, which is lawful and whose inverse is $\ell$.
+\end{proof}
+
+The letter that adds what other places say to a place, and its inverse that subtracts it, is the cross-vessel shear $S_J(x,y)=(x,y+Jx)$ of~\cite[\S7.3]{principia}. The letter that lays a rule's answer over a place by exclusive or is the reversible lift $L_R(a,b,c,t)=(a,b,c,t\oplus R(a,b,c))$ of~\cite[\S4.1]{native}, which is an involution whatever the rule~\cite[Theorem~5.1]{closure}. He notes there that the lift admits any local rule, NAND and majority among them, and asserts of none that it is reversible. Condition~(ii) is that remark made a rule of grammar.
+
+\clearpage
+\section{The word and its way back}\label{sec:word}
+
+The oldest Greek inscriptions run as the ox ploughs: a line from left to right, and the next from right to left, each letter turned to face the way it is going~\cite{jeffery}. A word of this language and its way back are two such lines.
+
+\begin{definition}[Words]
+A \emph{word} $w=\ell_1\ell_2\cdots\ell_n$ is a finite sequence of letters, and acts by its letters in order: $w\cdot s=\ell_n\cdot(\cdots(\ell_2\cdot(\ell_1\cdot s)))$. Its \emph{way back} is $\bk{w}=\bk{\ell_n}\cdots\bk{\ell_2}\,\bk{\ell_1}$, the same word read backwards with every letter inverted. A word is lawful when each of its letters is.
+\end{definition}
+
+\begin{theorem}[The way back]{R1}
+If $w$ is lawful, then $\bk{w}\cdot(w\cdot s)=s$ and $w\cdot(\bk{w}\cdot s)=s$ for every state $s$. A lawful word is therefore a bijection of the states, and its way back is its inverse.
+\end{theorem}
+
+\begin{proof}
+By induction on the length of $w$. For $w=\ell\,u$ the way back is $\bk{u}\,\bk{\ell}$, so $\bk{w}\cdot(w\cdot s)=\bk{\ell}\cdot\bigl(\bk{u}\cdot(u\cdot(\ell\cdot s))\bigr)=\bk{\ell}\cdot(\ell\cdot s)=s$ by the hypothesis for $u$ and Theorem~R0. The other equation is the same with the two orders exchanged.
+\end{proof}
+
+The order is everything here. In~\cite[\S6]{genfun} a program is a word in a noncommutative series, where \code{ADD MUL} and \code{MUL ADD} are different terms, and an intermediate representation ``should preserve ordered effects.'' The way back is the one operation on such a word that needs nothing but its order: reverse it, and invert each letter where it stands.
+
+\begin{theorem}[From form]{R2}
+Theorems~R0 and~R1 use of a letter's argument only that it is settled by the places the letter names. If two words differ only in what their arguments compute, and each argument is settled by the same places as before, then both words are lawful or neither is, each is a bijection of the states, and the way back of each is written from the word without evaluating any argument.
+\end{theorem}
+
+\begin{proof}
+Conditions (i) and (iii) do not mention the argument, and (ii) mentions only the places it reads. The way back exchanges $\mathrm{op}$ and $\mathrm{un}$ and reverses the order, and leaves every argument where it was.
+\end{proof}
+
+The first half of the motto of~\cite{principia} is meant here literally: from form, computation. glean's kernel values every word of a law through a table it never looks inside, and decides that the law loses nothing from the shape of its statements alone. A new word can therefore be given to the language without touching a proof. Version~0.7.0 gave it thirty at once, the whole numbers and the singles and doubles of an ordinary machine~\cite{glean}, and the kernel was not opened. The grammar is small enough to be written out as rules, and the first grammar written that way is P\=a\d{n}ini's, whose form Backus found again for programs~\cite{ingerman1967}; the Internet-Draft that accompanies this paper gives glean's in the same form~\cite{gleandraft}.
+
+\clearpage
+\section{The meeting}\label{sec:meeting}
+
+The way up and the way down are one and the same (Heraclitus, fragment~60~\cite{dk}). In~\cite[\S3]{ars} an evolution $U$ carries an initial set $A$ forward, the advancing past $U^t(A)$, and a terminal set $B$ backward, the retarding future $(U^{\tau-t})^{-1}(B)$, and the states that lie on a complete trajectory from $A$ to $B$ are those in both. The two directions are joined by an adjunction, and he is careful about what it asks: the inverse ``denotes a set preimage; it does not require the evolution to be reversible.'' \emph{Principia}~\cite[\S3.1]{principia} names the meeting Da'at and proves it exact for relations (Theorem~3.1 there).
+
+\begin{theorem}[The meeting]{R3}
+Let $U:S\to S$ and $A,B\subseteq S$.
+\begin{enumerate}
+\item[(a)] $U(A)\subseteq B$ if and only if $A\subseteq U^{-1}(B)$.
+\item[(b)] If $U$ has a two-sided inverse $U'$, then $U^{-1}(B)=U'(B)$: the retarding future of $B$ is the advancing past of $B$ under the way back.
+\item[(c)] If $U$ has a two-sided inverse, then through every state there passes one trajectory and no other: for each $x$ there is exactly one $z$ with $U(z)=x$.
+\end{enumerate}
+For a lawful word $w$, $U=w$ and $U'=\bk{w}$ satisfy the hypothesis of (b) and (c) by Theorem~R1.
+\end{theorem}
+
+\begin{proof}
+(a) Both sides say that $U(x)\in B$ for every $x\in A$. (b) If $U(x)\in B$ then $x=U'(U(x))$ is the image under $U'$ of a point of $B$; conversely if $x=U'(y)$ with $y\in B$ then $U(x)=y$. (c) $z=U'(x)$ works, and $U(z')=x$ gives $z'=U'(U(z'))=U'(x)$.
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\input{figures/meeting.tikz}
+\caption{The meeting of the two logical directions of~\cite{ars,principia}, for a law. Retardation is itself an evolution, the way back, and every state of the meeting lies on one trajectory.}\label{fig:meeting}
+\end{figure}
+
+In a law of glean, then, retardation needs no search. The states compatible with a terminal constraint are reached by running the way back, and the meeting of an initial and a terminal constraint at time $t$ is $w^{t}\bigl(A\cap\bk{w}^{\,\tau}(B)\bigr)$, carried along one trajectory at a time (Figure~\ref{fig:meeting}). He notes of his theorem that it is about what is logically compatible and says nothing of causes running backward~\cite[\S3.1]{principia}. The same holds here.
+
+\clearpage
+\section{What is lent comes back}\label{sec:lent}
+
+The oldest sentence of Greek philosophy that survives is about a debt. Things pass away into what they came from, Anaximander says, as is due, for they pay one another what they owe in the order of time~\cite{dk}. A program has such debts. It needs places to work in that nobody at the boundary will ever see, and \cite[\S8.2]{principia} gives the least a reversible machine can do about them: a blank cell is taken from the head of an ordered list and given back blank, and a cell that still holds something cannot be released by dropping it. Of the variables a boundary relation hides he writes that a reversible realization has to keep them or be able to rebuild them~\cite[\S3.2]{principia}. Bennett's construction rebuilds them by computing, copying the answer and uncomputing~\cite{bennett1973}. glean calls such places \emph{lent}: they are nothing before and nothing afterwards, and a law may use them only between borrowing them and giving them back.
+
+\begin{theorem}[What is lent comes back]{R4}
+Let $b$ be a lawful word, the braid, and let $r$ be a word, the reading, that turns no place $b$ turns or reads. For a state $s$ put $e=\bk{b}\cdot\bigl(r\cdot(b\cdot s)\bigr)$. Then $e(p)=s(p)$ for every place $p$ that $r$ does not turn, and $e(p)=\bigl(r\cdot(b\cdot s)\bigr)(p)$ for every place $r$ turns.
+\end{theorem}
+
+\begin{proof}
+Let $F$ be the places $b$ turns or reads. The reading turns none of them, so $r\cdot(b\cdot s)$ and $b\cdot s$ agree on $F$. The way back $\bk{b}$ turns and reads only places of $F$, so its action on $F$ is settled by $F$, and $e$ agrees on $F$ with $\bk{b}\cdot(b\cdot s)=s$ (Theorem~R1). A place outside $F$ is not turned by $\bk{b}$ or by $b$; if $r$ does not turn it either, it is as it was in $s$, and if $r$ turns it, it is as $r$ left it.
+\end{proof}
+
+So the places a braid was lent are nothing again, the places it was handed are unchanged, and the only thing the three movements leave in the world is the reading (Figure~\ref{fig:braid}). Heraclitus has a line for the braid: the harmony that is not seen is stronger than the one that is (fragment~54~\cite{dk}). It is all of the work, and at the boundary there is no trace that it was ever strung. In \emph{aquarius} it is the network run forward, its root copied into a fresh bit, and the network run backward~\cite[Theorem~A14(c)]{aquarius}, and in~\cite{braiding} it is the reading of what three places say together and none says alone.
+
+\begin{figure}[H]
+\centering
+\input{figures/braid.tikz}
+\caption{Braid, reading, way back. Turned over, the sentence is the same braid about the reading turned (Theorem~R10(a)).}\label{fig:braid}
+\end{figure}
+
+\clearpage
+\section{Harmony}\label{sec:harmony}
+
+Philolaus called the octave \emph{harmonia} and built it of a fourth and a fifth, four to three and three to two~\cite{huffman}. In~\cite[\S7]{ars} three nested cavities keep clocks in those ratios and agree at synchronized boundaries, $U_0^4E_0=E_0U_1^3$ and $U_1^3E_1=E_1U_2^2$, which he calls one computational octave; in \emph{aquarius} two vessels tuned three to two exchange their states exactly~\cite[Theorem~A14(d)]{aquarius}. Two things in a language answer to consonance: sentences that can sound together, and sentences that keep time across a nest.
+
+\begin{theorem}[Harmony]{R5}
+Two letters stand apart when neither turns a place the other turns or reads. If $u$ and $w$ are lawful words and every letter of $u$ stands apart from every letter of $w$, then $u\cdot(w\cdot s)=w\cdot(u\cdot s)$ for every state $s$.
+\end{theorem}
+
+\begin{proof}
+For two letters, each argument is unchanged by the other letter's turn, by (ii), and the two turns are at different places; so the two orders agree at both places and nothing else moves. For a letter and a word, and then for two words, induct on length.
+\end{proof}
+
+This is his remark in~\cite[\S8.2]{principia}, that independent transitions commute when their footprints in state, reference and allocator are disjoint, proved for the letters of this language; in~\cite{fixedlaw} the same condition is written on what two transitions read and write. It is why the parts of a law that stand apart can be run in any order, or at once.
+
+\begin{theorem}[The octave]{R6}
+\begin{enumerate}
+\item[(a)] A lawful word run in every world of a nest, and then its way back run in every world, leaves every world as it was.
+\item[(b)] Let $A$ be a map of $X$ with $A'A=\mathrm{id}$, $B$ a map of $Y$ with $BB'=\mathrm{id}$, and $E:Y\to X$. If $A\circ E=E\circ B$, then $A'\circ E=E\circ B'$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) is Theorem~R1 in each world. (b) $A(E(B'y))=E(B(B'y))=E(y)$, so $A'(E(y))=A'(A(E(B'y)))=E(B'y)$.
+\end{proof}
+
+Part (a) is the Emerald Tablet's sentence for laws: what is below is as what is above~\cite{ruska1926}. With $A=U_0^4$, $B=U_1^3$ and then $A=U_1^3$, $B=U_2^2$, part (b) carries the octave of~\cite{ars} to the ways back: if the worlds are laws and keep time four to three to two going out, then $\bk{U_0}^{\,4}E_0E_1=E_0E_1\bk{U_2}^{\,2}$, and they keep the same time coming back. He warns that such equalities have to be constructed or certified and are never to be read off the ratios of the clocks~\cite[\S7.1]{native}. Part (b) reads nothing off the ratios. It takes the certified equality going out as its hypothesis.
+
+\begingroup\setlength{\parskip}{7pt}\setlength{\abovedisplayskip}{17pt}\setlength{\belowdisplayskip}{17pt}
+\clearpage
+\section{The contract kept}\label{sec:contract}
+
+Lovelace wrote of the Analytical Engine that it ``weaves algebraical patterns just as the Jacquard-loom weaves flowers and leaves''~\cite{lovelace1843}.
+
+A native machine weaves for an ordinary one under a contract. In~\cite[\S6.1]{closure} and~\cite[\S6.1]{native} an initialization $E$ lays an ordinary state $m$ into the native states, a decoder $D$ reads an ordinary state off the native boundary, and the native evolution $U$ must satisfy
+\[
+D(E(m))=m,\qquad D\bigl(U^{k(s)}s\bigr)=F\bigl(D(s)\bigr),
+\]
+where $F$ is the ordinary machine's step and $k(s)$ a finite number of native steps to the next boundary. He adds that ``reversible states may include extra history that is invisible to $D$.'' In this language the extra history is lent, and Theorem~R4 says what becomes of it.
+
+\medskip
+\begin{definition}[Ordinary programs and their braids]
+Let $V$ carry a nothing $0$ and a laying $\mix$ with $0\mix x=x$ and $(v\mix x)\mix x=v$.
+
+An \emph{instruction} names a wire, the places it reads, and a rule that takes a state to a value; it is \emph{sound} when the wire is not among the places it reads and the rule is settled by them.
+
+An \emph{ordinary program} is a sequence of sound instructions in which each wire is given once. The \emph{ordinary machine} $F$ runs it by writing each rule's value over its wire.
+
+The \emph{braid} of the program has one letter for each instruction, in order: the letter turns the instruction's wire by $\mix$ with the rule's value, and is its own inverse.
+\end{definition}
+
+\clearpage
+\begin{theorem}[The contract kept]{R7}
+Let $b$ be the braid of an ordinary program and let $s$ be a state that is nothing on every wire of the program.
+\begin{enumerate}
+\item[(a)] $b\cdot s=F(s)$: on wires that are nothing, the braid makes what the ordinary machine makes.
+\item[(b)] $\bk{b}$ is $b$ read backwards, with no letter changed.
+\item[(c)] For any word $r$ that turns no place $b$ turns or reads, $e=\bk{b}\cdot\bigl(r\cdot(b\cdot s)\bigr)$ equals $s$ at every place $r$ does not turn and equals $r\cdot F(s)$ at every place $r$ turns.
+\end{enumerate}
+\end{theorem}
+
+\medskip
+\begin{proof}
+(a) By induction along the program. The first letter finds its wire nothing and leaves there $0\mix f(s)=f(s)$, which is what the ordinary machine writes; the later wires are still nothing because each wire is given once. (b) Each letter has $\mathrm{op}=\mathrm{un}=\mix$. (c) is Theorem~R4 with (a).
+\end{proof}
+
+\medskip
+Taking $E$ to lay the input with the wires nothing and $D$ to be the reading, (a) and (c) are his contract for a program that runs straight through, with one thing more: the history that $D$ cannot see is given back.
+
+Part (a) is the counterpart in this calculus of Theorem~3.1 of~\cite{native}. There every finite Boolean circuit has a realization provided the substrate can initialize, route, evaluate and synchronize. Here those four are a state that is nothing on its wires, the places a letter reads, its rule, and the order of the word; a choice in an ordinary program is a rule like any other, and a loop of known length is its turns laid out.
+
+For a program whose length is known only as it runs, \cite[Theorem~10.1]{principia} enumerates horizons. Each horizon is a program of the kind above, so each horizon's question is asked by a braid that hands on its answer and gives back its wires. The enumeration is his, and it stays outside any one braid.
+
+\endgroup
+\clearpage
+\section{The fixed law}\label{sec:fixed}
+
+The braid of Section~\ref{sec:contract} is written for one program. His design for a native realization~\cite{fixedlaw} asks for more: a law that is fixed before any program is laid, the same for every program, with nothing outside it performing any part of the computation. The program is then state like any other, laid in the places, and the law is run date after date.
+
+He sets out two routes to the one contract. On the first the law is a processor and the program is stored. On the second the law's own schedule is the computation, with no instruction stream between, and what each step reads and writes can be seen in the law itself. The braid is of the second kind. A law of the first kind is one word, and what matters of it is that it is run again.
+
+\medskip
+\begin{theorem}[The fixed law]{R8}
+Let $w$ be a lawful word.
+\begin{enumerate}
+\item[(a)] For every $k$, $k$ dates of $w$ and then $k$ dates of $\bk{w}$ leave every place as it was.
+\item[(b)] Let some states be boundaries, let a crossing take each boundary to the next, let $D$ read an ordinary state off a boundary, and let $F$ be the ordinary machine's step. If every crossing ends on a boundary and reads as one step, $D(\mathrm{cross}(s))=F(D(s))$, then $n$ crossings read as $n$ steps, for every $n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) is Theorem~R1 taken $k$ times, the last date undone first. (b) is an induction on $n$.
+\end{proof}
+
+\medskip
+Part (b) is Proposition~6.1 of~\cite{native}, and it is the argument by which~\cite{fixedlaw} composes the contract through its levels of step, from a lift to a cycle of the processor, to an instruction, to a transition of the reference.
+
+Nobody hands a fixed law the number of its dates. An observer who wants a boundary watches for it, and the evolution is the same whether or not anyone looks. A program whose end is known only as it runs is therefore no question for the law. It runs, and what its steps would have written over is kept in places that fill as the dates pass; giving those back along the way is an obligation that stays open (Section~\ref{sec:open}).
+
+\clearpage
+\section{The bow}\label{sec:bow}
+
+In the letters Heraclitus wrote, with no accents, the bow and life are one word, {\ionic ΒΙΟΣ}, and he says so: the bow's name is life, and its work is death (fragment~48~\cite{dk}). A bow does its work by the way back. So does a sentence that must change a world where it stands.
+
+\medskip
+\begin{theorem}[The bow]{R9}
+Let a world have finitely many places, and beside each of them a lent place. Let $F$ be a map of the states of the world with a way back $G$, so that $G(F(x))=x$ for every state $x$. Then there is a lawful word of four letters for each place, the bow of $F$ and $G$, that carries the world at $x$ beside lent places that are nothing to the world at $F(x)$ beside lent places that are nothing.
+\end{theorem}
+
+\medskip
+\begin{proof}
+Write a state of the two sides as $(x,y)$, and let $\mix$ be a laying as in Section~\ref{sec:contract}. The bow has four movements, each of one letter for each place:
+\[
+(x,0)\;\longmapsto\;(x,F(x))\;\longmapsto\;(0,F(x))\;\longmapsto\;(F(x),F(x))\;\longmapsto\;(F(x),0).
+\]
+In the first, each lent place takes what $F$ says of the world. In the second, each place of the world takes what $G$ says of the lent places; that is what the place holds already, and a number laid over itself is nothing. In the third, each place of the world takes what its lent place says, and in the fourth each lent place takes what its place says. Within a movement the letters turn different places and read none of them, so they turn them all at once, and every letter is lawful.
+\end{proof}
+
+\medskip
+A world with as many lent places as it has places can therefore say every bijection of its states, and by Theorem~R1 it can say nothing else. The first movement is the reversible lift of~\cite[\S7.3]{principia} and lays the answer beside the question. It cannot take the question away. The second movement does that, and it is made of $G$: a sentence that changes a world in place is strung of the change and of its own way back, as Bennett observed of a machine that would erase its input~\cite{bennett1973}. The bow is drawn by one and comes home by the other.
+
+\clearpage
+\section{One}\label{sec:one}
+
+The sentence at the head of this paper says three things of one thing: it is at variance with itself, it agrees with itself, and its harmony turns back. Figure~\ref{fig:one} says them in numerals.
+
+\bigskip
+\begin{figure}[H]
+\centering
+\input{figures/one.tikz}
+\caption{The word, and the word turned, which reads 67. Above the turn stands 4 and below it 33. From 67 take 29, 33 and 4, and a unit is left.}\label{fig:one}
+\end{figure}
+
+\bigskip
+The word is 29. Read from the other side of the table it is the same glyphs, backwards, each of them turned: the nine is a six, the two is a seven, and the word says 67. The word has turned back, and it is at variance with itself, for 67 is not 29. Above the turn stands 4 and below it 33, and the word carries the one to the other: 4 and 29 are 33. Take from the turned word the word and what stands below, and 5 is left; take what stands above, and a unit is left:
+\[
+67-62=5,\qquad 5-4=1.
+\]
+Nothing was lost on the way. Set out in order, the turned word is 29, 4, 1, 4, 29: the word and the place going out, a unit, and the place and the word coming back. Nicomachus says of an odd number that it cannot be parted into two equal parts because a unit stands in the middle~\cite{nicomachus}. Here the unit in the middle is what the turning leaves, and the way back makes the whole of the turned word from it. The monad, the Hermetic discourse says, holds every number and is held by none, and begets every number and is begotten by none~\cite{copenhaver1992}.
+
+\medskip
+What the numerals show is true of every word.
+
+\clearpage
+\begin{definition}[Turned alphabets and metanumbers]
+An alphabet is \emph{turned} when each of its glyphs $a$ has a turn $\bk{a}$, and the turn of the turn is the glyph. The \emph{turn} $\bk{w}$ of a word $w$ is the word read backwards with every glyph turned. The numerals are a turned alphabet: nought, one and eight turn into themselves, six and nine into each other, two and seven into each other, and three, four and five into glyphs that are no numeral. A numeral read as a word of this alphabet, and not as a quantity, is a \emph{metanumber}. The letters of Section~\ref{sec:letters} are a turned alphabet with the inverse for the turn, and the turn of a word of letters is its way back.
+\end{definition}
+
+\begin{definition}[The harmonious function]
+The \emph{harmonious function} $h$ takes a word to the sentence made of the word and its turn: $h(w)=w\,\bk{w}$.
+\end{definition}
+
+\begin{theorem}[One]{R10}
+Let $w$ and $r$ be words over a turned alphabet.
+\begin{enumerate}
+\item[(a)] $h(w)$ is its own turn, and the turn of $w\,r\,\bk{w}$ is $w\,\bk{r}\,\bk{w}$.
+\item[(b)] Every word of even length that is its own turn is $h(u)$ for exactly one word $u$.
+\item[(c)] If $w$ is a lawful word of letters, $h(w)$ leaves every place as it was. A lawful word that is its own turn undoes itself, and if its length is even it leaves every place as it was.
+\item[(d)] On places that hold whole numbers, the letter that takes what one place says from another and the letter that gives it are lawful, and a word of such letters keeps every common measure of the places: a number that measures every place before the word measures every place after it, and conversely.
+\item[(e)] Let three places say $4$, $29$ and $67$. Take the second from the third; give the second to the first; take the first from the third; take the second from the first; take the first from the third. This word of five letters is lawful. The third place passes $38$ and $5$ and is left saying $1$, the first passes $33$ and says $4$ again, and the way back carries $4$, $29$ and $1$ to $4$, $29$ and $67$. Whatever measures $4$, $29$ and $67$ measures $1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) The turn of $u\,v$ is $\bk{v}\,\bk{u}$ and the turn of $\bk{w}$ is $w$; so the turn of $w\,\bk{w}$ is $w\,\bk{w}$ and the turn of $w\,r\,\bk{w}$ is $w\,\bk{r}\,\bk{w}$. (b) Halve the word, $w=u\,v$ with $u$ and $v$ of one length. Its turn is $\bk{v}\,\bk{u}$, and if that is $u\,v$ then $\bk{v}=u$, so $v=\bk{u}$ and $w=h(u)$; and $u$ is the first half of $h(u)$, so there is no other. (c) is Theorem~R1 for the first claim. If $\bk{w}=w$ then $w\cdot(w\cdot s)=\bk{w}\cdot(w\cdot s)=s$, and if the length is even, $w=h(u)$ by (b) with $u$ lawful. (d) The taking turns $y$ to $y-x$ and reads only $x$, and $(y-x)+x=y$; so it is lawful, and the giving is its inverse. A number that measures $x$ and $y$ measures $y-x$, and a number that measures $x$ and $y-x$ measures $y$; induct on the length of the word. (e) is a computation, and its last claim is (d).
+\end{proof}
+
+\begingroup\setlength{\parskip}{7pt}\setlength{\abovedisplayskip}{17pt}\setlength{\belowdisplayskip}{17pt}
+\clearpage
+\medskip
+Parts (a) and (b) say that the harmonious function is one-to-one from all words onto the even words that agree with themselves. The metanumber 29 followed by its turn is the one made from 29, and there is no other word it is made from.
+
+A mirror reverses a word as well, and faces each glyph the other way. The stone-cutters of Section~\ref{sec:word} kept every letter beside its mirror image, and theirs was a turned alphabet under the mirror. The numerals are one under the half turn, which reverses the word and turns every glyph over, and the image of 29 is a word of the same script. The way back is that turn.
+
+Musicians call it a retrograde inversion, and a table canon is one sheet read by two players who face each other. The four letters in which living things are written are a turned alphabet as well, adenine with thymine and guanine with cytosine, and the molecule keeps every word beside its turn: two strands that run opposite ways, each the other read backwards with every letter turned~\cite{watsoncrick1953}.
+
+\medskip
+By (a), a sentence that is braid, reading and way back turns over into the same braid about the reading turned, and when the reading is its own turn the sentence is its own way back. Copying by exclusive or is such a reading, and that is the map of~\cite[Theorem~A14(c)]{aquarius}, which is its own inverse.
+
+\medskip
+Part (d) is the agreement in the variance. Euclid takes the less of two numbers from the greater in turn, and when a unit is left the numbers are prime to one another~\cite{euclid}. Each of his takings is a letter of this language, so the measure he looks for was never at risk: no word of takings and givings can change what the places have in common. In the figure the place goes down by the word and comes up by it, the turned word is read on the way down and again on the way up, and a unit is left, which is all that 29, its turn, and the place between them have in common.
+
+\endgroup
+\clearpage
+\section{glean}\label{sec:glean}
+
+The calculus is glean with its particulars removed, and each part of it has a name there.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.38}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}@{}}
+\toprule
+this paper & glean~\cite{glean} & softspace~\cite{softspace} and~\cite{ars}\\
+\midrule
+places and their values & the registers of a \code{world} & the state set $S$; the local state space $X$\\\addlinespace[6pt]
+a lawful word & a \code{law} & a bijective transition $f_i$; the evolution $U$\\\addlinespace[6pt]
+the way back (R1) & \code{undo}; the law printed backwards & the exact inverse, with no history kept\\\addlinespace[6pt]
+form alone (R2) & words valued through a table & \\\addlinespace[6pt]
+lent places (R4) & \code{lent} registers and \code{borrow} & the blank cells of~\cite[\S8.2]{principia}\\\addlinespace[6pt]
+standing apart (R5) & steps on separate registers & \\\addlinespace[6pt]
+a nest (R6) & \code{nest}; a law in every world & softerspace; nested cavities and their clocks\\\addlinespace[6pt]
+a fixed law (R8) & a law crossed date after date & the fixed evolution $U$ of~\cite{fixedlaw}\\\addlinespace[6pt]
+braid, reading, way back (R7, R10) & \code{do} \emph{part}, a reading, \code{undo} \emph{part} & \\\addlinespace[6pt]
+what crosses & what a law is handed and hands on & the boundary cut; the inherited constraint $Q$\\\addlinespace[6pt]
+a world that names all it touches & a \code{closed} world and its seal & the local axioms $\Gamma$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begingroup\setlength{\parskip}{7pt}\setlength{\abovedisplayskip}{17pt}\setlength{\belowdisplayskip}{17pt}
+\clearpage
+\medskip
+A law is written once, forward. glean reads it, proves that it loses nothing by a decision on its form, and prints the law and its way back as C; the way back is never written by hand. Its statements are the letters of Section~\ref{sec:letters} and ways of saying where, how often and when: a change of a register by what the register does not say, two registers changing places, a block done for each index or under a condition, another law done or undone.
+
+A law of a closed world can read and turn only what the world declares, and the world's seal says that nothing in it was written anywhere else. In a build made for checking, every number a theorem asks for is looked at as the law runs, among them every lent place, before it is used and after it is given back.
+
+\medskip
+glean holds three theorems more, each standing for every law there will be, built on the proof of~\cite{qbit} that any state is laid on nested coordinates and recovered exactly at every depth. \code{nest} is Theorem~R6(a) with the worlds addressed. \code{ladder} crosses $n$ dates on the rungs $n$ is written with, for a law in which a date acts as a rotor. \code{sight} is the abstraction of~\cite[\S5]{ars}: where what an observer keeps of a world has a law of its own, the look after $n$ steps is $n$ steps of what he keeps.
+
+In the language of its makers a law is process and a bank is retrieval, and the two are named for it: qbit~\cite{qbit} and pbit~\cite{pbit}.
+
+\medskip
+Theorems~R0 to~R3, R5 and~R6 are properties glean's kernel secures law by law~\cite{glean}. Theorem~R4 is a question glean asks today as a law runs; for a borrowing strung as braid, reading and way back, with the reading apart from the braid, the theorem answers it from the form, and the Internet-Draft that accompanies this paper states that form as a rule~\cite{gleandraft}. Theorem~R7 is the reason a program of another language can be brought to glean one instruction at a time, and Theorem~R9 is the reason nothing reversible is out of its reach.
+
+\endgroup
+\clearpage
+\section{Measured}\label{sec:measured}
+
+Everything in this section was measured, and none of it is used by a proof. The measurements were made with glean~0.7.0 on Lean~4.35.0, on one Apple arm64 machine. The compilers and their traces are in~\cite{frost}.
+
+\emph{The words of a machine.} glean's own example of the thirty machine words holds 53 answers written down before the run, from the standard for singles and doubles and from the ends of whole numbers, on three builds that end on one digest.
+
+\emph{A graphics device's programs.} The game Minecraft: Java Edition, version~1.21.11, hands its graphics device 94 programs. A compiler of 1,050 lines reads each once and writes it as a braid, with fractions kept to thirty-two bits after the point. glean reads all 94 as laws of closed worlds: 10,770 instructions on 16,338 wires. Handed numbers, they agree with a floating-point evaluation of the same programs in 38,448 numbers of 38,448, the worst within $1.15\times10^{-5}$, and 1,568,448 lent places were looked at and found nothing.
+
+\emph{An engine's methods.} The same game's engine and its libraries hold 412,728 methods with code, 7,491,062 instructions of Java bytecode. A second compiler, of 841 lines, runs a method once on names in place of numbers and writes it as the braid of Theorem~R7, with calls laid in where they are made and the things a method is handed laid as their places. It tried 352,538 methods and wrote 59,336 of them as braids, 11,595 of the game and 47,741 of its libraries: 218,978 instructions on as many wires, in 479 closed worlds. Each braid and the Java machine (OpenJDK~21.0.13.1) are handed the same thirty-two sets of numbers, the ends of the range first. The contract of Section~\ref{sec:contract} is then a count:
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+& methods & numbers the same & of\\
+\midrule
+numbers in, a number out & 1,809 & 57,888 & 57,888\\
+things read and written & 57,527 & 4,114,116 & 4,114,116\\
+\midrule
+together & 59,336 & 4,172,004 & 4,172,004\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The numbers are the same to the last bit. In 88,823 of the runs the Java machine stopped with an error, and each time the braid's wire for falling said so. Run backwards, 59,336 of 59,336 braids come back to nothing, with 14,014,592 lent places looked at and none of them wrong. The same braids, printed as C, were built for three machines from one source. On the arm64 machine they were held a second time as one program of 4,464,088 bytes, with the same counts. The builds for Windows and Linux on x86-64 exist and wait for machines of their own.
+
+The 293,202 methods the compiler tried and did not write each stopped at a word the calculus of this paper does not have, and the compiler counts which: 121,104 call a thing that may be one of many kinds, 60,047 use rows, 29,060 read things held by a class, 18,953 hand on a function as a thing, 17,875 catch an error, and 14,438 handle text.
+
+\begingroup\setlength{\parskip}{7pt}\setlength{\abovedisplayskip}{17pt}\setlength{\belowdisplayskip}{17pt}
+\clearpage
+\section{What stays open}\label{sec:open}
+
+\medskip
+\emph{Principia}~\cite[\S13]{principia} lists eight obligations of a native realization, each with its acceptance condition. For the letters and words of this language, three are met by the theorems above.
+
+\emph{Reversible termination}, that the full state is recoverable across allowed transitions, is Theorem~R1.
+
+\emph{Resource realization}, that allocation and release keep their invariants, is Theorem~R4 for places that are lent.
+
+\emph{Native simulation} at decoded boundaries is Theorem~R7 for programs that run straight through.
+
+The measurements of Section~\ref{sec:measured} are instances of the third and proofs of none.
+
+\medskip
+The rest stand as he wrote them. One fixed law for every program, with its stored program proved to return from every state, is the work of~\cite{fixedlaw}, and nothing here shortens it. A law that runs without a known end needs lent places that grow with it and a way of giving them back as it goes~\cite{bennett1989}.
+
+Things that outlive a law need banks, the retrieval that pbit~\cite{pbit} gives softspace, with a place read by the index that names it. A call on a thing of one of many kinds needs each kind's braid under the kind the thing names.
+
+The printed C is trusted to mean what the kernel proved; a proof of that for a small intermediate form would close it.
+
+And the contract of Section~\ref{sec:contract} is kept here by braids run on an ordinary processor: the theorems count what is erased, and the heat is for a calorimeter.
+
+\endgroup
+\clearpage
+\section{Conclusion}
+
+A letter turns one place by what other places say, and is lawful by its form (Theorem~R0). A word of lawful letters is a bijection, and its way back is the same word read backwards with every letter inverted, written without asking what any letter means (Theorems~R1 and~R2). Where there is a way back, retardation is advancement, and the meeting that~\cite{ars} and~\cite{principia} call Da'at is carried along one trajectory through each state (Theorem~R3). A braid on lent places, a reading apart from it, and the braid's way back leave nothing in the world but the reading (Theorem~R4). Words that stand apart sound together, and worlds that keep time going out keep it coming back (Theorems~R5 and~R6). An ordinary program laid on wires that are nothing makes what the ordinary machine makes and is its own way back read backwards, so the contract of~\cite{closure} and~\cite{native} is kept and the history it allows is returned (Theorem~R7). A fixed law run date after date returns date for date, and its contract composes (Theorem~R8). Every bijection of a world is a word strung of the bijection and of its way back (Theorem~R9). A word followed by its turn is its own turn, and is one (Theorem~R10).
+
+\medskip
+The bow is the oldest machine that stores what it is given and gives all of it back, and the lyre is the same frame strung to be heard. Heraclitus saw that the two pulls at variance were one agreement, and that those who did not understand it were hearing a quarrel. A sentence of this language is the same frame. What it does and what undoes it are one word, read from the two sides of the table.
+
+\section{Executable verification}\label{sec:exec}
+
+Independently of Lean, \code{verification/verify.py} runs the calculus on finite instances with exact integer arithmetic. Lawful words drawn at random on small alphabets return under their ways back; braids of random ordinary programs make what the ordinary machine makes and leave their wires nothing; words that stand apart commute; the bow of every permutation of a small world carries each state where the permutation does; every even numeral that is its own turn is found to be a numeral followed by its turn; and the five letters of Figure~\ref{fig:one} are run down and back. The figure is also a closed world of glean, \code{code/one.lean}: glean~0.7.0 reads it, prints its two laws with their ways back, and three builds of them return on one digest, with the two numbers of its borrowing asked for and neither wrong. The fourteen laws and five worlds that the Internet-Draft requires to be refused are glean's own, and glean 0.7.0 refuses each in the words written above it~\cite{gleandraft}. The script then re-reads the counts of Section~\ref{sec:measured} from the traces of~\cite{frost} and checks that each number in the text is the number in the trace.
+
+\clearpage
+\section{Formal verification}\label{sec:formal}
+
+The theorems are machine-checked in Lean~4.35.0~\cite{lean4} with no library beyond its core, in the single file \code{lean/Revertere.lean}; \code{lean lean/Revertere.lean} rebuilds every proof and prints the axioms each one rests on. No declaration uses \code{sorry} or \code{Classical.choice}. The table gives, for each row, the axioms its declarations rest on taken together.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{@{}lll@{}}
+\toprule
+theorem & declarations & axioms\\
+\midrule
+R0, the turn & \code{run\_inv}, \code{inv\_run} & \code{propext}, \code{Quot.sound}\\\addlinespace[3pt]
+R1, the way back & \code{returns}, \code{forth} & \code{propext}, \code{Quot.sound}\\\addlinespace[3pt]
+R2, from form & the hypotheses of \code{returns} & \\\addlinespace[3pt]
+R3, the meeting & \code{adjunction}, \code{one\_way\_through} & none\\
+& \code{retardation\_is\_advancement} & \code{propext}, \code{Quot.sound}\\\addlinespace[3pt]
+R4, what is lent comes back & \code{lent\_comes\_back} & \code{propext}, \code{Quot.sound}\\\addlinespace[3pt]
+R5, harmony & \code{run\_comm}, \code{harmony} & \code{propext}, \code{Quot.sound}\\\addlinespace[3pt]
+R6, the octave & \code{octave} & \code{propext}, \code{Quot.sound}\\
+& \code{octave\_back} & none\\\addlinespace[3pt]
+R7, the contract kept & \code{braid\_computes}, \code{contract\_kept} & \code{propext}, \code{Quot.sound}\\
+& \code{palindrome} & \code{propext}\\\addlinespace[3pt]
+R8, the fixed law & \code{fixed\_law\_returns} & \code{propext}, \code{Quot.sound}\\
+& \code{trace\_kept} & none\\\addlinespace[3pt]
+R9, the bow & \code{together}, \code{the\_bow}, \code{bow\_length} & \code{propext}, \code{Quot.sound}\\\addlinespace[3pt]
+R10, one: (a) & \code{strung\_agrees}, \code{strung\_read} & \code{propext}\\
+\phantom{R10, one: }(b) & \code{even\_self\_turned}, \code{strung\_one\_word} & \code{propext}, \code{Quot.sound}\\
+\phantom{R10, one: }(c) & \code{one}, \code{self\_turned\_undoes\_itself}, & \code{propext}, \code{Quot.sound}\\
+& \code{self\_turned\_even\_is\_one} & \\
+\phantom{R10, one: }(d) & \code{lawful\_moved}, \code{moved\_keeps} & \code{propext}, \code{Quot.sound}\\
+\phantom{R10, one: }(e) & \code{figure\_lawful}, \code{figure\_down}, \code{figure\_up}, & \code{propext}, \code{Quot.sound}\\
+& \code{figure\_stops}, \code{a\_unit\_is\_left}, \code{the\_row} & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\begin{thebibliography}{40}\small\raggedright\setlength{\itemsep}{9pt}
+
+\bibitem{dk}
+H.~Diels and W.~Kranz,
+\emph{Die Fragmente der Vorsokratiker}, 6th ed., Weidmann, Berlin, 1951. Anaximander is chapter~12, fragment B\,1. Heraclitus is chapter~22: fragments B\,51, B\,54 and B\,60 are from Hippolytus, \emph{Refutation of All Heresies} IX.9--10, B\,48 from the \emph{Etymologicum Magnum}, and B\,103 from Porphyry.
+
+\bibitem{kahn}
+C.~H. Kahn,
+\emph{The Art and Thought of Heraclitus}, Cambridge University Press, Cambridge, 1979.
+
+\bibitem{plato}
+Plato,
+\emph{Symposium}, 187a.
+
+\bibitem{jeffery}
+L.~H. Jeffery,
+\emph{The Local Scripts of Archaic Greece}, rev.\ ed.\ with a supplement by A.~W. Johnston, Clarendon Press, Oxford, 1990.
+
+\bibitem{aristotle_metaA}
+Aristotle,
+\emph{Metaphysics}, Book~I (A), Chapter~4, 985b,
+translated by W.~D. Ross, in \emph{The Works of Aristotle}, vol.~8, Clarendon Press, Oxford, 1928.
+
+\bibitem{huffman}
+C.~A. Huffman,
+\emph{Philolaus of Croton: Pythagorean and Presocratic}, Cambridge University Press, Cambridge, 1993. Fragment~6a.
+
+\bibitem{euclid}
+Euclid,
+\emph{Elements}, Book~VII, Propositions~1 and~2,
+translated by T.~L. Heath, \emph{The Thirteen Books of Euclid's Elements}, vol.~2, 2nd ed., Cambridge University Press, Cambridge, 1926.
+
+\bibitem{nicomachus}
+Nicomachus of Gerasa,
+\emph{Introduction to Arithmetic}, Book~I, Chapter~7,
+translated by M.~L. D'Ooge, Macmillan, New York, 1926.
+
+\bibitem{copenhaver1992}
+B.~P. Copenhaver,
+\emph{Hermetica: The Greek Corpus Hermeticum and the Latin Asclepius in a New English Translation, with Notes and Introduction},
+Cambridge University Press, Cambridge, 1992. Treatise~IV, \emph{The mixing bowl or the monad}, 10.
+
+\bibitem{ruska1926}
+J.~Ruska,
+\emph{Tabula Smaragdina: Ein Beitrag zur Geschichte der hermetischen Literatur}, Carl Winter, Heidelberg, 1926.
+
+\bibitem{ingerman1967}
+P.~Z. Ingerman,
+``P\=a\d{n}ini--Backus form'' suggested,
+\emph{Communications of the ACM} \textbf{10} (1967), 137.
+
+\bibitem{lovelace1843}
+A.~A. Lovelace,
+Notes by the translator, in L.~F. Menabrea, Sketch of the Analytical Engine invented by Charles Babbage,
+\emph{Scientific Memoirs} \textbf{3} (1843), 666--731. Note~A.
+
+\clearpage
+\bibitem{ars}
+J.~``greebledmind''~A.,
+\emph{Ars Hermetica Computandi: A Mathematical Construction of Recursive Computational Geometry, Logical Time, and Empirical Metamathematics},
+11 December 2026, Version~1.0. \href{https://doi.org/10.5281/zenodo.25093972}{doi:10.5281/zenodo.25093972}.
+
+\bibitem{principia}
+J.~``greebledmind''~A.,
+\emph{Principia Computandi Monadica: Recursive Computational Closure, Bidirectional Logical Evolution, and the Structured Transmission of Da'at},
+11 December 2026, Version~1.0. \href{https://doi.org/10.5281/zenodo.25093974}{doi:10.5281/zenodo.25093974}.
+
+\bibitem{closure}
+J.~``greebledmind''~A.,
+\emph{Computational Closure, Recursion, and softspace: Galois Spectral Representations, Reversible Universality, and Certified Generative Optimization},
+11 December 2026, Version~1.0. \href{https://doi.org/10.5281/zenodo.25093976}{doi:10.5281/zenodo.25093976}.
+
+\bibitem{genfun}
+J.~``greebledmind''~A.,
+\emph{Generating Functions and softspace: Algebraic Representations of Computation, Reversible State Reduction, and Recursive Compilation},
+11 December 2026, Version~1.0. \href{https://doi.org/10.5281/zenodo.25093980}{doi:10.5281/zenodo.25093980}.
+
+\bibitem{native}
+J.~``greebledmind''~A.,
+\emph{Native softspace Execution through Wolfram Rule Derivation: An Algebraic Binary Interface for C, C++ and Rust},
+11 December 2026, Version~1.0. \href{https://doi.org/10.5281/zenodo.25093978}{doi:10.5281/zenodo.25093978}.
+
+\bibitem{fixedlaw}
+J.~``greebledmind''~A.,
+\emph{Native realization of the monadic semantics: design specification},
+16 December 2026, in the fixed-law development line of 23 December 2026. Internal report, colony.technology.
+
+\bibitem{landauer1961}
+R.~Landauer,
+Irreversibility and heat generation in the computing process,
+\emph{IBM Journal of Research and Development} \textbf{5} (1961), 183--191. \href{https://doi.org/10.1147/rd.53.0183}{doi:10.1147/rd.53.0183}.
+
+\bibitem{lecerf1963}
+Y.~Lecerf,
+Machines de Turing r\'eversibles,
+\emph{Comptes Rendus de l'Acad\'emie des Sciences} \textbf{257} (1963), 2597--2600.
+
+\bibitem{bennett1973}
+C.~H. Bennett,
+Logical reversibility of computation,
+\emph{IBM Journal of Research and Development} \textbf{17} (1973), 525--532. \href{https://doi.org/10.1147/rd.176.0525}{doi:10.1147/rd.176.0525}.
+
+\bibitem{bennett1989}
+C.~H. Bennett,
+Time/space trade-offs for reversible computation,
+\emph{SIAM Journal on Computing} \textbf{18} (1989), 766--776. \href{https://doi.org/10.1137/0218053}{doi:10.1137/0218053}.
+
+\bibitem{toffoli1980}
+T.~Toffoli,
+Reversible computing,
+in \emph{Automata, Languages and Programming}, Lecture Notes in Computer Science 85, Springer, Berlin, 1980, 632--644.
+
+\bibitem{fredkintoffoli1982}
+E.~Fredkin and T.~Toffoli,
+Conservative logic,
+\emph{International Journal of Theoretical Physics} \textbf{21} (1982), 219--253. \href{https://doi.org/10.1007/BF01857727}{doi:10.1007/BF01857727}.
+
+\clearpage
+\bibitem{janus}
+C.~Lutz, Janus: a time-reversible language,
+letter to R.~Landauer, 1986.
+
+\bibitem{yokoyama2007}
+T.~Yokoyama and R.~Gl\"uck,
+A reversible programming language and its invertible self-interpreter,
+in \emph{Proceedings of the 2007 ACM SIGPLAN Symposium on Partial Evaluation and Semantics-based Program Manipulation}, ACM, New York, 2007, 144--153.
+
+\bibitem{watsoncrick1953}
+J.~D. Watson and F.~H.~C. Crick,
+Molecular structure of nucleic acids: a structure for deoxyribose nucleic acid,
+\emph{Nature} \textbf{171} (1953), 737--738.
+
+\bibitem{aquarius}
+{\authorsymbol 🜘}\,lmtlssss\,{\authorsymbol 🜐},
+\emph{aquarius. Exact Reading and Writing in a Closed Circulation},
+20 December 2026, Version 2.2.2. \href{https://doi.org/10.5281/zenodo.25464866}{doi:10.5281/zenodo.25464866}.
+
+\bibitem{braiding}
+{\authorsymbol 🜘}\,lmtlssss\,{\authorsymbol 🜐},
+\emph{ternary braiding of ordered dimensions},
+23 December 2026, Version 1.0.0. \href{https://doi.org/10.5281/zenodo.25585728}{doi:10.5281/zenodo.25585728}.
+
+\bibitem{softspace}
+{\authorsymbol 🜘}\,lmtlssss\,{\authorsymbol 🜐},
+softspace and softerspace. Boundary-Locked and Nested Reversible State Spaces, Nested softspace Thinking, Pure-softspace Training, Boundary-Cut Fanout, and Verifiable Cavity Memory,
+Internet-Draft draft-lmtlssss-softspace-04, 17 December 2026. \href{https://datatracker.ietf.org/doc/draft-lmtlssss-softspace/}{datatracker.ietf.org/doc/draft-lmtlssss-softspace}. Section~3.
+
+\bibitem{glean}
+colony.technology,
+\emph{glean}, a Lean~4.35.0 toolchain in softspace and the language its laws are written in, version 0.7.0, 24 December 2026. \href{https://git.colony.technology/glean}{git.colony.technology/glean}.
+
+\bibitem{gleandraft}
+{\authorsymbol 🜘}\,lmtlssss\,{\authorsymbol 🜐},
+The glean Law Language for Reversible State Computation in softspace,
+Internet-Draft draft-lmtlssss-glean-00, 24 December 2026.
+
+\bibitem{frost}
+colony.technology,
+\emph{frost}: the compilers and their traces, 24 December 2026. \href{https://git.colony.technology/frost}{git.colony.technology/frost}.
+
+\bibitem{qbit}
+colony.technology,
+\emph{qbit}, an infinitely nestable quantum bit on silicon. \href{https://git.colony.technology/qbit}{git.colony.technology/qbit}.
+
+\bibitem{pbit}
+colony.technology,
+\emph{pbit}: petabit banks addressed from one slab of fixed size. \href{https://git.colony.technology/pbit}{git.colony.technology/pbit}.
+
+\bibitem{lean4}
+L. de Moura and S. Ullrich,
+The Lean~4 theorem prover and programming language,
+in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Computer Science 12699, Springer, Cham, 2021, 625--635. \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+
+\end{thebibliography}
+\end{document}
