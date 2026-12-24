@@ -1430,7 +1430,7 @@ The softspace system model <span>[<a href="#I-D.lmtlssss-softspace" class="cite 
 <p id="section-1-2">
 glean is that writing. A glean source text declares a world, which is the state set S, and laws, which are interior maps. An implementation reads a law once, in the forward direction, decides from the form of its statements that it loses nothing, and derives the inverse from the same text. A law that could lose something is refused where it stands, with the reason. The decision does not evaluate any expression of the law. It inspects which registers each statement changes and which it reads.<a href="#section-1-2" class="pilcrow">¶</a></p>
 <p id="section-1-3">
-The properties this document relies on are proved in <span>[<a href="#REVERTERE" class="cite xref">REVERTERE</a>]</span>, where they are numbered R0 to R10 and checked in Lean 4 <span>[<a href="#LEAN4" class="cite xref">LEAN4</a>]</span>. <a href="#theorems" class="auto internal xref">Appendix A</a> lists them beside the sections that use them. The reference implementation is glean 0.7.0 <span>[<a href="#glean" class="cite xref">glean</a>]</span>, and each statement of this document about refusals, the seal and the checked build describes that implementation.<a href="#section-1-3" class="pilcrow">¶</a></p>
+The properties this document relies on are proved in <span>[<a href="#REVERTERE" class="cite xref">REVERTERE</a>]</span>, where they are numbered R0 to R10 and checked in Lean 4 <span>[<a href="#LEAN4" class="cite xref">LEAN4</a>]</span>. <a href="#theorems" class="auto internal xref">Appendix A</a> lists them beside the sections that use them. The reference implementation is glean 0.8.0 <span>[<a href="#glean" class="cite xref">glean</a>]</span>, and each statement of this document about refusals, the seal and the checked build describes that implementation.<a href="#section-1-3" class="pilcrow">¶</a></p>
 <p id="section-1-4">
 This document specifies the language. The carriage, sealing and nesting of the state a law acts on are specified in <span>[<a href="#I-D.lmtlssss-softspace" class="cite xref">I-D.lmtlssss-softspace</a>]</span>.<a href="#section-1-4" class="pilcrow">¶</a></p>
 </section>
@@ -1478,7 +1478,7 @@ A date is one application of a law. A law that is applied again and again is sai
 <a href="#section-4.1" class="section-number selfRef">4.1. </a><a href="#name-embedding" class="section-name selfRef">Embedding</a>
         </h3>
 <p id="section-4.1-1">
-glean 0.7.0 is embedded in Lean 4.35.0. A source text is a Lean module that imports <code>glean.speak</code> and contains glean commands. This document specifies the commands <code>world</code>, <code>law</code> and <code>part</code>. A comment begins with two hyphens and runs to the end of the line. Names follow the rules for Lean identifiers. An implementation in another host MUST accept the grammar of <a href="#grammar" class="auto internal xref">Section 4.2</a> and MAY differ in comments and in the text that surrounds the commands.<a href="#section-4.1-1" class="pilcrow">¶</a></p>
+glean 0.8.0 is embedded in Lean 4.35.0. A source text is a Lean module that imports <code>glean.speak</code> and contains glean commands. This document specifies the commands <code>world</code>, <code>law</code> and <code>part</code>. A comment begins with two hyphens and runs to the end of the line. Names follow the rules for Lean identifiers. An implementation in another host MUST accept the grammar of <a href="#grammar" class="auto internal xref">Section 4.2</a> and MAY differ in comments and in the text that surrounds the commands.<a href="#section-4.1-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="grammar">
@@ -1549,7 +1549,7 @@ The binary operators bind in the order in which the rule lists them, by line, th
 <p id="section-4.3-1">
 A register of type <code>i8</code> to <code>u64</code> holds the signed or unsigned whole numbers of that width. A register of type <code>lo ..&lt; hi</code> holds the whole numbers from lo up to and excluding hi. In both cases the numbers a register holds form a circle: a change that would pass one end arrives at the other. The count of numbers on the circle is called its size.<a href="#section-4.3-1" class="pilcrow">¶</a></p>
 <p id="section-4.3-2">
-An expression is evaluated in 64-bit signed whole numbers, with division and remainder as in C. An expression whose value would leave that range is outside this document; the words addl, subl, mull, shll and shrl of glean 0.7.0 go round at the ends in its place. glean 0.7.0 provides, as fns that an implementation prints with the law, words for numbers with thirty-two bits after the point and words for the single and double formats of <span>[<a href="#IEEE754" class="cite xref">IEEE754</a>]</span>, each with one answer on every machine. These words are named in <span>[<a href="#glean" class="cite xref">glean</a>]</span> and are outside the grammar.<a href="#section-4.3-2" class="pilcrow">¶</a></p>
+An expression is evaluated in 64-bit signed whole numbers, with division and remainder as in C. An expression whose value would leave that range is outside this document; the words addl, subl, mull, shll and shrl of glean 0.8.0 go round at the ends in its place. glean 0.8.0 provides, as fns that an implementation prints with the law, words for numbers with thirty-two bits after the point and words for the single and double formats of <span>[<a href="#IEEE754" class="cite xref">IEEE754</a>]</span>, each with one answer on every machine. These words are named in <span>[<a href="#glean" class="cite xref">glean</a>]</span> and are outside the grammar.<a href="#section-4.3-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1816,13 +1816,13 @@ Rules 1 to 7 are the conditions under which a statement is a lawful letter, or a
 <a href="#section-8" class="section-number selfRef">8. </a><a href="#name-strung-borrowings" class="section-name selfRef">Strung Borrowings</a>
       </h2>
 <p id="section-8-1">
-A borrowing is strung when its statement has three parts in this order: a sequence B of statements; a sequence R of statements that write no register that B writes or reads; and the way back of B. B is the braid and R is the reading.<a href="#section-8-1" class="pilcrow">¶</a></p>
+A borrowing is strung when its statement, with every block and every part opened into its statements, has three parts in this order: a sequence B of statements; a sequence R of statements that write no register that B writes or reads and do not write the lent register; and the way back of B. B is the braid and R is the reading, and either may be empty. Here a statement reads the registers its expressions read, the registers read by the clock of a stamp it strikes, and the registers a look it calls is handed, with what their clocks read.<a href="#section-8-1" class="pilcrow">¶</a></p>
 <p id="section-8-2">
-For a strung borrowing, the lent places are zero when the statement ends, every register that R does not write holds what it held when the statement began, and the registers R writes hold what R put there. This is Theorem R4. It asks nothing of the numbers, and it holds for every state.<a href="#section-8-2" class="pilcrow">¶</a></p>
+For a strung borrowing, the lent places are zero when the statement ends, every register that R does not write holds what it held when the statement began, and the registers R writes hold what R put there. This is Theorem R4. It asks nothing of the numbers, and it holds for every state. The way back of a strung borrowing is strung, with the way back of R as its reading (Theorem R10).<a href="#section-8-2" class="pilcrow">¶</a></p>
 <p id="section-8-3">
 The usual way to write a strung borrowing is <code>borrow t[n] { do P  R  undo P }</code> with P a part.<a href="#section-8-3" class="pilcrow">¶</a></p>
 <p id="section-8-4">
-An implementation SHOULD decide for each borrowing whether it is strung. For a borrowing that is not strung, or that the implementation has not decided, the requirement of <a href="#borrowing" class="auto internal xref">Section 5.6</a> that the places be zero at the end is a question about the numbers, and the checked build (<a href="#checked" class="auto internal xref">Section 10</a>) MUST ask it. glean 0.7.0 asks it of every borrowing.<a href="#section-8-4" class="pilcrow">¶</a></p>
+An implementation SHOULD decide for each borrowing, and for its way back, whether it is strung. For a borrowing that is not strung, or that the implementation has not decided, the requirement of <a href="#borrowing" class="auto internal xref">Section 5.6</a> that the places be zero at the end is a question about the numbers, and the checked build (<a href="#checked" class="auto internal xref">Section 10</a>) MUST ask it. glean 0.8.0 decides every borrowing. Its kernel proves that the lent places of a strung borrowing are zero at the end on every state that fits the world, and that the questions left to the checked build are enough for every way back <span>[<a href="#glean" class="cite xref">glean</a>]</span>. Its checked build asks nothing of a strung borrowing.<a href="#section-8-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="seal">
@@ -1887,7 +1887,7 @@ For every world an implementation MUST be able to give the seal, a JSON object w
             <td class="text-left" rowspan="1" colspan="1">
               <code>laws</code>
 </td>
-            <td class="text-left" rowspan="1" colspan="1">an array with, for each law, its name, what it is given, the number of its rungs, and the names it asks of the world</td>
+            <td class="text-left" rowspan="1" colspan="1">an array with, for each law, its name, what it is given (given), the number of its rungs, the number of its borrowings (borrows), how many of them are strung out and back (strung), and the names it asks of the world (asks)</td>
           </tr>
           <tr>
             <td class="text-left" rowspan="1" colspan="1">
@@ -1916,14 +1916,14 @@ What two registers trade is counted in ones and fits the circle of the register 
 A stamp is struck by a value of the clock that it can hold and does not hold yet.<a href="#section-10-2.2" class="pilcrow">¶</a>
 </li>
         <li id="section-10-2.3">
-What was borrowed is zero when it is given back.<a href="#section-10-2.3" class="pilcrow">¶</a>
+What was borrowed is zero when it is given back, where the borrowing is not decided to be strung.<a href="#section-10-2.3" class="pilcrow">¶</a>
 </li>
         <li id="section-10-2.4">
 A look sees afterwards what it saw before.<a href="#section-10-2.4" class="pilcrow">¶</a>
 </li>
       </ol>
 <p id="section-10-3">
-The checked build MUST report how many numbers were examined and how many were wrong. glean 0.7.0 selects it with the C macro <code>GLEAN_TRUE</code> and reports "N numbers were asked for and M of them were wrong". A conforming run reports M equal to zero.<a href="#section-10-3" class="pilcrow">¶</a></p>
+The checked build MUST report how many numbers were examined and how many were wrong. glean 0.8.0 selects it with the C macro <code>GLEAN_TRUE</code> and reports "N numbers were asked for and M of them were wrong". A conforming run reports M equal to zero.<a href="#section-10-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="printed">
@@ -1932,7 +1932,7 @@ The checked build MUST report how many numbers were examined and how many were w
 <a href="#section-11" class="section-number selfRef">11. </a><a href="#name-printed-form" class="section-name selfRef">Printed Form</a>
       </h2>
 <p id="section-11-1">
-glean 0.7.0 prints C. For a world W it prints a type W whose every byte belongs to a register. For a law NAME it prints two functions, <code>NAME</code> and <code>NAME_back</code>, that take a pointer to a W followed by what the law is given. An implementation that prints another language MUST print the law and its way back from the one source text, and MUST lay the registers so that a state of the world is one contiguous object with no byte that is no register's.<a href="#section-11-1" class="pilcrow">¶</a></p>
+glean 0.8.0 prints C. For a world W it prints a type W whose every byte belongs to a register. For a law NAME it prints two functions, <code>NAME</code> and <code>NAME_back</code>, that take a pointer to a W followed by what the law is given. An implementation that prints another language MUST print the law and its way back from the one source text, and MUST lay the registers so that a state of the world is one contiguous object with no byte that is no register's.<a href="#section-11-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="conformance">
@@ -1941,7 +1941,7 @@ glean 0.7.0 prints C. For a world W it prints a type W whose every byte belongs 
 <a href="#section-12" class="section-number selfRef">12. </a><a href="#name-conformance" class="section-name selfRef">Conformance</a>
       </h2>
 <p id="section-12-1">
-An implementation conforms to this document if it accepts the grammar of <a href="#grammar" class="auto internal xref">Section 4.2</a>, gives each statement the meaning of <a href="#meaning" class="auto internal xref">Section 5</a>, derives the way back as in <a href="#wayback" class="auto internal xref">Section 6</a>, refuses as in <a href="#refusals" class="auto internal xref">Section 7</a>, gives the seal of <a href="#seal" class="auto internal xref">Section 9</a> and provides the checked build of <a href="#checked" class="auto internal xref">Section 10</a>. The refused laws and worlds of this section are the reference implementation's own tests <span>[<a href="#glean" class="cite xref">glean</a>]</span>. glean 0.7.0 was given every vector of this section, and the runs are kept with <span>[<a href="#REVERTERE" class="cite xref">REVERTERE</a>]</span>.<a href="#section-12-1" class="pilcrow">¶</a></p>
+An implementation conforms to this document if it accepts the grammar of <a href="#grammar" class="auto internal xref">Section 4.2</a>, gives each statement the meaning of <a href="#meaning" class="auto internal xref">Section 5</a>, derives the way back as in <a href="#wayback" class="auto internal xref">Section 6</a>, refuses as in <a href="#refusals" class="auto internal xref">Section 7</a>, gives the seal of <a href="#seal" class="auto internal xref">Section 9</a> and provides the checked build of <a href="#checked" class="auto internal xref">Section 10</a>. The refused laws and worlds of this section are the reference implementation's own tests <span>[<a href="#glean" class="cite xref">glean</a>]</span>. glean 0.8.0 was given every vector of this section, and the runs are kept with <span>[<a href="#REVERTERE" class="cite xref">REVERTERE</a>]</span>.<a href="#section-12-1" class="pilcrow">¶</a></p>
 <div id="vector-one">
 <section id="section-12.1">
         <h3 id="name-a-law-and-its-way-back">
@@ -1973,7 +1973,7 @@ law figure_lent() of one {
 </pre><a href="#section-12.1-1" class="pilcrow">¶</a>
 </div>
 <p id="section-12.1-2">
-From the state in which place, word and turned hold 4, 29 and 67, each of the two laws MUST leave 4, 29 and 1, and the way back of each MUST leave 4, 29 and 67. The borrowing in the second law is strung. In the checked build the run MUST report no wrong number, and the seal MUST have <code>closed</code> true and <code>foreign</code> empty.<a href="#section-12.1-2" class="pilcrow">¶</a></p>
+From the state in which place, word and turned hold 4, 29 and 67, each of the two laws MUST leave 4, 29 and 1, and the way back of each MUST leave 4, 29 and 67. The borrowing in the second law is strung. In the checked build the run MUST report no wrong number, and the seal MUST have <code>closed</code> true and <code>foreign</code> empty. An implementation that decides strung borrowings asks no number of this run, and its seal gives the second law one borrowing, strung. glean 0.8.0 reports that 0 numbers were asked for.<a href="#section-12.1-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="vector-refused">
@@ -2119,7 +2119,7 @@ This document has no IANA actions.<a href="#section-14-1" class="pilcrow">¶</a>
 <dd class="break"></dd>
 <dt id="glean">[glean]</dt>
         <dd>
-<span class="refAuthor">colony.technology</span>, <span class="refTitle">"glean, a Lean 4.35.0 toolchain in softspace and the language its laws are written in"</span>, <span class="refContent">Version 0.7.0</span>, <time datetime="2026-12" class="refDate">December 2026</time>, <span>&lt;<a href="https://git.colony.technology/glean">https://git.colony.technology/glean</a>&gt;</span>. </dd>
+<span class="refAuthor">colony.technology</span>, <span class="refTitle">"glean, a Lean 4.35.0 toolchain in softspace and the language its laws are written in"</span>, <span class="refContent">Version 0.8.0</span>, <time datetime="2026-12" class="refDate">December 2026</time>, <span>&lt;<a href="https://git.colony.technology/glean">https://git.colony.technology/glean</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="IEEE754">[IEEE754]</dt>
         <dd>
@@ -2135,7 +2135,7 @@ This document has no IANA actions.<a href="#section-14-1" class="pilcrow">¶</a>
 <dd class="break"></dd>
 <dt id="REVERTERE">[REVERTERE]</dt>
       <dd>
-<span class="refAuthor">lmtlssss</span>, <span class="refTitle">"revertere harmonia. Harmonic programming linguistics for reversible state computation"</span>, <span class="refContent">Version 1.0.1</span>, <time datetime="2026-12-24" class="refDate">24 December 2026</time>, <span>&lt;<a href="https://doi.org/10.5281/zenodo.25609328">https://doi.org/10.5281/zenodo.25609328</a>&gt;</span>. </dd>
+<span class="refAuthor">lmtlssss</span>, <span class="refTitle">"revertere harmonia. Harmonic programming linguistics for reversible state computation"</span>, <span class="refContent">Version 1.1.0</span>, <time datetime="2026-12-24" class="refDate">24 December 2026</time>, <span>&lt;<a href="https://doi.org/10.5281/zenodo.25614284">https://doi.org/10.5281/zenodo.25614284</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 </dl>
 </section>

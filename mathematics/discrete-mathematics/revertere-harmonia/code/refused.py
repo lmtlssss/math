@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """refused.py [GLEAN]: the laws and worlds that have to be refused, through glean.
 
-refused.lean and refused_worlds.lean beside this file are glean 0.7.0's own. every law and every world in them that has a
+refused.lean and refused_worlds.lean beside this file are glean 0.8.0's own. every law and every world in them that has a
 line of words above it has to be refused where it stands, in those words, and nothing else may be said."""
 import json, re, subprocess, sys
 from pathlib import Path

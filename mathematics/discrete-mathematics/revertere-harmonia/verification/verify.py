@@ -363,6 +363,34 @@ def r10():
 
 # ---- what was measured ---------------------------------------------------------------------------------------------
 
+def r11():
+    T = {'0': '0', '1': '1', '8': '8', '6': '9', '9': '6', '2': '7', '7': '2'}
+    tw = lambda w: ''.join(T[c] for c in reversed(w))
+    down = lambda w: ''.join(T[c] for c in w)
+    words = [x + y for x in '126789' for y in '126789']
+    bad = (29, 67, 33, 100, 62) != (2 * 12 + 5, 5 * 12 + 7, 2 * 12 + 9, 8 * 12 + 4, 5 * 12 + 2) or 29 + 67 != 8 * 12 or (7 - 2, 5 - 4) != (5, 1)
+    say('r11 by twelves', '29 is two octaves and a fourth, 67 five octaves and a fifth, and 96 eight octaves; 100 is the eight octaves and a major third', int(bad))
+    bad = n = 0
+    for k in range(1, 5):
+        for w in map(''.join, itertools.product('0126789', repeat=k)):
+            n += 1
+            bad += tw(w) != down(w)[::-1] or tw(w) != down(w[::-1]) or down(down(w)) != w
+    R, I, RI = int('29'[::-1]), int(down('29')), int(tw('29'))
+    bad += (R, I, RI) != (92, 76, 67) or (R % 12, I % 12) != (8, 4) or R + I != 14 * 12 or (R - I, I - RI, R - RI) != (16, 9, 25) or 3 + 4 + 5 != 12
+    say('r11 the two mirrors', f'{n:,} words turned by both mirrors in either order; 29 reads 92 across and 76 down, and 92, 76 and 67 stand apart by 16, 9 and 25', bad)
+    bad = sum(1 for w in words if int(w) + int(tw(w)) <= 100 and (100 - int(w) - int(tw(w))) + int(w) != 100 - int(tw(w)))
+    bad += (100 - (29 + 67), 100 - 67) != (4, 33) or str(29 + 67) != '9' + T['9']
+    say('r11 above and below', 'what stands above and the word come to what stands below, for every word of two numerals under the hundred', bad)
+    total = lambda w: int(w) + int(tw(w))
+    fourth = [w for w in words if int(w) % 12 == 5 and int(tw(w)) % 12 == 7]
+    squares = [w for w in words if int(w[::-1]) == int(down(w)) + 16 and int(down(w)) == int(tw(w)) + 9]
+    meeting = [w for w in words if total(w) == int(w[1] + T[w[1]])]
+    unit = [w for w in words if total(w) <= 100 and int(tw(w)) == int(w) + (100 - int(tw(w))) + (100 - total(w)) + 1]
+    own = sorted(w for w in words if all(c in T for c in str(total(w))) and tw(str(total(w))) == str(total(w)))
+    bad = (len(words), fourth, squares, meeting, unit, own) != (36, ['29'], ['29'], ['29'], ['29'], ['29', '67'])
+    say('r11 only one', 'of 36 words of two numerals, 29 alone is a fourth with a fifth for its turn, stands at the squares, is summed where it turns and leaves a unit', int(bad))
+
+
 def measured():
     paper = (ROOT / 'paper.tex').read_text()
     e = json.loads((ROOT / 'evidence/frost-engine.json').read_text())
@@ -398,7 +426,23 @@ def measured():
         'kinds': br['waits']['kinds'], 'rows': br['waits']['rows'], 'held things': br['waits']['held things'],
         'closures': br['waits']['closures'], 'catches': br['waits']['catches'], 'strings': br['waits']['strings'],
     }
+    lent = json.loads((ROOT / 'evidence/glean-lent.json').read_text())
+    gd, en, ex = lent['graphics device'], lent['engine'], lent['example']
+    want.update({
+        'borrowings of the graphics braids, each decided strung': gd['glean 0.8.0']['borrows'],
+        'laws in the closed worlds of the engine': en['laws'],
+        'of them written and waiting to be woken with the whole game': br['waits']['waking with the whole game'],
+        'borrowings of the engine, each decided strung': en['borrows'],
+        'places read on a lent wire both ways': ex['places'],
+        'numbers asked of the borrowing that is not strung': ex['asked'],
+    })
     bad = sum(f'{v:,}' not in paper for v in want.values())
+    bad += lent['glean'] != '0.8.0' or 'glean~0.8.0 was then given' not in paper or gd['braids'] != b['sources'] or gd['same answers under both'] != gd['braids']
+    bad += gd['glean 0.7.0']['asked'] != sum(x['asked'] for x in P) or gd['glean 0.8.0']['asked'] != 0 or gd['glean 0.8.0']['wrong'] != 0
+    bad += gd['glean 0.8.0']['borrows'] != gd['glean 0.8.0']['strung'] or gd['glean 0.8.0']['borrows'] != sum(1 for x in P if x['wires'])
+    bad += en['borrows'] != en['strung'] or en['refused'] != 0 or en['read'] != en['files'] or en['closed'] != br['closed'] or en['files'] != br['worlds']
+    bad += en['laws'] != br['written'] + br['waits']['waking with the whole game']
+    bad += ex['wrong'] != 0 or ex['asked'] != 2 * ex['places'] or ex['laws'] != [{'name': 'reads', 'borrows': 1, 'strung': 1}, {'name': 'asks', 'borrows': 1, 'strung': 0}]
     bad += sum(x['wrong'] for x in P) + e['wrong'] + h['numbers']['parted'] + h['things']['parted']
     bad += br['wires'] != br['instructions'] or br['worlds'] != br['closed'] or e['each'] != 32
     bad += sum(br['waits'].values()) != br['tried'] - br['written']
@@ -416,9 +460,11 @@ def in_glean():
     runs = [x for x in kept if x.startswith('one: ')]
     seal = json.loads(''.join(x for x in kept if x.lstrip().startswith(('{', '"'))))
     bad = len(runs) != 3 or len(set(runs)) != 1 or not runs[0].endswith(', returned') or 'is 1,' not in runs[0]
-    bad += '2 numbers were asked for and 0 of them were wrong' not in kept
+    bad += '0 numbers were asked for and 0 of them were wrong' not in kept
+    lent = {l['name']: (l.get('borrows'), l.get('strung')) for l in seal['laws']}
+    bad += seal['glean'] != '0.8.0' or lent != {'figure': (0, 0), 'figure_lent': (1, 1)}
     bad += seal['closed'] is not True or seal['foreign'] != [] or seal['lent'] != ['t'] or [l['name'] for l in seal['laws']] != ['figure', 'figure_lent']
-    say('the figure in glean', f"three builds on one digest, the borrowing's two numbers asked for, the world closed with nothing foreign, glean {seal['glean']}", bad)
+    say('the figure in glean', f"three builds on one digest, the borrowing strung and asked nothing, the world closed with nothing foreign, glean {seal['glean']}", bad)
 
 
 def refused():
@@ -442,6 +488,16 @@ def refused():
     say('the laws and worlds to be refused', f"{len(told)} of glean's own, each refused in the words above it and nothing else said; the {len(named)} the internet-draft names are these, letter for letter", bad)
 
 
+def kernel():
+    kept = (ROOT / 'evidence/glean-kernel.txt').read_text()
+    reports = dict(re.findall(r"^'glean\.(\w+)' (does not depend on any axioms|depends on axioms: \[[^\]]*\])", kept, re.M))
+    allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+    need = ['returns', 'run_same', 'flat_back', 'strung_nothing', 'left_sound', 'returns_left']
+    bad = sum(1 for n in need if n not in reports or ('does not' not in reports[n] and set(re.findall(r'[\w.]+', reports[n].split('[')[-1].rstrip(']'))) - allowed))
+    bad += re.search(r'^glean 0\.8\.0, commit [0-9a-f]{40}, src/glean/step\.lean', kept, re.M) is None
+    say("the kernel's own theorems", f"{len(need)} reports of the kernel of glean 0.8.0 kept, on propext, Classical.choice and Quot.sound at most: what a strung borrowing was lent is nothing again, and what is left to a run is enough for every way back", bad)
+
+
 def lean(binary):
     kept = (ROOT / 'evidence/lean_axioms.txt').read_text()
     reports = dict(re.findall(r"'Revertere\.(\w+)' (does not depend on any axioms|depends on axioms: \[[^\]]*\])", kept))
@@ -452,6 +508,7 @@ def lean(binary):
     paper = (ROOT / 'paper.tex').read_text()
     named = set(re.findall(r'\\code\{([a-z_\\]+)\}', paper.split('\\section{Formal verification}')[1].split('\\begin{thebibliography}')[0]))
     named = {x.replace('\\_', '_') for x in named} - {'propext', 'sorry', 'lean', 'lake'}
+    named -= set(re.findall(r"^'glean\.(\w+)' ", (ROOT / 'evidence/glean-kernel.txt').read_text(), re.M)) - {'returns'}
     missing = sorted(x for x in named if x not in reports and x not in ('returns',) and not re.search(rf'^(theorem|def) {x}\b', src, re.M))
     unreported = sorted(x for x in named if x not in reports and re.search(rf'^theorem {x}\b', src, re.M))
     bad += len(missing) + len(unreported)
@@ -465,15 +522,16 @@ def lean(binary):
 
 
 def main():
-    r0_r1(); r2(); r3(); r4(); r5(); r6(); r7(); r8(); r9(); r10()
+    r0_r1(); r2(); r3(); r4(); r5(); r6(); r7(); r8(); r9(); r10(); r11()
     counts = measured()
     in_glean()
     refused()
+    kernel()
     binary = sys.argv[sys.argv.index('--lean') + 1] if '--lean' in sys.argv else None
     reports = lean(binary)
     digest = lambda p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest()
     receipt = {'checks': [x for x in lines if not x.startswith('lean rebuilt')], 'failed': failed, 'measured': counts, 'lean reports': reports,
-               'sha256': {p: digest(p) for p in ('lean/Revertere.lean', 'evidence/lean_axioms.txt', 'evidence/frost-engine.json', 'evidence/frost-braids.json', 'evidence/glean-one.txt', 'evidence/glean-refused.txt', 'code/one.lean', 'code/one.c', 'code/refused.lean', 'code/refused_worlds.lean')}}
+               'sha256': {p: digest(p) for p in ('lean/Revertere.lean', 'evidence/lean_axioms.txt', 'evidence/frost-engine.json', 'evidence/frost-braids.json', 'evidence/glean-one.txt', 'evidence/glean-refused.txt', 'evidence/glean-kernel.txt', 'evidence/glean-lent.json', 'code/one.lean', 'code/one.c', 'code/refused.lean', 'code/refused_worlds.lean')}}
     kept = ROOT / 'verification/receipt.json'
     if '--check' in sys.argv:
         same = kept.exists() and json.loads(kept.read_text()) == receipt

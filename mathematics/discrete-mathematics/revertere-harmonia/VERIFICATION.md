@@ -1,6 +1,6 @@
 # Verification
 
-[Lean 4.35.0](lean/lean-toolchain) · [1 module](lean/Revertere.lean) · [114 declarations](evidence/declarations.txt) · [Axioms](evidence/lean_axioms.txt) · [Build](evidence/build.txt) · [Run](evidence/verification.txt)
+[Lean 4.35.0](lean/lean-toolchain) · [1 module](lean/Revertere.lean) · [133 declarations](evidence/declarations.txt) · [Axioms](evidence/lean_axioms.txt) · [Build](evidence/build.txt) · [Run](evidence/verification.txt)
 
 ~~~bash
 make verify
@@ -22,22 +22,31 @@ make glean
 | 9 | R9, the bow | [`together`](lean/Revertere.lean) · [`the_bow`](lean/Revertere.lean) · [`bow_length`](lean/Revertere.lean) |
 | 10 | R10, one | [`strung_agrees`](lean/Revertere.lean) · [`strung_read`](lean/Revertere.lean) · [`even_self_turned`](lean/Revertere.lean) · [`strung_one_word`](lean/Revertere.lean) · [`one`](lean/Revertere.lean) · [`self_turned_undoes_itself`](lean/Revertere.lean) · [`self_turned_even_is_one`](lean/Revertere.lean) · [`lawful_moved`](lean/Revertere.lean) · [`moved_keeps`](lean/Revertere.lean) |
 | 10 | the figure | [`the_row`](lean/Revertere.lean) · [`figure_lawful`](lean/Revertere.lean) · [`figure_down`](lean/Revertere.lean) · [`figure_up`](lean/Revertere.lean) · [`figure_stops`](lean/Revertere.lean) · [`a_unit_is_left`](lean/Revertere.lean) |
+| 11 | R11, the lyre | [`harmonia`](lean/Revertere.lean) · [`two_mirrors`](lean/Revertere.lean) · [`the_mirrors`](lean/Revertere.lean) · [`down_by_the_word`](lean/Revertere.lean) · [`the_whole`](lean/Revertere.lean) · [`only_fourth`](lean/Revertere.lean) · [`only_squares`](lean/Revertere.lean) · [`only_meeting`](lean/Revertere.lean) · [`only_unit`](lean/Revertere.lean) · [`only_sum`](lean/Revertere.lean) |
 
 ## The proofs
 
-The file `lean/Revertere.lean` uses Lean 4.35.0 with no library beyond its core. It has 114 declarations, 67 of them theorems, no `sorry` and no `Classical.choice`. The 35 theorems the paper names rest on `propext` and `Quot.sound` at most, and `evidence/lean_axioms.txt` keeps the report for each. `evidence/build.txt` records the build on arm64 macOS and on x86-64 Linux, from one commit of Lean, with the same 35 reports on both.
+The file `lean/Revertere.lean` uses Lean 4.35.0 with no library beyond its core. It has 133 declarations, 77 of them theorems, no `sorry` and no `Classical.choice`. The 45 theorems the paper names rest on `propext` and `Quot.sound` at most, and `evidence/lean_axioms.txt` keeps the report for each. `evidence/build.txt` records the build on arm64 macOS and on x86-64 Linux, from one commit of Lean, with the same 45 reports on both.
 
 ## The run
 
-`python3 verification/verify.py --check` compares the run with `verification/receipt.json`. It runs lawful words drawn at random out and back, braids ordinary programs and reads them, runs the bow of every one of the 40,346 bijections of worlds of one, two and three bits, finds every even numeral that is its own turn to be a numeral followed by its turn, and takes the five letters of the figure down and back. It then reads 39 counts of the paper again from the traces of frost and glean kept in `evidence`.
+`python3 verification/verify.py --check` compares the run with `verification/receipt.json`. It runs lawful words drawn at random out and back, braids ordinary programs and reads them, runs the bow of every one of the 40,346 bijections of worlds of one, two and three bits, finds every even numeral that is its own turn to be a numeral followed by its turn, takes the five letters of the figure down and back, and counts the figure by twelves through its two mirrors and all thirty-six words of two numerals. It then reads 45 counts of the paper again from the traces of frost and glean kept in `evidence`.
 
 ## The figure in glean
 
-`make glean` gives `code/one.lean` to glean 0.7.0. The world is closed and its seal lists nothing foreign. Both laws are printed with their ways back, three builds return on one digest, and the checked build asks for the two numbers of the borrowing and finds neither wrong. `evidence/glean-one.txt` keeps the run.
+`make glean` gives `code/one.lean` to glean 0.8.0. The world is closed and its seal lists nothing foreign. Both laws are printed with their ways back, and three builds return on one digest. The borrowing of the second law is strung, the seal counts it so, and the checked build asks no number of it. `evidence/glean-one.txt` keeps the run.
+
+## The kernel
+
+`evidence/glean-kernel.txt` keeps the axiom reports of the kernel of glean 0.8.0 at its commit. `run_same`, `flat_back`, `strung_nothing`, `left_sound` and `returns_left` stand there beside `returns`, on `propext`, `Classical.choice` and `Quot.sound` at most. They prove Theorem R4 for glean's own statements, with their conditions, loops, stamps and looks.
+
+## What is lent
+
+`evidence/glean-lent.json` keeps what glean 0.8.0 decided on the braids of the paper's measurements. The 94 programs of the graphics device have 93 borrowings and the 59,674 laws of the engine have 16,740, and every one is decided strung, out and back. The builds made for checking the 94 are asked nothing. glean's own example of a borrowing that is not strung is asked 8,192 numbers, and none of them is wrong.
 
 ## The refusals
 
-`code/refused.lean` and `code/refused_worlds.lean` are glean 0.7.0's own fourteen laws and five worlds that would lose something or step out of a closed world. `python3 code/refused.py` gives them to glean, which refuses each where it stands, in the words above it, and says nothing else. The Internet-Draft requires these nineteen to be refused and names them letter for letter. `evidence/glean-refused.txt` keeps the run.
+`code/refused.lean` and `code/refused_worlds.lean` are glean 0.8.0's own fourteen laws and five worlds that would lose something or step out of a closed world. `python3 code/refused.py` gives them to glean, which refuses each where it stands, in the words above it, and says nothing else. The Internet-Draft requires these nineteen to be refused and names them letter for letter. `evidence/glean-refused.txt` keeps the run.
 
 ## The gate
 

@@ -1,0 +1,29 @@
+\begin{tikzpicture}[>=Stealth]
+\node[font=\fontsize{26}{30}\selectfont] at (-2.3,1.15) {29};
+\node[font=\fontsize{26}{30}\selectfont] at (2.3,1.15) {92};
+\node[font=\fontsize{26}{30}\selectfont] at (-2.3,-1.15) {\turned{2}\turned{9}};
+\node[font=\fontsize{26}{30}\selectfont] at (2.3,-1.15) {\turned{29}};
+\draw[<->, line width=0.8pt] (-1.45,1.15) -- (1.45,1.15);
+\draw[<->, line width=0.8pt] (-1.45,-1.15) -- (1.45,-1.15);
+\draw[<->, line width=0.8pt] (-2.3,0.55) -- (-2.3,-0.55);
+\draw[<->, line width=0.8pt] (2.3,0.55) -- (2.3,-0.55);
+\node[font=\small\itshape] at (0,1.47) {across};
+\node[font=\small\itshape] at (0,-1.47) {across};
+\node[font=\small\itshape, anchor=east] at (-2.5,0) {down};
+\node[font=\small\itshape, anchor=west] at (2.5,0) {down};
+\node[font=\small, anchor=east] at (-3.2,1.15) {29, a fourth};
+\node[font=\small, anchor=west] at (3.2,1.15) {92, a minor sixth};
+\node[font=\small, anchor=east] at (-3.2,-1.15) {76, a major third};
+\node[font=\small, anchor=west] at (3.2,-1.15) {67, a fifth};
+\begin{scope}[shift={(-3.75,-3.25)}, x=0.3cm]
+\draw[line width=0.8pt] (0,0) -- (25,0);
+\foreach \x/\n in {0/67, 9/76, 25/92} {
+  \draw[line width=0.8pt] (\x,-0.1) -- (\x,0.1);
+  \node[above=3pt] at (\x,0) {\n};
+}
+\node[font=\small, below=3pt] at (4.5,0) {$3^2$};
+\node[font=\small, below=3pt] at (17,0) {$4^2$};
+\draw[|<->|, line width=0.5pt] (0,-0.85) -- (25,-0.85);
+\node[font=\small, below=2pt] at (12.5,-0.85) {$5^2$};
+\end{scope}
+\end{tikzpicture}

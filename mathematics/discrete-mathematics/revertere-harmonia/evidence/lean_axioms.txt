@@ -34,3 +34,13 @@ Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d
 'Revertere.palindrome' depends on axioms: [propext]
 'Revertere.braid_computes' depends on axioms: [propext, Quot.sound]
 'Revertere.contract_kept' depends on axioms: [propext, Quot.sound]
+'Revertere.the_whole' does not depend on any axioms
+'Revertere.down_by_the_word' depends on axioms: [propext, Quot.sound]
+'Revertere.only_sum' does not depend on any axioms
+'Revertere.only_meeting' does not depend on any axioms
+'Revertere.only_unit' does not depend on any axioms
+'Revertere.two_mirrors' depends on axioms: [propext, Quot.sound]
+'Revertere.harmonia' does not depend on any axioms
+'Revertere.the_mirrors' does not depend on any axioms
+'Revertere.only_fourth' does not depend on any axioms
+'Revertere.only_squares' does not depend on any axioms

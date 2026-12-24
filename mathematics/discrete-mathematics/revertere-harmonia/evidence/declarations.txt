@@ -1,8 +1,8 @@
-Revertere 114
+Revertere 133
 abbrev 1
 structure 6
-def 38
-theorem 67
+def 47
+theorem 77
 inductive 2
 
 abbrev State
@@ -118,4 +118,23 @@ theorem figure_down
 theorem figure_up
 theorem figure_stops
 theorem a_unit_is_left
+def digit
+def glyph
+def number
+def written
+def turners
+def whole
+theorem the_whole
+theorem down_by_the_word
+theorem only_sum
+theorem only_meeting
+theorem only_unit
+def semitones
+def across
+def down
+theorem two_mirrors
+theorem harmonia
+theorem the_mirrors
+theorem only_fourth
+theorem only_squares
 def bit

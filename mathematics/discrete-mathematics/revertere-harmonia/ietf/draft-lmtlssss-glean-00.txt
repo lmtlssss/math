@@ -96,9 +96,9 @@ Table of Contents
      12.2.  Refused Laws . . . . . . . . . . . . . . . . . . . . . .  14
      12.3.  Refused Worlds . . . . . . . . . . . . . . . . . . . . .  15
    13. Security Considerations . . . . . . . . . . . . . . . . . . .  16
-   14. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  16
-   15. References  . . . . . . . . . . . . . . . . . . . . . . . . .  16
-     15.1.  Normative References . . . . . . . . . . . . . . . . . .  16
+   14. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  17
+   15. References  . . . . . . . . . . . . . . . . . . . . . . . . .  17
+     15.1.  Normative References . . . . . . . . . . . . . . . . . .  17
      15.2.  Informative References . . . . . . . . . . . . . . . . .  17
    Appendix A.  The Theorems Relied On . . . . . . . . . . . . . . .  18
    Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  20
@@ -136,7 +136,7 @@ Internet-Draft           The glean Law Language            December 2026
    The properties this document relies on are proved in [REVERTERE],
    where they are numbered R0 to R10 and checked in Lean 4 [LEAN4].
    Appendix A lists them beside the sections that use them.  The
-   reference implementation is glean 0.7.0 [glean], and each statement
+   reference implementation is glean 0.8.0 [glean], and each statement
    of this document about refusals, the seal and the checked build
    describes that implementation.
 
@@ -201,7 +201,7 @@ Internet-Draft           The glean Law Language            December 2026
 
 4.1.  Embedding
 
-   glean 0.7.0 is embedded in Lean 4.35.0.  A source text is a Lean
+   glean 0.8.0 is embedded in Lean 4.35.0.  A source text is a Lean
    module that imports glean.speak and contains glean commands.  This
    document specifies the commands world, law and part.  A comment
    begins with two hyphens and runs to the end of the line.  Names
@@ -302,8 +302,8 @@ Internet-Draft           The glean Law Language            December 2026
    An expression is evaluated in 64-bit signed whole numbers, with
    division and remainder as in C.  An expression whose value would
    leave that range is outside this document; the words addl, subl,
-   mull, shll and shrl of glean 0.7.0 go round at the ends in its place.
-   glean 0.7.0 provides, as fns that an implementation prints with the
+   mull, shll and shrl of glean 0.8.0 go round at the ends in its place.
+   glean 0.8.0 provides, as fns that an implementation prints with the
    law, words for numbers with thirty-two bits after the point and words
    for the single and double formats of [IEEE754], each with one answer
    on every machine.  These words are named in [glean] and are outside
@@ -564,26 +564,36 @@ Internet-Draft           The glean Law Language            December 2026
 
 8.  Strung Borrowings
 
-   A borrowing is strung when its statement has three parts in this
-   order: a sequence B of statements; a sequence R of statements that
-   write no register that B writes or reads; and the way back of B.  B
-   is the braid and R is the reading.
+   A borrowing is strung when its statement, with every block and every
+   part opened into its statements, has three parts in this order: a
+   sequence B of statements; a sequence R of statements that write no
+   register that B writes or reads and do not write the lent register;
+   and the way back of B.  B is the braid and R is the reading, and
+   either may be empty.  Here a statement reads the registers its
+   expressions read, the registers read by the clock of a stamp it
+   strikes, and the registers a look it calls is handed, with what their
+   clocks read.
 
    For a strung borrowing, the lent places are zero when the statement
    ends, every register that R does not write holds what it held when
    the statement began, and the registers R writes hold what R put
    there.  This is Theorem R4.  It asks nothing of the numbers, and it
-   holds for every state.
+   holds for every state.  The way back of a strung borrowing is strung,
+   with the way back of R as its reading (Theorem R10).
 
    The usual way to write a strung borrowing is borrow t[n] { do P R
    undo P } with P a part.
 
-   An implementation SHOULD decide for each borrowing whether it is
-   strung.  For a borrowing that is not strung, or that the
-   implementation has not decided, the requirement of Section 5.6 that
-   the places be zero at the end is a question about the numbers, and
-   the checked build (Section 10) MUST ask it. glean 0.7.0 asks it of
-   every borrowing.
+   An implementation SHOULD decide for each borrowing, and for its way
+   back, whether it is strung.  For a borrowing that is not strung, or
+   that the implementation has not decided, the requirement of
+   Section 5.6 that the places be zero at the end is a question about
+   the numbers, and the checked build (Section 10) MUST ask it. glean
+   0.8.0 decides every borrowing.  Its kernel proves that the lent
+   places of a strung borrowing are zero at the end on every state that
+   fits the world, and that the questions left to the checked build are
+   enough for every way back [glean].  Its checked build asks nothing of
+   a strung borrowing.
 
 9.  Closed Worlds and the Seal
 
@@ -603,51 +613,43 @@ Internet-Draft           The glean Law Language            December 2026
 
 
 
-
-
-
-
-
-
-
-
-
-
 lmtlssss                  Expires 27 June 2027                 [Page 11]
 
 Internet-Draft           The glean Law Language            December 2026
 
 
-        +===========+=============================================+
-        | Member    | Value                                       |
-        +===========+=============================================+
-        | glean     | the version of the implementation, a string |
-        +-----------+---------------------------------------------+
-        | world     | the name of the world                       |
-        +-----------+---------------------------------------------+
-        | closed    | true if the world is declared closed        |
-        +-----------+---------------------------------------------+
-        | bytes     | the size of the state in bytes, as an       |
-        |           | expression in a string                      |
-        +-----------+---------------------------------------------+
-        | registers | an array with, for each register, its name, |
-        |           | its type, the least number it holds (from), |
-        |           | the size of its circle (numbers), and how   |
-        |           | many places it has in each direction (laid) |
-        +-----------+---------------------------------------------+
-        | lent      | the names of the lent registers             |
-        +-----------+---------------------------------------------+
-        | fns       | the names of the fns                        |
-        +-----------+---------------------------------------------+
-        | laws      | an array with, for each law, its name, what |
-        |           | it is given, the number of its rungs, and   |
-        |           | the names it asks of the world              |
-        +-----------+---------------------------------------------+
-        | foreign   | everything the world takes that the         |
-        |           | implementation did not print                |
-        +-----------+---------------------------------------------+
+      +===========+================================================+
+      | Member    | Value                                          |
+      +===========+================================================+
+      | glean     | the version of the implementation, a string    |
+      +-----------+------------------------------------------------+
+      | world     | the name of the world                          |
+      +-----------+------------------------------------------------+
+      | closed    | true if the world is declared closed           |
+      +-----------+------------------------------------------------+
+      | bytes     | the size of the state in bytes, as an          |
+      |           | expression in a string                         |
+      +-----------+------------------------------------------------+
+      | registers | an array with, for each register, its name,    |
+      |           | its type, the least number it holds (from),    |
+      |           | the size of its circle (numbers), and how many |
+      |           | places it has in each direction (laid)         |
+      +-----------+------------------------------------------------+
+      | lent      | the names of the lent registers                |
+      +-----------+------------------------------------------------+
+      | fns       | the names of the fns                           |
+      +-----------+------------------------------------------------+
+      | laws      | an array with, for each law, its name, what it |
+      |           | is given (given), the number of its rungs, the |
+      |           | number of its borrowings (borrows), how many   |
+      |           | of them are strung out and back (strung), and  |
+      |           | the names it asks of the world (asks)          |
+      +-----------+------------------------------------------------+
+      | foreign   | everything the world takes that the            |
+      |           | implementation did not print                   |
+      +-----------+------------------------------------------------+
 
-                                  Table 2
+                                 Table 2
 
    For a closed world the member foreign MUST be the empty array.  A
    verifier that holds a seal with closed true and foreign empty knows
@@ -663,8 +665,6 @@ Internet-Draft           The glean Law Language            December 2026
    1.  What two registers trade is counted in ones and fits the circle
        of the register that receives it.
 
-   2.  A stamp is struck by a value of the clock that it can hold and
-       does not hold yet.
 
 
 
@@ -674,18 +674,22 @@ lmtlssss                  Expires 27 June 2027                 [Page 12]
 Internet-Draft           The glean Law Language            December 2026
 
 
-   3.  What was borrowed is zero when it is given back.
+   2.  A stamp is struck by a value of the clock that it can hold and
+       does not hold yet.
+
+   3.  What was borrowed is zero when it is given back, where the
+       borrowing is not decided to be strung.
 
    4.  A look sees afterwards what it saw before.
 
    The checked build MUST report how many numbers were examined and how
-   many were wrong. glean 0.7.0 selects it with the C macro GLEAN_TRUE
+   many were wrong. glean 0.8.0 selects it with the C macro GLEAN_TRUE
    and reports "N numbers were asked for and M of them were wrong".  A
    conforming run reports M equal to zero.
 
 11.  Printed Form
 
-   glean 0.7.0 prints C.  For a world W it prints a type W whose every
+   glean 0.8.0 prints C.  For a world W it prints a type W whose every
    byte belongs to a register.  For a law NAME it prints two functions,
    NAME and NAME_back, that take a pointer to a W followed by what the
    law is given.  An implementation that prints another language MUST
@@ -700,14 +704,10 @@ Internet-Draft           The glean Law Language            December 2026
    derives the way back as in Section 6, refuses as in Section 7, gives
    the seal of Section 9 and provides the checked build of Section 10.
    The refused laws and worlds of this section are the reference
-   implementation's own tests [glean]. glean 0.7.0 was given every
+   implementation's own tests [glean]. glean 0.8.0 was given every
    vector of this section, and the runs are kept with [REVERTERE].
 
 12.1.  A Law and Its Way Back
-
-
-
-
 
 
 
@@ -756,7 +756,10 @@ Internet-Draft           The glean Law Language            December 2026
    each of the two laws MUST leave 4, 29 and 1, and the way back of each
    MUST leave 4, 29 and 67.  The borrowing in the second law is strung.
    In the checked build the run MUST report no wrong number, and the
-   seal MUST have closed true and foreign empty.
+   seal MUST have closed true and foreign empty.  An implementation that
+   decides strung borrowings asks no number of this run, and its seal
+   gives the second law one borrowing, strung. glean 0.8.0 reports that
+   0 numbers were asked for.
 
 12.2.  Refused Laws
 
@@ -764,6 +767,24 @@ Internet-Draft           The glean Law Language            December 2026
    it.  In the open world small, the registers x and v hold 32-bit
    signed numbers, n holds one, d holds the numbers 0 ..< 100, met is a
    stamp, and the look pulls is handed x and makes the table pull.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+lmtlssss                  Expires 27 June 2027                 [Page 14]
+
+Internet-Draft           The glean Law Language            December 2026
+
 
    v[0] += v[0] * 3                                  -- rule 1
    each i < 63 { v[i] += v[i + 1] }                  -- rule 1
@@ -776,15 +797,6 @@ Internet-Draft           The glean Law Language            December 2026
    once met[0] when 1 { met[1] += 1 }                -- rule 6
    with pulls() { each i < 64 {
      v[i] += pull(i)  x[i] += v[i] } }               -- rule 7
-
-
-
-
-
-lmtlssss                  Expires 27 June 2027                 [Page 14]
-
-Internet-Draft           The glean Law Language            December 2026
-
 
    In the closed world shut, the register a holds 32-bit signed numbers
    and t is lent.
@@ -799,6 +811,36 @@ Internet-Draft           The glean Law Language            December 2026
 
    Each world of this section MUST be refused, under the rule named
    beside it.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+lmtlssss                  Expires 27 June 2027                 [Page 15]
+
+Internet-Draft           The glean Law Language            December 2026
+
 
    world loose closed where                          -- rule 9
      registers
@@ -828,20 +870,6 @@ Internet-Draft           The glean Law Language            December 2026
        a[i < 4] : i32
        t[k < 8] : i32 lent
 
-
-
-
-
-
-
-
-
-
-lmtlssss                  Expires 27 June 2027                 [Page 15]
-
-Internet-Draft           The glean Law Language            December 2026
-
-
 13.  Security Considerations
 
    A law is a bijection of the state it is given, so a law cannot
@@ -857,6 +885,18 @@ Internet-Draft           The glean Law Language            December 2026
    that relies on a law for states it has not run in the checked build
    relies, for the borrowings that are not strung and for trades, stamps
    and looks, on an argument that the numbers will fit.
+
+
+
+
+
+
+
+
+lmtlssss                  Expires 27 June 2027                 [Page 16]
+
+Internet-Draft           The glean Law Language            December 2026
+
 
    A lent register is zero outside its borrowing, so a strung borrowing
    leaves no residue of the work it carried.  This concerns the contents
@@ -891,13 +931,6 @@ Internet-Draft           The glean Law Language            December 2026
               DOI 10.17487/RFC2119, March 1997,
               <https://www.rfc-editor.org/rfc/rfc2119>.
 
-
-
-lmtlssss                  Expires 27 June 2027                 [Page 16]
-
-Internet-Draft           The glean Law Language            December 2026
-
-
    [RFC5234]  Crocker, D., Ed. and P. Overell, "Augmented BNF for Syntax
               Specifications: ABNF", STD 68, RFC 5234,
               DOI 10.17487/RFC5234, January 2008,
@@ -914,6 +947,13 @@ Internet-Draft           The glean Law Language            December 2026
 
 15.2.  Informative References
 
+
+
+lmtlssss                  Expires 27 June 2027                 [Page 17]
+
+Internet-Draft           The glean Law Language            December 2026
+
+
    [BENNETT]  Bennett, C. H., "Logical Reversibility of Computation",
               IBM Journal of Research and Development 17, pp. 525-532,
               DOI 10.1147/rd.176.0525, 1973,
@@ -921,7 +961,7 @@ Internet-Draft           The glean Law Language            December 2026
 
    [glean]    colony.technology, "glean, a Lean 4.35.0 toolchain in
               softspace and the language its laws are written in",
-              Version 0.7.0, December 2026,
+              Version 0.8.0, December 2026,
               <https://git.colony.technology/glean>.
 
    [IEEE754]  IEEE, "IEEE Standard for Floating-Point Arithmetic",
@@ -942,54 +982,14 @@ Internet-Draft           The glean Law Language            December 2026
    [REVERTERE]
               lmtlssss, "revertere harmonia. Harmonic programming
               linguistics for reversible state computation", Version
-              1.0.1, 24 December 2026,
-              <https://doi.org/10.5281/zenodo.25609328>.
-
-
-
-
-
-lmtlssss                  Expires 27 June 2027                 [Page 17]
-
-Internet-Draft           The glean Law Language            December 2026
-
+              1.1.0, 24 December 2026,
+              <https://doi.org/10.5281/zenodo.25614284>.
 
 Appendix A.  The Theorems Relied On
 
    The theorems are those of [REVERTERE].  Each is checked in Lean
    4.35.0 with no library beyond its core, on the axioms propext and
    Quot.sound at most.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

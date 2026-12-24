@@ -812,6 +812,115 @@ theorem a_unit_is_left (d : Int) (h4 : d ∣ 4) (h29 : d ∣ 29) (h67 : d ∣ 67
 
 end one
 
+/-! the lyre: the figure counted by twelves, as an octave is counted in semitones. the word is a fourth and its turn a fifth,
+and together they are whole octaves. the turn is two mirrors: one across, which musicians call the retrograde, and one down,
+which they call the inversion -/
+section lyre
+
+/-- what a numeral says -/
+def digit : Glyph → Nat
+  | .g0 => 0 | .g1 => 1 | .g2 => 2 | .g3 => 3 | .g4 => 4 | .g5 => 5 | .g6 => 6 | .g7 => 7 | .g8 => 8 | .g9 => 9
+  | .t3 | .t4 | .t5 => 0
+
+/-- the numeral that says a number under ten -/
+def glyph : Nat → Glyph
+  | 0 => .g0 | 1 => .g1 | 2 => .g2 | 3 => .g3 | 4 => .g4 | 5 => .g5 | 6 => .g6 | 7 => .g7 | 8 => .g8 | _ => .g9
+
+/-- the number a word of numerals reads -/
+def number : List Glyph → Nat := List.foldl (fun n g => 10 * n + digit g) 0
+
+/-- a number under a thousand, written in numerals -/
+def written (n : Nat) : List Glyph :=
+  if n < 10 then [glyph n] else if n < 100 then [glyph (n / 10), glyph (n % 10)]
+  else [glyph (n / 100), glyph (n / 10 % 10), glyph (n % 10)]
+
+/-- the numerals of a word of two glyphs that turns into a word of two glyphs: those that turn into numerals, less the nought -/
+def turners : List Glyph := [.g1, .g2, .g6, .g7, .g8, .g9]
+
+/-- the whole of two glyphs: the number of their words, and the square of ten -/
+def whole : Nat := 100
+
+/-- theorem r11 (c), for the figure. the word and its turn come to 96, the nine and the six that meet at the turn, and 96 is its
+own turn. 96 lacks 4 of the whole and the turned word lacks 33 of it: what stands above, and what stands below. the whole is
+three of what stands below and a unit -/
+theorem the_whole :
+    number [.g2, .g9] + number (turn numerals [.g2, .g9]) = number (strung numerals [.g9]) ∧
+    written (number [.g2, .g9] + number (turn numerals [.g2, .g9])) = strung numerals [.g9] ∧
+    turn numerals (strung numerals [.g9]) = strung numerals [.g9] ∧
+    4 + number (strung numerals [.g9]) = whole ∧ 33 + number (turn numerals [.g2, .g9]) = whole ∧
+    whole = 33 + 33 + 1 + 33 := by decide
+
+/-- theorem r11 (c), above and below. whatever the word, what stands above and the word come to what stands below: above is what the word and its turn lack of
+the whole, and below is what the turn lacks of it -/
+theorem down_by_the_word (w v : Nat) (h : w + v ≤ whole) : (whole - (w + v)) + w = whole - v := by
+  unfold whole at *; omega
+
+/-- theorem r11 (d), only one. of the thirty-six words of two glyphs that turn into words of two glyphs, 29 and its turn are
+the only ones whose sum with the turn is its own turn -/
+theorem only_sum : ∀ x ∈ turners, ∀ y ∈ turners,
+    turn numerals (written (number [x, y] + number (turn numerals [x, y]))) = written (number [x, y] + number (turn numerals [x, y])) →
+    (x = .g2 ∧ y = .g9) ∨ (x = .g6 ∧ y = .g7) := by decide
+
+/-- 29 is the only one whose sum with its turn is the glyph at its turn followed by that glyph turned -/
+theorem only_meeting : ∀ x ∈ turners, ∀ y ∈ turners,
+    number [x, y] + number (turn numerals [x, y]) = number (strung numerals [y]) → x = .g2 ∧ y = .g9 := by decide
+
+/-- and 29 is the only one whose figure leaves a unit: the turned word less the word, less what stands below, less what stands
+above -/
+theorem only_unit : ∀ x ∈ turners, ∀ y ∈ turners, number [x, y] + number (turn numerals [x, y]) ≤ whole →
+    number (turn numerals [x, y]) = number [x, y] + (whole - number (turn numerals [x, y])) + (whole - (number [x, y] + number (turn numerals [x, y]))) + 1 →
+    x = .g2 ∧ y = .g9 := by decide
+
+/-! the twelve, and the two mirrors -/
+
+/-- the semitones of an octave -/
+def semitones : Nat := 12
+
+/-- the mirror across: the word read backwards -/
+def across {A : Type} (w : List A) : List A := w.reverse
+
+/-- the mirror down: every glyph turned where it stands -/
+def down {A : Type} (T : Turned A) (w : List A) : List A := w.map T.t
+
+/-- theorem r11 (b), the two mirrors. the turn is both mirrors, taken in either order, and each mirror is its own way back -/
+theorem two_mirrors {A : Type} (T : Turned A) (w : List A) :
+    turn T w = across (down T w) ∧ turn T w = down T (across w) ∧ across (across w) = w ∧ down T (down T w) = w := by
+  refine ⟨rfl, ?_, ?_, ?_⟩
+  · show (w.map T.t).reverse = (w.reverse).map T.t
+    rw [List.map_reverse]
+  · simp [across]
+  · show (w.map T.t).map T.t = w
+    rw [List.map_map, show (T.t ∘ T.t) = id from funext T.tt, List.map_id]
+
+/-- theorem r11 (a), harmonia. counted by twelves the word is two octaves and a fourth, and its turn five octaves and a fifth:
+together eight octaves, and a fourth and a fifth are an octave. above stands a major third and below two octaves and a major
+sixth, the third and the fourth together, and the whole is the eight octaves and that third. a fifth less a tone is a fourth,
+and a fourth less a major third is a semitone -/
+theorem harmonia :
+    number [.g2, .g9] = 2 * semitones + 5 ∧ number (turn numerals [.g2, .g9]) = 5 * semitones + 7 ∧ 5 + 7 = semitones ∧
+    number [.g2, .g9] + number (turn numerals [.g2, .g9]) = 8 * semitones ∧
+    4 + 5 = 9 ∧ 33 = 2 * semitones + 9 ∧ whole = 8 * semitones + 4 ∧
+    62 = 5 * semitones + 2 ∧ 7 - 2 = 5 ∧ 5 - 4 = 1 := by decide
+
+/-- theorem r11 (b), for the figure. across alone the word reads 92 and down alone 76, a minor sixth and a major third, and
+they come to fourteen octaves. the three forms that are not the word stand apart by the squares of four, three and five. three,
+four and five are the semitones of the minor third, the major third and the fourth, and they fill the octave -/
+theorem the_mirrors :
+    number (across [.g2, .g9]) = 92 ∧ number (down numerals [.g2, .g9]) = 76 ∧
+    92 = 7 * semitones + 8 ∧ 76 = 6 * semitones + 4 ∧ 8 + 4 = semitones ∧ 92 + 76 = 14 * semitones ∧
+    92 - 76 = 4 ^ 2 ∧ 76 - 67 = 3 ^ 2 ∧ 92 - 67 = 5 ^ 2 ∧ 3 ^ 2 + 4 ^ 2 = 5 ^ 2 ∧ 3 + 4 + 5 = semitones := by decide
+
+/-- theorem r11 (d): 29 is the only word of two glyphs that is a fourth with a fifth for its turn -/
+theorem only_fourth : ∀ x ∈ turners, ∀ y ∈ turners,
+    number [x, y] % semitones = 5 → number (turn numerals [x, y]) % semitones = 7 → x = .g2 ∧ y = .g9 := by decide
+
+/-- and the only one whose three other forms stand apart by those squares -/
+theorem only_squares : ∀ x ∈ turners, ∀ y ∈ turners,
+    number (across [x, y]) = number (down numerals [x, y]) + 4 ^ 2 →
+    number (down numerals [x, y]) = number (turn numerals [x, y]) + 3 ^ 2 → x = .g2 ∧ y = .g9 := by decide
+
+end lyre
+
 /-- one bit, laid by exclusive or -/
 def bit : Mix Bool := ⟨false, xor, fun a => by cases a <;> rfl, fun v a => by cases v <;> cases a <;> rfl⟩
 
@@ -887,3 +996,23 @@ open Revertere in
 #print axioms braid_computes
 open Revertere in
 #print axioms contract_kept
+open Revertere in
+#print axioms the_whole
+open Revertere in
+#print axioms down_by_the_word
+open Revertere in
+#print axioms only_sum
+open Revertere in
+#print axioms only_meeting
+open Revertere in
+#print axioms only_unit
+open Revertere in
+#print axioms two_mirrors
+open Revertere in
+#print axioms harmonia
+open Revertere in
+#print axioms the_mirrors
+open Revertere in
+#print axioms only_fourth
+open Revertere in
+#print axioms only_squares

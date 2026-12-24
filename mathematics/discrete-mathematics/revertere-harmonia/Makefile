@@ -8,7 +8,7 @@ lean:
 paper:
 	tectonic paper.tex
 figures:
-	cd figures && for f in meeting braid one 00-cover; do tectonic $$f.tex; done
+	cd figures && for f in meeting braid one lyre 00-cover; do tectonic $$f.tex; done
 draft:
 	cd ietf && xml2rfc --text --html draft-lmtlssss-glean-00.xml
 glean:

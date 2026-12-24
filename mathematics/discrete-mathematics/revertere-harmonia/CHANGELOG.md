@@ -1,3 +1,9 @@
+# Version 1.1.0 · 24 December 2026
+
+[Paper](paper.pdf) · [DOI 10.5281/zenodo.25614284](https://doi.org/10.5281/zenodo.25614284) · [Release](https://github.com/lmtlssss/math/releases/tag/revertere-harmonia-v1.1.0)
+
+The figure is heard as well as read. Counted by twelves the word is a fourth and its turn a fifth, eight octaves together, and the turn of the word is its inversion in the octave. Theorem R11, the lyre, says so, with the two mirrors of the turn and the proof that 29 is the only such word. Theorem R4 is now decided in the kernel of glean 0.8.0: a borrowing that is a braid, a reading and the braid's way back is known by its form, and its run is asked nothing. Measured again on the braids of frost, the 93 borrowings of the graphics device and the 16,740 of the engine are every one strung. The Internet-Draft and the verification follow that version.
+
 # Version 1.0.1 · 24 December 2026
 
 [Paper](paper.pdf) · [DOI 10.5281/zenodo.25609328](https://doi.org/10.5281/zenodo.25609328) · [Release](https://github.com/lmtlssss/math/releases/tag/revertere-harmonia-v1.0.1)

@@ -1,0 +1,12 @@
+glean 0.8.0, commit 924872820adf33d8a337e42d966546b22d14cf68, src/glean/step.lean
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'glean.returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'glean.back_back' depends on axioms: [propext]
+'glean.run_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'glean.handed_still' depends on axioms: [propext, Classical.choice, Quot.sound]
+'glean.rests_return' depends on axioms: [propext, Quot.sound]
+'glean.run_same' depends on axioms: [propext, Quot.sound]
+'glean.flat_back' depends on axioms: [propext]
+'glean.strung_nothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'glean.left_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'glean.returns_left' depends on axioms: [propext, Classical.choice, Quot.sound]

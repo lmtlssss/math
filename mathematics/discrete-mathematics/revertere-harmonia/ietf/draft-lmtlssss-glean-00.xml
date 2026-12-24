@@ -29,7 +29,7 @@ The softspace system model <xref target="I-D.lmtlssss-softspace"/> has four part
 glean is that writing. A glean source text declares a world, which is the state set S, and laws, which are interior maps. An implementation reads a law once, in the forward direction, decides from the form of its statements that it loses nothing, and derives the inverse from the same text. A law that could lose something is refused where it stands, with the reason. The decision does not evaluate any expression of the law. It inspects which registers each statement changes and which it reads.
       </t>
       <t>
-The properties this document relies on are proved in <xref target="REVERTERE"/>, where they are numbered R0 to R10 and checked in Lean 4 <xref target="LEAN4"/>. <xref target="theorems"/> lists them beside the sections that use them. The reference implementation is glean 0.7.0 <xref target="glean"/>, and each statement of this document about refusals, the seal and the checked build describes that implementation.
+The properties this document relies on are proved in <xref target="REVERTERE"/>, where they are numbered R0 to R10 and checked in Lean 4 <xref target="LEAN4"/>. <xref target="theorems"/> lists them beside the sections that use them. The reference implementation is glean 0.8.0 <xref target="glean"/>, and each statement of this document about refusals, the seal and the checked build describes that implementation.
       </t>
       <t>
 This document specifies the language. The carriage, sealing and nesting of the state a law acts on are specified in <xref target="I-D.lmtlssss-softspace"/>.
@@ -73,7 +73,7 @@ A date is one application of a law. A law that is applied again and again is sai
       <section anchor="embedding">
         <name>Embedding</name>
         <t>
-glean 0.7.0 is embedded in Lean 4.35.0. A source text is a Lean module that imports <tt>glean.speak</tt> and contains glean commands. This document specifies the commands <tt>world</tt>, <tt>law</tt> and <tt>part</tt>. A comment begins with two hyphens and runs to the end of the line. Names follow the rules for Lean identifiers. An implementation in another host MUST accept the grammar of <xref target="grammar"/> and MAY differ in comments and in the text that surrounds the commands.
+glean 0.8.0 is embedded in Lean 4.35.0. A source text is a Lean module that imports <tt>glean.speak</tt> and contains glean commands. This document specifies the commands <tt>world</tt>, <tt>law</tt> and <tt>part</tt>. A comment begins with two hyphens and runs to the end of the line. Names follow the rules for Lean identifiers. An implementation in another host MUST accept the grammar of <xref target="grammar"/> and MAY differ in comments and in the text that surrounds the commands.
         </t>
       </section>
       <section anchor="grammar">
@@ -137,7 +137,7 @@ The binary operators bind in the order in which the rule lists them, by line, th
 A register of type <tt>i8</tt> to <tt>u64</tt> holds the signed or unsigned whole numbers of that width. A register of type <tt>lo ..&lt; hi</tt> holds the whole numbers from lo up to and excluding hi. In both cases the numbers a register holds form a circle: a change that would pass one end arrives at the other. The count of numbers on the circle is called its size.
         </t>
         <t>
-An expression is evaluated in 64-bit signed whole numbers, with division and remainder as in C. An expression whose value would leave that range is outside this document; the words addl, subl, mull, shll and shrl of glean 0.7.0 go round at the ends in its place. glean 0.7.0 provides, as fns that an implementation prints with the law, words for numbers with thirty-two bits after the point and words for the single and double formats of <xref target="IEEE754"/>, each with one answer on every machine. These words are named in <xref target="glean"/> and are outside the grammar.
+An expression is evaluated in 64-bit signed whole numbers, with division and remainder as in C. An expression whose value would leave that range is outside this document; the words addl, subl, mull, shll and shrl of glean 0.8.0 go round at the ends in its place. glean 0.8.0 provides, as fns that an implementation prints with the law, words for numbers with thirty-two bits after the point and words for the single and double formats of <xref target="IEEE754"/>, each with one answer on every machine. These words are named in <xref target="glean"/> and are outside the grammar.
         </t>
       </section>
     </section>
@@ -279,16 +279,16 @@ Rules 1 to 7 are the conditions under which a statement is a lawful letter, or a
     <section anchor="strung">
       <name>Strung Borrowings</name>
       <t>
-A borrowing is strung when its statement has three parts in this order: a sequence B of statements; a sequence R of statements that write no register that B writes or reads; and the way back of B. B is the braid and R is the reading.
+A borrowing is strung when its statement, with every block and every part opened into its statements, has three parts in this order: a sequence B of statements; a sequence R of statements that write no register that B writes or reads and do not write the lent register; and the way back of B. B is the braid and R is the reading, and either may be empty. Here a statement reads the registers its expressions read, the registers read by the clock of a stamp it strikes, and the registers a look it calls is handed, with what their clocks read.
       </t>
       <t>
-For a strung borrowing, the lent places are zero when the statement ends, every register that R does not write holds what it held when the statement began, and the registers R writes hold what R put there. This is Theorem R4. It asks nothing of the numbers, and it holds for every state.
+For a strung borrowing, the lent places are zero when the statement ends, every register that R does not write holds what it held when the statement began, and the registers R writes hold what R put there. This is Theorem R4. It asks nothing of the numbers, and it holds for every state. The way back of a strung borrowing is strung, with the way back of R as its reading (Theorem R10).
       </t>
       <t>
 The usual way to write a strung borrowing is <tt>borrow t[n] { do P  R  undo P }</tt> with P a part.
       </t>
       <t>
-An implementation SHOULD decide for each borrowing whether it is strung. For a borrowing that is not strung, or that the implementation has not decided, the requirement of <xref target="borrowing"/> that the places be zero at the end is a question about the numbers, and the checked build (<xref target="checked"/>) MUST ask it. glean 0.7.0 asks it of every borrowing.
+An implementation SHOULD decide for each borrowing, and for its way back, whether it is strung. For a borrowing that is not strung, or that the implementation has not decided, the requirement of <xref target="borrowing"/> that the places be zero at the end is a question about the numbers, and the checked build (<xref target="checked"/>) MUST ask it. glean 0.8.0 decides every borrowing. Its kernel proves that the lent places of a strung borrowing are zero at the end on every state that fits the world, and that the questions left to the checked build are enough for every way back <xref target="glean"/>. Its checked build asks nothing of a strung borrowing.
       </t>
     </section>
     <section anchor="seal">
@@ -308,7 +308,7 @@ For every world an implementation MUST be able to give the seal, a JSON object w
           <tr><td><tt>registers</tt></td><td>an array with, for each register, its name, its type, the least number it holds (<tt>from</tt>), the size of its circle (<tt>numbers</tt>), and how many places it has in each direction (<tt>laid</tt>)</td></tr>
           <tr><td><tt>lent</tt></td><td>the names of the lent registers</td></tr>
           <tr><td><tt>fns</tt></td><td>the names of the fns</td></tr>
-          <tr><td><tt>laws</tt></td><td>an array with, for each law, its name, what it is given, the number of its rungs, and the names it asks of the world</td></tr>
+          <tr><td><tt>laws</tt></td><td>an array with, for each law, its name, what it is given (given), the number of its rungs, the number of its borrowings (borrows), how many of them are strung out and back (strung), and the names it asks of the world (asks)</td></tr>
           <tr><td><tt>foreign</tt></td><td>everything the world takes that the implementation did not print</td></tr>
         </tbody>
       </table>
@@ -329,26 +329,26 @@ What two registers trade is counted in ones and fits the circle of the register 
 A stamp is struck by a value of the clock that it can hold and does not hold yet.
         </li>
         <li>
-What was borrowed is zero when it is given back.
+What was borrowed is zero when it is given back, where the borrowing is not decided to be strung.
         </li>
         <li>
 A look sees afterwards what it saw before.
         </li>
       </ol>
       <t>
-The checked build MUST report how many numbers were examined and how many were wrong. glean 0.7.0 selects it with the C macro <tt>GLEAN_TRUE</tt> and reports "N numbers were asked for and M of them were wrong". A conforming run reports M equal to zero.
+The checked build MUST report how many numbers were examined and how many were wrong. glean 0.8.0 selects it with the C macro <tt>GLEAN_TRUE</tt> and reports "N numbers were asked for and M of them were wrong". A conforming run reports M equal to zero.
       </t>
     </section>
     <section anchor="printed">
       <name>Printed Form</name>
       <t>
-glean 0.7.0 prints C. For a world W it prints a type W whose every byte belongs to a register. For a law NAME it prints two functions, <tt>NAME</tt> and <tt>NAME_back</tt>, that take a pointer to a W followed by what the law is given. An implementation that prints another language MUST print the law and its way back from the one source text, and MUST lay the registers so that a state of the world is one contiguous object with no byte that is no register's.
+glean 0.8.0 prints C. For a world W it prints a type W whose every byte belongs to a register. For a law NAME it prints two functions, <tt>NAME</tt> and <tt>NAME_back</tt>, that take a pointer to a W followed by what the law is given. An implementation that prints another language MUST print the law and its way back from the one source text, and MUST lay the registers so that a state of the world is one contiguous object with no byte that is no register's.
       </t>
     </section>
     <section anchor="conformance">
       <name>Conformance</name>
       <t>
-An implementation conforms to this document if it accepts the grammar of <xref target="grammar"/>, gives each statement the meaning of <xref target="meaning"/>, derives the way back as in <xref target="wayback"/>, refuses as in <xref target="refusals"/>, gives the seal of <xref target="seal"/> and provides the checked build of <xref target="checked"/>. The refused laws and worlds of this section are the reference implementation's own tests <xref target="glean"/>. glean 0.7.0 was given every vector of this section, and the runs are kept with <xref target="REVERTERE"/>.
+An implementation conforms to this document if it accepts the grammar of <xref target="grammar"/>, gives each statement the meaning of <xref target="meaning"/>, derives the way back as in <xref target="wayback"/>, refuses as in <xref target="refusals"/>, gives the seal of <xref target="seal"/> and provides the checked build of <xref target="checked"/>. The refused laws and worlds of this section are the reference implementation's own tests <xref target="glean"/>. glean 0.8.0 was given every vector of this section, and the runs are kept with <xref target="REVERTERE"/>.
       </t>
       <section anchor="vector-one">
         <name>A Law and Its Way Back</name>
@@ -376,7 +376,7 @@ law figure_lent() of one {
 }
 ]]></sourcecode>
         <t>
-From the state in which place, word and turned hold 4, 29 and 67, each of the two laws MUST leave 4, 29 and 1, and the way back of each MUST leave 4, 29 and 67. The borrowing in the second law is strung. In the checked build the run MUST report no wrong number, and the seal MUST have <tt>closed</tt> true and <tt>foreign</tt> empty.
+From the state in which place, word and turned hold 4, 29 and 67, each of the two laws MUST leave 4, 29 and 1, and the way back of each MUST leave 4, 29 and 67. The borrowing in the second law is strung. In the checked build the run MUST report no wrong number, and the seal MUST have <tt>closed</tt> true and <tt>foreign</tt> empty. An implementation that decides strung borrowings asks no number of this run, and its seal gives the second law one borrowing, strung. glean 0.8.0 reports that 0 numbers were asked for.
         </t>
       </section>
       <section anchor="vector-refused">
@@ -523,13 +523,13 @@ This document has no IANA actions.
       </references>
       <references>
         <name>Informative References</name>
-        <reference anchor="REVERTERE" target="https://doi.org/10.5281/zenodo.25609328">
+        <reference anchor="REVERTERE" target="https://doi.org/10.5281/zenodo.25614284">
           <front>
             <title>revertere harmonia. Harmonic programming linguistics for reversible state computation</title>
             <author fullname="lmtlssss"/>
             <date year="2026" month="December" day="24"/>
           </front>
-          <refcontent>Version 1.0.1</refcontent>
+          <refcontent>Version 1.1.0</refcontent>
         </reference>
         <reference anchor="glean" target="https://git.colony.technology/glean">
           <front>
@@ -539,7 +539,7 @@ This document has no IANA actions.
             </author>
             <date year="2026" month="December"/>
           </front>
-          <refcontent>Version 0.7.0</refcontent>
+          <refcontent>Version 0.8.0</refcontent>
         </reference>
         <reference anchor="LEAN4" target="https://doi.org/10.1007/978-3-030-79876-5_37">
           <front>

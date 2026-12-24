@@ -1,0 +1,60 @@
+{
+ "glean": "0.8.0",
+ "commit": "924872820adf33d8a337e42d966546b22d14cf68",
+ "lean": "4.35.0",
+ "machine": "arm64",
+ "graphics device": {
+  "braids": 94,
+  "same answers under both": 94,
+  "glean 0.7.0": {
+   "laws": 94,
+   "refused": 0,
+   "closed": 94,
+   "asked": 1568448,
+   "wrong": 0,
+   "built": 94
+  },
+  "glean 0.8.0": {
+   "laws": 94,
+   "refused": 0,
+   "closed": 94,
+   "borrows": 93,
+   "strung": 93,
+   "asked": 0,
+   "wrong": 0,
+   "built": 94
+  }
+ },
+ "engine": {
+  "files": 479,
+  "read": 479,
+  "refused": 0,
+  "closed": 479,
+  "laws": 59674,
+  "borrows": 16740,
+  "strung": 16740
+ },
+ "example": {
+  "law": "examples/lent.lean",
+  "places": 4096,
+  "builds": 3,
+  "digest": "1e3570f8b0d17cf0",
+  "said": "4096 wires read strung and 4096 by a longer road, 1e3570f8b0d17cf0, returned",
+  "asked": 8192,
+  "wrong": 0,
+  "laws": [
+   {
+    "name": "reads",
+    "borrows": 1,
+    "strung": 1
+   },
+   {
+    "name": "asks",
+    "borrows": 1,
+    "strung": 0
+   }
+  ],
+  "closed": true,
+  "foreign": []
+ }
+}
