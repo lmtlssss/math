@@ -11,7 +11,9 @@
       "mathematics/discrete-mathematics/three-bit-cyclic-inversion/lean/LeanPapers.lean",
       "mathematics/discrete-mathematics/unifier/lean/Unifier.lean",
       "mathematics/discrete-mathematics/winding-and-mirrored/lean/Winding.lean",
-      "mathematics/discrete-mathematics/hyper-organization-via-bijective-abilitesophi/lean/Abilitesophi.lean"
+      "mathematics/discrete-mathematics/hyper-organization-via-bijective-abilitesophi/lean/Abilitesophi.lean",
+      "mathematics/discrete-mathematics/ternary-braiding-of-ordered-dimensions/lean/Distinguish.lean",
+      "mathematics/discrete-mathematics/ternary-braiding-of-ordered-dimensions/lean/Brunnian.lean"
     ],
     "required_theorems": [
       "capped_impl_violates_full_domain",

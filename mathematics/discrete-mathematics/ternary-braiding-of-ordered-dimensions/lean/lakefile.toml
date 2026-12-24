@@ -1,0 +1,13 @@
+name = "ternary"
+version = "1.0.0"
+defaultTargets = ["Ternary"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "Ternary"
+leanOptions = { warningAsError = true }
+roots = ["Walk","Walsh","Phase","RingWalk","Flux","Energy","Rigidity","Coin","Coherent","Trace","Bridge","UnitWalk","Dispersion","RingLoss","Density","Packet","Labels","Distinguish","PairGate","Brunnian","Reversal","Decoder","PairLocal"]

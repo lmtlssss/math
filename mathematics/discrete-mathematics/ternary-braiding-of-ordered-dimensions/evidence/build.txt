@@ -1,0 +1,5 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Compiler recursion companions of safe definitions: Thread.evolve._unsafe_rec, Thread.packetRun._unsafe_rec
+23 modules, 705 distinct compiled declarations, 415 public names, 290 internal or private.
+Verified 415 reports. Axioms used: Classical.choice, Quot.sound, propext.
+CLEAN AUDIT PASS

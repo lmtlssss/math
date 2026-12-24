@@ -1,0 +1,129 @@
+{
+  "schema": "mathematics.figure.evidence.v1",
+  "figure": "ternary braiding of ordered dimensions / a complete reading",
+  "author": "🜘lmtlssss🜐",
+  "generator": "visual/build_scene.py",
+  "exact_data": [
+    {
+      "ports": [
+        0,
+        0,
+        0
+      ],
+      "stages": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "answer": 0
+    },
+    {
+      "ports": [
+        0,
+        0,
+        1
+      ],
+      "stages": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "answer": 1
+    },
+    {
+      "ports": [
+        0,
+        1,
+        0
+      ],
+      "stages": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "answer": 1
+    },
+    {
+      "ports": [
+        0,
+        1,
+        1
+      ],
+      "stages": [
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "answer": 0
+    },
+    {
+      "ports": [
+        1,
+        0,
+        0
+      ],
+      "stages": [
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "answer": 1
+    },
+    {
+      "ports": [
+        1,
+        0,
+        1
+      ],
+      "stages": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "answer": 0
+    },
+    {
+      "ports": [
+        1,
+        1,
+        0
+      ],
+      "stages": [
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "answer": 0
+    },
+    {
+      "ports": [
+        1,
+        1,
+        1
+      ],
+      "stages": [
+        1,
+        0,
+        1,
+        0,
+        1
+      ],
+      "answer": 1
+    }
+  ],
+  "exact_data_sha256": "dceb4256b6d6d6c361c3346fb086a619fd97a23c3ad279f670eabf01f410cd55"
+}

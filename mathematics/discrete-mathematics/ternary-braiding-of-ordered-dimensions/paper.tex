@@ -1,0 +1,300 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,textwidth=155mm,textheight=218mm,centering,footskip=15mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}
+\setmonofont{lmmono10-regular.otf}[Scale=MatchLowercase]
+\newfontfamily\authorsymbol{Noto Sans Symbols}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,array}
+\usepackage{microtype,graphicx}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.9em}{}
+\titlespacing*{\section}{0pt}{6ex plus 1ex minus .4ex}{2.6ex plus .3ex}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.8em}{}
+\titlespacing*{\subsection}{0pt}{4ex plus .8ex minus .3ex}{1.6ex plus .2ex}
+\pagestyle{plain}
+\linespread{1.12}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+
+
+
+\hypersetup{pdftitle={ternary braiding of ordered dimensions},pdfsubject={lean proven solution to distinguishing classically indistinguishable quantum states},
+ pdfauthor={🜘lmtlssss🜐},pdfkeywords={quantum walks, parity, GHZ, partial trace, Brunnian states, Lean 4}}
+\title{\LARGE ternary braiding of ordered dimensions\\[7pt]\normalsize lean proven solution to distinguishing classically indistinguishable quantum states}
+\author{{\authorsymbol 🜘}\,lmtlssss\,{\authorsymbol 🜐}}
+\date{23 December 2026\\[3pt]\small Version 1.0.0\quad\textperiodcentered\quad \href{https://doi.org/10.5281/zenodo.25585728}{10.5281/zenodo.25585728}}
+\begin{document}
+\maketitle\thispagestyle{plain}
+
+
+
+\begin{abstract}
+
+Give me any one of the threads. I can tell you which way I braided the entire thing from that one thread, give it back to you and you can hand me any other one and ask me again. If you had cut the very same thread out and given me all the rest of them I couldn’t have told you. I give the two preparations, the operation that puts the answer on a thread of your choice and the inverse that returns the preparation intact. I then use the same operation to bind an arbitrary number of walkers with a two-body interaction. Leave any two or more of them, short of the whole group. Given enough room, the probability of finding all the remaining walkers within any fixed distance of one another goes to zero. I prove both results in Lean.
+
+\end{abstract}
+
+\section{The thread}
+
+\begin{quote}\itshape No one can cut through a three-ply cloth!
+
+\smallskip\upshape\hfill Gilgameš and Huwawa, version A, lines 107–116 \hyperlink{r1}{[1]}\end{quote}
+
+Think of this. Two threads. Try to put them into a braid.
+
+I can hold one end and you can hold the other. We can put equal tension on both ends and if I’m looking at the middle of the thing I can get a fairly good idea of the job we’ve done braiding it. Now take our hands out of the experiment. How much of what I was looking at was you and I standing there holding it?
+
+The whole is as fragile as any of its parts.
+
+Now add a third thread.
+
+You can now reverse the tension. Unravel it or rebraid it at any point, without a knot. If I close the loop, where exactly along the circumference did I leave the end I was holding on to?
+
+\newpage
+
+I was explaining this to a friend. Count the people in the experiment and then count the threads. Have a look at the passage above. Gilgameš is speaking to Enkidu. There are two of them. In the Standard Babylonian account it’s Enkidu encouraging Gilgameš and the image is a three-ply cord, \emph{ašlu šušlušu} \hyperlink{r2}{[2]}. In Qohelet, one man falls and the other picks him up. Two lie down together and keep warm. Two stand up to an assailant. By the end of the same verse the cord has three strands \hyperlink{r3}{[3]}.
+
+Who’s the third fellow?
+
+Plato gives a precise answer to a different question. In the \emph{Timaeus} he puts a third term between two others and then tells you what he expects of it. The first is to the middle as the middle is to the last. Turn it around and read it backwards. A little further on, when he gives the thing depth, he requires two means \hyperlink{r4}{[4]}. The number of terms depends on the work the bond has to do.
+
+Where did I put the relation? I can specify the experiment down to the last operation without having to specify what the thread is made of.
+
+\section{Hand me any one of them}
+
+In \emph{hyper-organization via bijective abilitesophi} I set one wire and tossed a fair coin for each of the others \hyperlink{r5}{[5]}. I could let you read any number of the wires short of the whole arrangement and you’d have independent fair coins. Consider the same two tetrahedra in that paper. Pick a vertex on either one and lower it to the floor. You get the same four points on the floor. This time I’d like to be able to put the height back.
+
+Take three ordered places \(r,s,z\). I’ll leave the first two alone and use each of them once on the third.
+
+\[
+(r,s,z)\ \longmapsto\ (r,s,z\oplus r)\ \longmapsto\ (r,s,z\oplus r\oplus s).
+\]
+
+On one tetrahedron the third place now reads zero at every vertex. On the other it reads one at every vertex. Ask me for the height of the original point. I take the same two steps backwards and I’ve got it. You can have your answer and I can have my point.
+
+On the plate I drew each of the four possibilities for the first two places at a different radius. Follow any one of the curves through a half turn. At the double collars every curve on one side has come to the same height. Every curve on the other side has come to the opposite height. Follow them the rest of the way around.
+
+\begin{center}\includegraphics[width=\linewidth]{figures/00-cover-4k.png}\end{center}
+
+You could just as easily have handed me the first place. You could have left the answer distributed over the three of them for as long as you liked.
+
+\section{What the observer can distinguish}
+
+Let \(R\) and \(L\) denote the two directions. On a finite set of \(n\) labels I prepare one of two states, with \(b\) equal to zero or one.
+
+\[
+g_b=\frac{|R^n\rangle+(-1)^b|L^n\rangle}{\sqrt 2}.
+\]
+
+The classical record here is the list of directions. I give you all of it, with the labels in order. Both preparations give the same law on that record. Any subsequent rule for handling the record has the same input law. I can go considerably further. Pick any proper subset \(S\) of the labels. I’ll give you the quantum state on \(S\). For either sign you receive
+
+\[
+\rho_S=\tfrac12\left(|R^S\rangle\langle R^S|+|L^S\rangle\langle L^S|\right).
+\]
+
+In each cross term there is at least one discarded label on which the inner product is \(\langle L|R\rangle=0\). Walck and Lyons \hyperlink{r6}{[6]} characterize this ambiguity for the Greenberger–Horne–Zeilinger states. I want the answer and I want the state back.
+
+\textbf{Theorem 1.} For every \(n\geq2\) the two preparations agree on the complete classical record and on every proper reduced density matrix. Any chosen wire can carry their distinguishing bit with probability one. After the reading, the inverse restores the original vector exactly.
+
+Use \(L=0,\ R=1\). The normalized Walsh transformation \(H\) has entries \(2^{-n/2}(-1)^{w\cdot c}\). If \(w\) has weight \(j\), then
+
+\[
+(Hg_b)(w)=2^{-(n+1)/2}\big((-1)^j+(-1)^b\big).
+\]
+
+The two supports are disjoint. XOR every other place into place \(i\). Call that permutation \(P_i\). It is its own inverse. Write \(B_i=P_iH\) for the operation on amplitudes and \(Q_{i,a}\) for selection of answer \(a\) at \(i\). The entire statement about returning the thread is the vector identity
+
+\[
+B_i^{-1}Q_{i,a}B_i g_b=\begin{cases}g_b & a=b,\\0 & a\ne b.\end{cases}
+\]
+
+Indeed every word of nonzero amplitude now has \(b\) at \(i\). Selection keeps all of those amplitudes or none of them. The inverse undoes the XORs and then the Walsh transformation. This proves the assertion, including its normalization.
+
+If you’re prepared to use up the state you can measure every label in the Walsh basis and add up the answers modulo two. Local discrimination of orthogonal states has a much more general treatment in \hyperlink{r7}{[7]}. What I want to do next requires me to keep the state.
+
+\section{Tension}
+
+Suppose I gave a pair of walkers the job of determining how many other walkers turned up at the same place. I could count them and give the pair the answer. I’d like to see how far I can get by giving the pair the same instruction every time they meet.
+
+Fix the intended order \(n\geq3\). For either \(q=1\) or \(q=2\), put the following phase on the Walsh labels \(r,s\) of a pair.
+
+\[
+G_{n,q}(r,s)=\exp\!\left(iq\pi\left(\frac{rs}{2}-\frac{r+s}{4(n-1)}\right)\right).
+\]
+
+The direction gate is \(H_4\,\mathrm{diag}(G_{n,q})H_4\), where the subscript gives the dimension. Apply it once to each unordered pair at the same site. All the phases are diagonal in one common basis, even for pairs with a label in common. Their order is immaterial. A lone walker keeps its direction. Now shift every \(R\) one site right and every \(L\) one site left.
+
+The denominator is where I put the tension. Each walker has \(n-1\) other walkers to meet. Each meeting supplies one share. After a loss I leave the denominator exactly where it was.
+
+I use the commuting phase operation from \emph{pulsar} \hyperlink{r8}{[8]}. Let the other three binary places in the 32-mode block range freely. Repeating the four phases on their eight labels gives
+
+\[
+H_{32}\,\mathrm{diag}_{r,s,z}(G_{n,q}(r,s))H_{32}
+=\big(H_4\,\mathrm{diag}(G_{n,q})H_4\big)\otimes I_8 .
+\]
+
+The two Walsh transformations on the last three places cancel. Negate the phases and you have the inverse. The proof checks the pair operation on every spectator configuration, the product over all contacts and the unitary walk on square-summable amplitudes.
+
+\section{How many turned up?}
+
+Let \(m\) walkers occupy one site. Let \(j\) of their Walsh labels be one. There are \(\binom j2\) pairs of ones and \(m-1\) occurrences of each label in the list of pairs. The product at that site has argument
+
+\[
+\Phi_m(j)=q\pi\left(\frac12\binom j2-\frac{(m-1)j}{4(n-1)}\right).
+\]
+
+The useful comparison skips a place.
+
+\[
+\Phi_m(j+2)-\Phi_m(j)=q\pi\left(j+\frac{n-m}{2(n-1)}\right).
+\]
+
+Write \(A_m\) for the span of the two aligned directions. In the Walsh basis, an aligned vector has one constant amplitude on the even words and another on the odd words. Each nonzero part must have the same multiplier throughout its parity class if the result is to be aligned.
+
+At \(m=n\) and \(q=1\) the even multiplier is one. Compare weights one and three and the odd part fails. At \(q=2\) both parts return. Their multipliers are \(1\) and \(-i\). With \(X\) the exchange of the two directions, the entire contact operation is
+
+\[
+C_n=e^{-i\pi/4}\exp\!\left(\frac{i\pi}{4}X^{\otimes n}\right)
+=B_i^{-1}\,\mathrm{diag}_i(1,-i)\,B_i.
+\]
+
+I can use the very same wire I asked you to hand me a moment ago. Instead of reading it I put a quarter turn on one answer and give it back.
+
+For \(2\leq m<n\) the extra quantity \(q(n-m)/(2(n-1))\) lies strictly between zero and one. Weights zero and two disagree. So do weights one and three whenever both occur. Thus at \(3\leq m<n\) only the zero vector can be aligned both before and after the collision. At \(m=2\) the odd class has only weight one. The whole exception is the line through \((|RR\rangle-|LL\rangle)/\sqrt2\). With the other walkers present, the two directions of this pair have opposite amplitudes for each fixed configuration of the others. The statement holds separately on entry and on exit.
+
+\section{Removing a thread}
+
+Markiewicz, Karczewski and Kurzyński ask in the last paragraph of §6 of \emph{Borromean states in discrete-time quantum walks} whether a change to their pair interaction can give arbitrary Brunnian states \hyperlink{r9}{[9]}. I keep their contact rule and their shift. The change is the phase in §4.
+
+\textbf{Theorem 2.} For every \(n\geq3\) the choice \(q=1\) gives a normalized eigenstate of eigenvalue one on a ring of any positive size \(d\),
+
+\[
+|B_{n,d}\rangle=\frac1{\sqrt d}\sum_{x\in\mathbb Z/d\mathbb Z}|x^n\rangle\otimes g_0 .
+\]
+
+Keep any \(k\) of the labels, \(2\leq k<n\), and trace out the others. Evolve the survivors with the same pair gate. For every fixed finite distance \(D\geq0\),
+
+\[
+\lim_{t\to\infty}\lim_{d\to\infty}
+\Pr\{\max_{i,j}\mathrm{dist}_d(X_i(t),X_j(t))\leq D\}=0 .
+\]
+
+For \(q=2\), every normalized square-summable packet on coincident sites and aligned directions stays coincident on the infinite line. The same loss conclusion holds there with the time limit alone.
+
+At full contact the first coin fixes \(g_0\). Translating a uniform sum around the ring in either direction leaves it unchanged. The second coin preserves the aligned plane at each occupied site. Shifting either aligned direction carries the entire group with it. These statements iterate.
+
+Take a single label out of the ring state. It carried both the site and the direction. Two distinct terms disagree on at least one of those coordinates of that label. The partial trace therefore gives, for any proper surviving set,
+
+\[
+\rho_{k,d}=\frac1{2d}\sum_{x,c}|x^k,c^k\rangle\langle x^k,c^k|.
+\]
+
+For a packet with amplitudes \(u(x,c)\) the weights are \(|u(x,c)|^2\). In either case it suffices to evolve one aligned direction from one site and then average the two answers with their respective weights. Translation of the starting site leaves the diameter unchanged. At time \(t\) the line and ring answers agree exactly for \(d>4t+2\). All paths lie between \(-t\) and \(t\) relative to the starting site and every possible difference is shorter than half that circumference.
+
+There’s a fairly expensive mistake you can make here. Four walkers can leave as two pairs, turn around and come back. If I ask at the end of each step whether they’re still together and throw out every other answer, I’ve thrown out the return trip. The rest of the proof lets them come back as often as they like.
+
+\section{Take the whole street with you}
+
+Start the survivors at zero. Write each physical position as \(2x_i-t\). A left step leaves \(x_i\) alone and a right step adds one. Equality of positions is unchanged. Let \(f_t(x,c)\) be the incoming amplitude and \(g_t(x,c)\) the outgoing amplitude before the shift. Write \(v(c)_i=1\) for a right mover and zero otherwise. Then
+
+\[
+g_t(x,\cdot)=C_x f_t(x,\cdot),\qquad f_{t+1}(x+v(c),c)=g_t(x,c).
+\]
+
+Fix a relative arrangement \(x\) and a coin word \(c\). Its total probability, wherever along the street you find it, is
+
+\[
+M_t(x,c)=\sum_{a\in\mathbb Z}|f_t(x+a\mathbf1,c)|^2 .
+\]
+
+Here’s the difficulty. Every house on the street could empty out and I could still have everybody on the street. I want to read that entire sum at one house.
+
+Choose any finite list of complex weights \(h(a)\) with \(\sum_a|h(a)|^2\leq1\). Apply it to every translate of the walk.
+
+\[
+(W_h f_t)(y,e)=\sum_a h(a)f_t(y+a\mathbf1,e).
+\]
+
+The operation commutes with the collision and the shift. At time zero the different translates of the starting contact are orthogonal. Consequently the whole new walk has squared norm at most one at every time. At a particular coordinate Cauchy–Schwarz gives \(|(W_h f_t)(y,e)|^2\leq M_t(y,e)\), with the same bound for outgoing amplitudes using their own mass.
+
+Now take \(h(a)=\overline{f_t(x+a\mathbf1,c)}\). The list is finite by finite propagation. Its squared norm is at most one and
+
+\[
+(W_h f_t)(x,c)=M_t(x,c).
+\]
+
+I get the probability itself as an amplitude. I’m free to choose a different list at every observation time. I keep that list fixed as I follow the walk forwards and backwards from that time.
+
+\section{The first walker}
+
+A lone leftmost walker pointing right is impossible. Go back one step. Any companion at its previous site would have arrived beside it or to its left. It was alone then too, and a lone coin is unchanged. Continue back to the initial contact. The same argument excludes a lone rightmost walker pointing left.
+
+Fix two distinct labels \(i,j\). Consider the event that \(i\) is alone on the left, points left, and \(x_j-x_i\geq B\). The coin preserves its total probability. The walker at \(i\) keeps its direction and the coin on the others preserves their norm. The shift can only increase this probability. The increments of a bounded increasing sequence tend to zero.
+
+Suppose \(i\) is alone on the left and points left while \(j\) points right. Put the threshold just past their present gap. All translates of this outgoing configuration enter the event together at the next step. Their mass is bounded by one increment. For the incoming configuration put the threshold at its present gap. Its predecessor had a smaller gap. Again the whole translated mass is bounded by one increment.
+
+It follows that in any pointwise limit of the weighted walks at late times, a lone left edge permits only the all-left word on entry and exit. If the rightmost walker is alone that word is impossible too. Otherwise apply §5 at the rightmost group. A group of three or more has zero amplitude. A pair would require the opposite branch as well. That branch has a right mover and has already vanished.
+
+\section{A return at the same instant}
+
+Suppose some \(M_t(x,c)\) stays above a positive number along a sequence of times tending to infinity. At each of those times use the weights in §7. Each amplitude belongs to the closed unit disk. There are countably many coordinates and integer time offsets. Compactness of their product gives a subsequence converging at all of them at once.
+
+Call the limits \(z_s\) on entry and \(w_s\) on exit, for \(s\in\mathbb Z\). Every fixed offset eventually lies within the walk. The collision is a finite continuous linear map at a given position and the shift is a permutation. Both equations in §7 pass to the limit. Each finite sum of squared moduli is at most one, so the limits are square-summable. The chosen coordinate at offset zero is nonzero.
+
+Take the smallest occupancy \(m\) of the leftmost site anywhere in this limiting orbit at a nonzero position tuple. The coin is invertible there. Entry and exit have the same nonzero position tuples. By §8, \(m\geq2\).
+
+A mixed incoming word at this edge would have brought its right movers from the preceding site on the left. They were the entire leftmost group there, of smaller size. A mixed outgoing word would leave just its left movers behind, also a smaller group. Both amplitudes vanish. By §5 we are left with a pair.
+
+Fix the labels of the pair, the time, the positions and every coin of the rest. Choose a nonzero outgoing left branch at a site \(a\). Its amplitude is \(A\). Shift once. The pair is still alone at the left edge, since in these coordinates its site has stayed put. The incoming right branch at the new tuple has amplitude \(-A\).
+
+Follow that right branch backwards through the shift. The other walkers go back to their old positions. The pair goes back to \(a-1\). We’re at the very same time we started from. Change the outgoing right branch to the outgoing left branch there. Its amplitude is \(A\) again.
+
+\[
+w_s(a,a,\ldots\,;LL,\ldots)=w_s(a-1,a-1,\ldots\,;LL,\ldots).
+\]
+
+I can do this as many times as I please without advancing the clock. The positions are distinct and the amplitude is unchanged. Square summability forces \(A=0\). This works just as well when the pair is all that’s left.
+
+Consequently \(M_t(x,c)\) tends to zero for each relative arrangement. Set one position to zero. For bounded diameter there are only finitely many remaining arrangements and coin words. Their sum tends to zero. The exact ring comparison and the packet weights in §6 finish the proof.
+
+\subsection*{The Lean record}
+
+Theorem 1 is proved in \emph{Distinguish.lean} and \emph{Reversal.lean}. Theorem 2 is proved in \emph{Brunnian.lean}. The statements take the actual set of surviving labels as an argument. The interaction depends on the intended order \(n\). It stays fixed when the chosen labels are removed. I’ve included the 23 source modules, the 415 public axiom reports and the procedure that checks all 705 compiled declarations with Lean 4.35.0.
+
+\section{Where I left the end}
+
+I can hand you one wire after I’ve brought the relation to it. I can hand you the same wire before I’ve done that. Physically I’ve handed you the same thing. In one case you know which of the two states I prepared with absolute certainty and in the other you’ve got a fair coin.
+
+Take the reading, run the operation backwards and give me back the wire. Now ask me where the answer is.
+
+I can hand you any one of them.
+
+\clearpage\section*{References}
+\begingroup\small\raggedright
+\begin{list}{}{\setlength{\labelwidth}{2.3em}\setlength{\leftmargin}{2.9em}\setlength{\itemsep}{8pt}\setlength{\parsep}{0pt}}
+
+\item[{\hypertarget{r1}{[1]}}] \href{https://etcsl.orinst.ox.ac.uk/edition2/etcslgloss.php?charencgcirc=&lookup=c1815.107&sn=ON}{\emph{Gilgameš and Huwawa}, version A, lines 107–116. Electronic Text Corpus of Sumerian Literature, University of Oxford, 1.8.1.5. Translation and Sumerian text.}
+
+\item[{\hypertarget{r2}{[2]}}] \href{https://www.ub.edu/ipoa/wp-content/uploads/2021/09/20072AuOrGeorge.pdf#page=13}{Andrew R. George. \emph{The Gilgameš epic at Ugarit}. Aula Orientalis 25 (2007), 237–254, especially p. 249. Standard Babylonian V 71–77 and the three-ply cord at V 76 in the numbering used there.}
+
+\item[{\hypertarget{r3}{[3]}}] \href{https://www.sefaria.org/Ecclesiastes.4.9-12?lang=bi}{\emph{Qohelet} (Ecclesiastes) 4:9–12. Hebrew text, Sefaria. The image in verse 12 concerns the strength of companionship.}
+
+\item[{\hypertarget{r4}{[4]}}] \href{https://beta.perseus.tufts.edu/urn:cts:greekLit:tlg0059.tlg031.perseus-eng2:31/}{Plato. \emph{Timaeus} 31b–32c. Greek text and translation by R. G. Bury. The account of proportion continues into the distinction between plane and solid.}
+
+\item[{\hypertarget{r5}{[5]}}] \href{https://doi.org/10.5281/zenodo.25540219}{lmtlssss. \emph{hyper-organization via bijective abilitesophi}. Version 1.2.0, 2026. DOI 10.5281/zenodo.25540219.}
+
+\item[{\hypertarget{r6}{[6]}}] \href{https://arxiv.org/abs/0707.4428}{Scott N. Walck and David W. Lyons. \emph{Only n-Qubit Greenberger-Horne-Zeilinger States are Undetermined by their Reduced Density Matrices}. Physical Review Letters 100, 050501 (2008).}
+
+\item[{\hypertarget{r7}{[7]}}] \href{https://arxiv.org/abs/quant-ph/0007098}{Jonathan Walgate, Anthony J. Short, Lucien Hardy and Vlatko Vedral. \emph{Local Distinguishability of Multipartite Orthogonal Quantum States}. Physical Review Letters 85, 4972–4975 (2000).}
+
+\item[{\hypertarget{r8}{[8]}}] \href{https://github.com/aquariuslab/pulsar/blob/main/docs/pulsar.md}{aquarius lab. \emph{pulsar}, §8. Commuting Walsh–Hadamard phases on 32 modes.}
+
+\item[{\hypertarget{r9}{[9]}}] \href{https://doi.org/10.22331/q-2021-08-16-523}{Marcin Markiewicz, Marcin Karczewski and Paweł Kurzyński. \emph{Borromean states in discrete-time quantum walks}. Quantum 5, 523 (2021). Sections 2, 3 and 6. DOI 10.22331/q-2021-08-16-523.}
+
+\end{list}\endgroup
+\vfill
+\noindent\small\sffamily\href{https://github.com/lmtlssss/math/tree/main/mathematics/discrete-mathematics/ternary-braiding-of-ordered-dimensions/lean}{Lean source}\quad /\quad\href{https://research.aquariuslab.org/ternary-braiding-of-ordered-dimensions/}{aquarius lab}\quad /\quad\href{https://zenodo.org/records/25585728}{Archive and plate}
+\end{document}

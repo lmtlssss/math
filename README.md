@@ -3,6 +3,16 @@
 mathematical papers and lean 4 proofs by **🜘lmtlssss🜐**.
 
 
+## [ternary braiding of ordered dimensions](mathematics/discrete-mathematics/ternary-braiding-of-ordered-dimensions/)
+
+lean proven solution to distinguishing classically indistinguishable quantum states
+
+23 December 2026 · Version 1.0.0 · [DOI 10.5281/zenodo.25585728](https://doi.org/10.5281/zenodo.25585728) · [aquarius♒︎lab](https://research.aquariuslab.org/ternary-braiding-of-ordered-dimensions/)
+
+Give me any one of the threads. I can tell you which way I braided the entire thing from that one thread, give it back to you and you can hand me any other one and ask me again. If you had cut the very same thread out and given me all the rest of them I couldn’t have told you. I give the two preparations, the operation that puts the answer on a thread of your choice and the inverse that returns the preparation intact. I then use the same operation to bind an arbitrary number of walkers with a two-body interaction. Leave any two or more of them, short of the whole group. Given enough room, the probability of finding all the remaining walkers within any fixed distance of one another goes to zero. I prove both results in Lean.
+
+[Theorem 1](mathematics/discrete-mathematics/ternary-braiding-of-ordered-dimensions/lean/Distinguish.lean) · [The inverse](mathematics/discrete-mathematics/ternary-braiding-of-ordered-dimensions/lean/Reversal.lean) · [Theorem 2](mathematics/discrete-mathematics/ternary-braiding-of-ordered-dimensions/lean/Brunnian.lean) · [4K plate](mathematics/discrete-mathematics/ternary-braiding-of-ordered-dimensions/figures/00-cover-4k.png)
+
 ## [hyper-organization via bijective abilitesophi](mathematics/discrete-mathematics/hyper-organization-via-bijective-abilitesophi/)
 
 22 December 2026 · Version 1.2.0 · [DOI 10.5281/zenodo.25540219](https://doi.org/10.5281/zenodo.25540219) · [aquarius♒︎lab](https://research.aquariuslab.org/hyper-organization-via-bijective-abilitesophi/)
