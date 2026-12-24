@@ -1,0 +1,37 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,textwidth=155mm,textheight=218mm,centering,footskip=15mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{lmsans10-regular.otf}
+\setmonofont{lmmono10-regular.otf}[Scale=MatchLowercase]
+\newfontfamily\authorsymbol{Noto Sans Symbols}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,longtable,array}
+\usepackage{microtype,graphicx}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.9em}{}
+\titlespacing*{\section}{0pt}{6ex plus 1ex minus .4ex}{2.6ex plus .3ex}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.8em}{}
+\titlespacing*{\subsection}{0pt}{4ex plus .8ex minus .3ex}{1.6ex plus .2ex}
+\pagestyle{plain}
+\linespread{1.12}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+
+
+
+\hypersetup{pdftitle={ternary braiding of ordered dimensions},pdfsubject={lean proven solution to distinguishing classically indistinguishable quantum states},
+ pdfauthor={🜘lmtlssss🜐},pdfkeywords={quantum walks, parity, GHZ, partial trace, Brunnian states, Lean 4}}
+\title{\LARGE ternary braiding of ordered dimensions\\[7pt]\normalsize lean proven solution to distinguishing classically indistinguishable quantum states}
+\author{{\authorsymbol 🜘}\,lmtlssss\,{\authorsymbol 🜐}}
+\date{24 December 2026\\[3pt]\small Version 1.1.0\quad\textperiodcentered\quad DOI_FIELD}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\prj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\maketitle\thispagestyle{plain}
+

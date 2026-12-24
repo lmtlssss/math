@@ -25,7 +25,13 @@
  pdfauthor={🜘lmtlssss🜐},pdfkeywords={quantum walks, parity, GHZ, partial trace, Brunnian states, Lean 4}}
 \title{\LARGE ternary braiding of ordered dimensions\\[7pt]\normalsize lean proven solution to distinguishing classically indistinguishable quantum states}
 \author{{\authorsymbol 🜘}\,lmtlssss\,{\authorsymbol 🜐}}
-\date{23 December 2026\\[3pt]\small Version 1.0.0\quad\textperiodcentered\quad \href{https://doi.org/10.5281/zenodo.25585728}{10.5281/zenodo.25585728}}
+\date{24 December 2026\\[3pt]\small Version 1.1.0\quad\textperiodcentered\quad \href{https://doi.org/10.5281/zenodo.25603513}{10.5281/zenodo.25603513}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\prj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\widowpenalty=10000
+\clubpenalty=10000
 \begin{document}
 \maketitle\thispagestyle{plain}
 
@@ -33,7 +39,7 @@
 
 \begin{abstract}
 
-Give me any one of the threads. I can tell you which way I braided the entire thing from that one thread, give it back to you and you can hand me any other one and ask me again. If you had cut the very same thread out and given me all the rest of them I couldn’t have told you. I give the two preparations, the operation that puts the answer on a thread of your choice and the inverse that returns the preparation intact. I then use the same operation to bind an arbitrary number of walkers with a two-body interaction. Leave any two or more of them, short of the whole group. Given enough room, the probability of finding all the remaining walkers within any fixed distance of one another goes to zero. I prove both results in Lean.
+Give me any one of the threads. I can tell you which way I braided the entire thing from that one thread, give it back to you and you can hand me any other one and ask me again. If you had cut the very same thread out and given me all the rest of them I couldn’t have told you. I give the two preparations, the operation that puts the answer on a thread of your choice and the inverse that returns the preparation intact. I then use the same operation to bind an arbitrary number of walkers with a two-body interaction. Leave any two or more of them, short of the whole group. Given enough room, the probability of finding all the remaining walkers within any fixed distance of one another goes to zero. Now let three threads run to infinity. I get the same answer and the same state back by reversing the phase at the first point of each thread and reversing the walk. I prove the agreement in Lean. Where the threads take hold of the graph determines how well I can find a marked vertex.
 
 \end{abstract}
 
@@ -260,10 +266,6 @@ I can do this as many times as I please without advancing the clock. The positio
 
 Consequently \(M_t(x,c)\) tends to zero for each relative arrangement. Set one position to zero. For bounded diameter there are only finitely many remaining arrangements and coin words. Their sum tends to zero. The exact ring comparison and the packet weights in §6 finish the proof.
 
-\subsection*{The Lean record}
-
-Theorem 1 is proved in \emph{Distinguish.lean} and \emph{Reversal.lean}. Theorem 2 is proved in \emph{Brunnian.lean}. The statements take the actual set of surviving labels as an argument. The interaction depends on the intended order \(n\). It stays fixed when the chosen labels are removed. I’ve included the 23 source modules, the 415 public axiom reports and the procedure that checks all 705 compiled declarations with Lean 4.35.0.
-
 \section{Where I left the end}
 
 I can hand you one wire after I’ve brought the relation to it. I can hand you the same wire before I’ve done that. Physically I’ve handed you the same thing. In one case you know which of the two states I prepared with absolute certainty and in the other you’ve got a fair coin.
@@ -271,6 +273,311 @@ I can hand you one wire after I’ve brought the relation to it. I can hand you 
 Take the reading, run the operation backwards and give me back the wire. Now ask me where the answer is.
 
 I can hand you any one of them.
+
+\section{Where the thread takes hold}
+
+How long a thread did I just hand you?
+
+Give it a first point. Let it go on forever. Put two more beside it and let them go on forever too. I’ll bring one of the two preparations from §3 to the first point of each thread. You can change the sign of the amplitude at those three points. How far down the threads will you have to follow the state to get it back?
+
+Xie and Tamon attach an infinite path to a graph and ask what becomes of a search on the graph. In §VI they ask about several paths and more general operators along them \hyperlink{r10}{[10]}. I want to use the place where a path takes hold of the graph to ask the question I asked you at the beginning of the paper.
+
+I’ll keep \(n\) for the number of wires. Give the complete graph \(N\geq2\) vertices. Mark any one of them \(w\). Write
+
+\[
+s=N^{-1/2}\sum_v\ket v,\qquad Jg=(s\otimes g,0),\qquad \psi_b=Jg_b.
+\]
+
+The zero is the initial amplitude on the paths. Each step from one site to the next has weight one in either direction. Put potential \(N-2\) on the first site \(a_j\) of each path and zero elsewhere on the paths. Call their direct sum \(D\). I use the Hamiltonian
+
+\[
+\begin{aligned}
+ A&=A(K_N)+N\prj w,&
+ V&=\sum_{j=1}^3\sum_v\ket{a_j}(\bra v\otimes\bra{g_0}),\\
+ H&=\begin{pmatrix}A\otimes I&V^\dagger\\V&D\end{pmatrix},&
+ U(t)&=\exp(-itH).
+\end{aligned}
+\]
+
+Take one vertex and one entrance. There’s an amplitude \(1/\sqrt2\) from the word with every wire pointing right. There’s an amplitude \(1/\sqrt2\) from the word with every wire pointing left. I’ve given the two words the same place to arrive. Add their amplitudes with the sign I gave them in §3. For one preparation the entrance is open. For the other the two contributions cancel at every vertex.
+
+If I gave the two words different entrances and read which entrance they used, you could tell me which word came in. What could you tell me about the sign?
+
+\subsection*{The same reading}
+
+Let \(F\) project onto the three first sites. Let \(P=(\prj s\otimes I)\oplus0\) select the uniform mode of the graph. Call the two answers \(Q_1=P\) and \(Q_0=I-P\). Walk out, reverse the phase on the first sites and walk back. I use the reflection from amplitude amplification \hyperlink{r11}{[11]} and conjugate it by the walk.
+
+\[
+ W(t)=U(t)^\dagger(I-2F)U(t).
+\]
+
+\textbf{Theorem 3.} For every \(N\geq2\) there is a single time \(0<t_*<\pi/(4\sqrt N)\) that works for every mark, every \(n\geq2\), every wire \(i\) and both signs. With \(W=W(t_*)\), the two experiments agree on the entire vector in each answer branch.
+
+\[
+\boxed{\displaystyle WQ_aWJg_b=J B_i^{-1}Q_{i,a}B_i g_b
+=\begin{cases}Jg_b & a=b,\\0 & a\ne b.\end{cases}}
+\]
+
+Keep the answer. Apply \(W\) once more. That last \(W\) is the one on the left in the equation. You’ve used the forward walk twice and its inverse twice. The test in the middle asks a single question. Did the state come back to the uniform mode? Leave everything else in that subspace alone.
+
+Put \(p(t)=\norm{FU(t)\psi_0}^2\). Only \(g_0\) couples to the paths. The part of the launch space available to that preparation is the line through \(\psi_0\). Taking the inner product with \(\psi_0\) gives
+
+\[
+ PW(t)\psi_0=(1-2p(t))\psi_0,\qquad W(t)\psi_1=\psi_1.
+\]
+
+I want exactly half the probability at the three first sites. The half I turn around then cancels the half I leave alone in the amplitude for coming home. The other sign comes home with certainty. Since \(W^2=I\), this proves the formula as soon as I find the half.
+
+\newpage
+
+\section{How much of the thread}
+
+Cut all three threads just beyond the first site. Use the directions
+
+\[
+ u_w=\frac{\ket w-s/\sqrt N}{\sqrt{1-1/N}},\qquad
+ h=\frac{\ket{a_1}+\ket{a_2}+\ket{a_3}}{\sqrt3}.
+\]
+
+In the order \(\psi_0,u_w\otimes g_0,h\), subtract \((N-1)I\). The cut generator on these three directions is
+
+\[
+ M=\begin{pmatrix}1&\sqrt{N-1}&\sqrt{3N}\\
+ \sqrt{N-1}&-1&0\\ \sqrt{3N}&0&-1\end{pmatrix}.
+\]
+
+Indeed \(A(K_N)=N\prj s-I\), and each entrance receives \(\sqrt N\) from the uniform mode. Multiplication gives \(M^2\psi_0=4N\psi_0\). Sum the even and odd powers separately. The amplitude at \(h\) is \(-i(\sqrt3/2)\sin(2\sqrt N\,t)\) in this frame.
+
+\enlargethispage{1.5\baselineskip}
+\begin{center}\begin{minipage}{.91\linewidth}
+\includegraphics[width=\linewidth]{figures/entrances.pdf}
+\small\sffamily The three copper points mark the phase reversal. The dashed curve is the cut solution. Both solid curves use forty sites on each path.
+\end{minipage}\end{center}
+
+
+Put the three threads back. Between the three first sites and their three successors the coupling has norm one. Start the full and cut walks together. Subtract their equations and integrate with the full unitary propagator. For \(0\leq u\leq t_0=\pi/(4\sqrt N)\) the norm beyond the cut is at most
+
+\[
+ \int_0^u\frac{\sqrt3}{2}\sin(2\sqrt N\,v)\,dv.
+\]
+
+To change the reading, anything that went out through the cut has to come back through it. Now integrate the equation on the retained sites with the cut propagator. The exterior amplitude just bounded is its source. The error on those sites at any time up to \(t_0\) is at most
+
+\[
+ \frac{\sqrt3}{2}\int_0^{t_0}(t_0-v)\sin(2\sqrt N\,v)\,dv
+ =\frac{\sqrt3(\pi/2-1)}{8N}=\frac cN.
+\]
+
+At \(N=2\) the remaining amplitude modulus at \(h\) already exceeds \(0.804\). It only improves with \(N\). The probability on the entrances starts at zero and ends above a half. Continuity gives \(t_*\). A permutation of the vertices takes any mark to any other and fixes both \(s\) and the entrances. The two sign sectors and the paths have the same equations for every register length. This proves Theorem 3.
+
+\subsection*{What the third thread does}
+
+Keep the weights and use \(k\) entrances. Replace \(\sqrt{3N}\) by \(\sqrt{kN}\) in \(M\). The frequency becomes \(\sqrt{(k+1)N}\). At the first cut maximum the same two integrations leave at least
+
+\[
+ \sqrt{\frac{k}{k+1}}\left(1-\frac{\pi/2-1}{(k+1)N}\right)
+\]
+
+in amplitude modulus. Two entrances already clear \(1/\sqrt2\) for \(N\geq2\). Three are the unique number of equally coupled entrances that double the frequency of the bare search in the cut system.
+
+If you set the clock a little early or a little late, put \(p(t)=1/2+\varepsilon\). The wrong answer has probability \(4\varepsilon^2\) for \(g_0\) and zero for \(g_1\). Even if you set the clock by the cut threads, at \(t_c=\arcsin(\sqrt{2/3})/(2\sqrt N)\), the entrance vector changes by at most \(c/N\). Its squared norm changes by at most \(2c/N\). The error probability is at most \(16c^2/N^2\).
+
+There’s a distinction here I want to keep. In §3 I brought the sign to a wire of your choice. Here I gave both complete words access to the same three points. In either case I can return the preparation I promised you. If you give me a coherent superposition of the two signs and keep a classical record of the answer, the measurement removes the coherence between them.
+
+\section{Move the same threads}
+
+I’m going to leave every thread the same length. I’ll leave the number of threads alone too. All I’m going to do is move the ends that take hold of the graph.
+
+First take the register away. Give me \(s\) on the graph, zero outside and the same marked potential \(N\). I now want to find the mark. Write \(p_w(t)=|\langle w|U(t)s\rangle|^2\), identifying core vectors with their extensions by zero. The Hamiltonian has blocks \(A,V^\dagger,V,D\). In this section \(V\) takes a vertex to the exterior. It can send different vertices to different entrances.
+
+The bare search \hyperlink{r12}{[12]} takes \(T=\pi/(2\sqrt N)\) in these units. Subtract \((N-1)I\) throughout. On the bare graph the new generator takes \(s\) to \(\sqrt N\ket w\) and \(\ket w\) to \(\sqrt N s\). So the bare orbit is
+
+\[
+ f(t)=\cos(\sqrt N\,t)s-i\sin(\sqrt N\,t)\ket w.
+\]
+
+Give the exterior a self-adjoint generator and use a bounded coupling. All I need of the adjoint walk here are its two derivatives on the launch and target vectors. Differentiate \(U(t)^\dagger f(t)\) in the same frame. The norm of its derivative is \(\norm{Vf(t)}\). The sine and cosine are nonnegative up to \(T\) and each integrates to \(1/\sqrt N\). The distance to the bare final vector is at most \((\norm{Vs}+\norm{V\ket w})/\sqrt N\). Project away from the mark and square.
+
+\[
+ \boxed{\displaystyle 1-p_w(T)\leq
+ \frac{(\norm{Vs}+\norm{V\ket w})^2}{N}.}
+\]
+
+Attach one ordinary unit path to every vertex. Both norms are one. I’ve attached \(N\) infinite paths and the probability of missing the mark is at most \(4/N\). You can change the bounded self-adjoint dynamics beyond those entrances and keep this estimate.
+
+\subsection*{The difference that survives}
+
+Now give vertex \(v\) its own entrances. The columns \(V\ket v\) are orthogonal. Write \(m_v=\norm{V\ket v}^2\). For unit edges to distinct first sites this is the number of paths at \(v\). Let
+
+\[
+ \bar m=\frac{\sum_{v\ne w}m_v}{N-1},\qquad
+ \delta_N=\frac{m_w-\bar m}{N^{3/2}},\qquad
+ \omega=\sqrt{1+\delta^2/4}.
+\]
+
+\textbf{Theorem 4.} Suppose \(\max_v m_v=O(N^{3/2})\), \(\norm D=o(N)\) and \(\delta_N\to\delta\). With the original marked potential, uniformly on bounded intervals of scaled time \(\tau\geq0\),
+
+\[
+ p_w(\tau/\sqrt N)=\frac{\sin^2(\omega\tau)}{\omega^2}+o(1),
+ \qquad \sup_{t\geq0}p_w(t)=\frac1{\omega^2}+o(1).
+\]
+
+The first formula tells you what happens if you set your clock. The second tells you how well you could have done if I’d let you wait as long as you liked.
+
+Let \(u\) be the normalized sum of the unmarked vertices. In this argument \(P\) projects onto the plane through \(u\) and \(\ket w\) in the core. Put \(Q=I-P\). Compress \(A+V^\dagger V/N\) to that plane and call the result \(K\). The diagonal entries of \(A\) in this basis are \(N-2,N\). The off-diagonal entry is \(\sqrt{N-1}\). The squared couplings of the two directions are \(\bar m,m_w\) and their cross term vanishes. Thus
+
+\[
+ \frac{K-(N-1)I}{\sqrt N}=
+ \begin{pmatrix}
+ -1/\sqrt N+\bar m/N^{3/2}&\sqrt{1-1/N}\\
+ \sqrt{1-1/N}&1/\sqrt N+m_w/N^{3/2}
+ \end{pmatrix}.
+\]
+
+Subtract the mean of the diagonal entries. This only changes the common phase. Put \(h_N=\sqrt{1-1/N}\) and \(d_N=1/\sqrt N+\delta_N/2\). The resulting matrix has diagonal \(-d_N,d_N\) and off-diagonal \(h_N\). Its square is \(\omega_N^2 I\), where \(\omega_N^2=h_N^2+d_N^2\). From \(u\) to \(\ket w\) its transition probability is \(h_N^2\sin^2(\omega_N\tau)/\omega_N^2\).
+
+\subsection*{Putting the rest of the state back}
+
+Why am I entitled to do this calculation in two dimensions?
+
+For each normalized eigenvector \(v\) of \(K\) with eigenvalue \(\lambda\), put
+
+\[
+ y=(\lambda I-D)^{-1}Vv,\qquad
+ z=(\lambda+1)^{-1}QV^\dagger y,\qquad q=(v+z,y).
+\]
+
+Both eigenvalues are \(N+O(\sqrt N)\). For large \(N\), the inverse exists and has norm at most \(1/(\lambda-\norm D)\). Orthogonality of the columns gives \(\norm V^2=\max_v m_v\). Consequently \(\norm y=O(N^{-1/4})\) and \(\norm z=O(N^{-1/2})\). The identity \(AQ=-Q\) removes the core error perpendicular to the plane. Multiplication of the two blocks gives the exact residual
+
+\[
+ r=(H-\lambda I)q=\big(PV^\dagger(y-Vv/N),\,Vz\big).
+\]
+
+Use \((\lambda I-D)^{-1}-I/N=(\lambda I-D)^{-1}((N-\lambda)I+D)/N\). The difference is \(o(1/N)\) in operator norm. The first component is therefore \(o(\sqrt N)\) and the second is \(O(N^{1/4})\). For \(t\geq0\), integration of the residual gives
+
+\[
+ \norm{U(t)v-e^{-it\lambda}v}\leq2\norm{v-q}+t\norm r.
+\]
+
+Both errors vanish uniformly for \(t\leq C/\sqrt N\) with any fixed \(C\). Also \(s=\sqrt{1-1/N}\,u+\ket w/\sqrt N\). The expression on the plane now gives the first formula.
+
+The factor of \(t\) in that estimate matters. I just offered to let you wait forever.
+
+Write \(q_\pm,r_\pm\) for the two lifts and their residuals. Commute \(H\) through \(U(t)\) and move it across the inner product. At every time,
+
+\[
+ (\lambda_+-\lambda_-)\langle q_+,U(t)q_-\rangle
+ =\langle q_+,U(t)r_-\rangle-\langle r_+,U(t)q_-\rangle .
+\]
+
+The gap is \(2\sqrt N\,\omega_N\geq2\sqrt{N-1}\). Cauchy–Schwarz bounds the right side by \(o(\sqrt N)\) independently of time. Replace the lifts by the two original vectors at a cost of \(o(1)\). Both cross terms vanish uniformly. Each diagonal transition has modulus at most one. By taking the off-diagonal entries of \((K-\lambda_\mp I)/(\lambda_\pm-\lambda_\mp)\), the two remaining weights have sum of moduli
+
+\[
+ \sum_{\sigma=\pm}\left|\langle w|v_\sigma\rangle\langle v_\sigma|u\rangle\right|
+ =\frac{2\sqrt{N-1}}{\lambda_+-\lambda_-}=\frac1\omega+o(1).
+\]
+
+Square this bound. The first formula attains its limit at \(\tau=\pi/(2\omega)\). This proves the second formula.
+
+\begin{center}\begin{minipage}{.94\linewidth}
+\includegraphics[width=\linewidth]{figures/loads.pdf}
+\small\sffamily The upper curve gives the best limiting probability over all times. The lower curve reads the same system at the original time. At $2\sqrt3$ the two readings are $1/4$ and zero.
+\end{minipage}\end{center}
+
+
+Take the nearest integer to \(2\sqrt3\,N^{3/2}\) paths. Give them all to the marked vertex. At the original time the probability of finding the mark tends to zero. Read it in half the time and it tends to a quarter. That quarter is the best you can do at any time in the limit.
+
+Pick up the same ends and distribute them as evenly as possible over the graph. Now the two loads differ by at most one. At the original time the probability tends to one.
+
+\section{Put the clock back}
+
+There’s something peculiar about that quarter. The exterior part of each lifted vector has norm \(O(N^{-1/4})\). I can make it as small as you please and still lose three quarters of the best probability I had.
+
+Put all \(m\) paths at \(w\). Leave them there. Change just the marked potential from \(N\) to \(N-m/(N-1)\).
+
+Write \(E=N-1,\ h=V\ket w,\ d=Dh\). In the frame with \(EI\) subtracted, call the corrected generator \(G\). Give the target its first exterior component, \(q=\ket w+h/E\). Then
+
+\[
+ \begin{aligned}
+ Gs-\sqrt N\,q&=-\frac{h+m\ket w}{\sqrt N\,E},\\
+ Gq-\sqrt N\,s&=\frac dE .
+ \end{aligned}
+\]
+
+Indeed \(Gh=m\ket w+d-Eh\). Its first term cancels the change I made at the mark. Repeat the integrations of sine and cosine in §13 with \(q\) in place of \(\ket w\). Pay the distance \(\norm h/E\) to put the target back on the graph. At the original time this gives
+
+\[
+ \norm{e^{-iTG}s+i\ket w}\leq
+ \frac{\norm h+m}{NE}+\frac{\norm d}{\sqrt N\,E}+\frac{\norm h}E.
+\]
+
+Since \(\norm h=\sqrt m\) and \(\norm d\leq\norm D\sqrt m\), a bounded family of exterior generators permits \(m=o(N^2)\) with success tending to one. You need the load to set the potential.
+
+\subsection*{Let it run}
+
+You might have thought you could wait for a return from the paths. Here’s an estimate for the original potential when \(N>2\) and \(m>0\). Set \(a=N-2,\ g=\sqrt{N-1}\) and subtract \(aI\) from the uncorrected Hamiltonian. Call it \(G_0\). Then
+
+\[
+ G_0u=g\ket w,\qquad
+ G_0(\ket w+h/a)=(2+m/a)\ket w+gu+d/a .
+\]
+
+Start at \(u\). The norm of \(G_0e^{-itG_0}u\) is \(g\) at every time. Take the inner product of the second equation with the moving state. Move \(G_0\) across the inner product. The right side gives the marked amplitude multiplied by \(2+m/a\), up to an error of at most \(g+\norm d/a\). The left side has modulus at most \(g(1+\sqrt m/a)\). With \(\norm D\leq B\), restore the uniform start and obtain
+
+\[
+ |\langle w|e^{-itG_0}s\rangle|
+ \leq \frac{2ga}{m}+\frac{g+B}{\sqrt m}+\frac1{\sqrt N}.
+\]
+
+When \(m/N^{3/2}\to\infty\) and \(B\) stays bounded, every term vanishes. This holds for every choice of the reading time.
+
+\subsection*{What the clock costs}
+
+Identifying a mark and reading the sign in §11 are different experiments. For a search, take a common bounded self-adjoint driver, a common normalized input and a marked term \(\gamma\prj w\). Call the unmarked state \(\phi(t)\) and the marked states \(\psi_w(t)\). In the frame of each marked evolution the difference starts at zero. Its derivative has norm \(|\gamma|\,|\langle w|\phi(t)\rangle|\). Sum the squares over the marks. Orthogonality bounds the sum by \(|\gamma|^2\).
+
+Integrate in the direct sum of those spaces. The distances together have Euclidean norm at most \(|\gamma|T\). The unmarked amplitudes together have norm at most one. Thus
+
+\[
+ \sqrt{\sum_w|\langle w|\psi_w(T)\rangle|^2}\leq1+|\gamma|T.
+\]
+
+A guarantee \(p\) for every mark costs \(|\gamma|T\geq\sqrt{Np}-1\). In our units the bare marked potential is \(N\), so the bare time costs \(\pi\sqrt N/2\) in this product. In the sign experiment I can set the clock without ever finding out which vertex you marked.
+
+\subsection*{At the bench}
+
+I used the complete eight-word register for three wires. I set the clock using eighty sites per path. Then I halved the length of every path and ran the full matrix calculation with that same clock. I kept both signs and two positions of the mark at each of \(N=2,3,5,8,16\).
+
+\begin{center}\begin{minipage}{.86\linewidth}\centering\small
+\begin{tabular}{@{}rrrr@{}}\toprule
+$N$ & $\sqrt N\,t_*$ & $p(\pi/(4\sqrt N))$ & $|\Delta(\sqrt N\,t_*)|$\\
+\midrule
+2 & 0.49342051 & 0.66380217 & $2.78\times10^{-16}$\\
+8 & 0.48105830 & 0.73148588 & $2.67\times10^{-15}$\\
+32 & 0.47828260 & 0.74813286 & $8.88\times10^{-16}$\\
+128 & 0.47770585 & 0.74995921 & $1.98\times10^{-15}$\\
+1024 & 0.47765886 & 0.74999928 & $1.89\times10^{-15}$\\
+\bottomrule\end{tabular}
+\par\smallskip\raggedright\sffamily Separate calculation in the symmetric sector. The last column measures the change in the crossing time when each path grows from forty to eighty sites.
+\end{minipage}\end{center}
+
+
+In those twenty runs the largest distance between the recovered branch and the input was \(2.106\times10^{-15}\) to four significant figures. The calculation uses finite paths. The proof in §12 lets each of them go on forever.
+
+In qbit I used both signs at nine register lengths from two through 65,536. I changed the phase on one wire. The parity reversed. I did it again. The parity came back. The two direction words were the same throughout.
+
+\subsection*{The Lean record}
+
+Theorems 1 and 2 are in \emph{Distinguish}, \emph{Reversal} and \emph{Brunnian}. I give the proof of Theorem 3 in \emph{ThreadTheorem}. Its only hypothesis is \(2\leq N\). I index each path by the natural numbers. The proof builds the generator on square-summable amplitudes in the two sign sectors and the three paths. The readout on the nested register uses the same permutation and Walsh transformation as §3. The conclusion compares both answer branches before normalization.
+
+Theorem 4 is in \emph{Independent}. The proof starts with the graph, its exterior and the columns of the coupling. It derives the two effective directions and the error at each of them. This is where I need two estimates. One keeps the clock accurate over a bounded interval. The other holds for all time.
+
+\section{Give me back the thread}
+
+When I asked you to hold the other end I was standing there holding this one. There were two of us in the experiment before I’d put a single turn in the thread.
+
+This time I’ve given you three threads. Each of them goes on forever. You can change the phase at the first point of each one. You can have the answer in your hand and I can have the entire preparation back in mine.
+
+Which one of us went to the other end?
 
 \clearpage\section*{References}
 \begingroup\small\raggedright
@@ -294,7 +601,13 @@ I can hand you any one of them.
 
 \item[{\hypertarget{r9}{[9]}}] \href{https://doi.org/10.22331/q-2021-08-16-523}{Marcin Markiewicz, Marcin Karczewski and Paweł Kurzyński. \emph{Borromean states in discrete-time quantum walks}. Quantum 5, 523 (2021). Sections 2, 3 and 6. DOI 10.22331/q-2021-08-16-523.}
 
+\item[{\hypertarget{r10}{[10]}}] \href{https://doi.org/10.1103/PhysRevA.107.032416}{Weichen Xie and Christino Tamon. \emph{Optimality of spatial search in graphs with infinite tail}. Physical Review A 107, 032416 (2023). §VI. DOI 10.1103/PhysRevA.107.032416.}
+
+\item[{\hypertarget{r11}{[11]}}] \href{https://arxiv.org/abs/quant-ph/0005055}{Gilles Brassard, Peter Høyer, Michele Mosca and Alain Tapp. \emph{Quantum Amplitude Amplification and Estimation}. Contemporary Mathematics 305 (2002), 53–74. arXiv:quant-ph/0005055.}
+
+\item[{\hypertarget{r12}{[12]}}] \href{https://arxiv.org/abs/quant-ph/9612026}{Edward Farhi and Sam Gutmann. \emph{An Analog Analogue of a Digital Quantum Computation}. Physical Review A 57, 2403–2406 (1998). arXiv:quant-ph/9612026.}
+
 \end{list}\endgroup
 \vfill
-\noindent\small\sffamily\href{https://github.com/lmtlssss/math/tree/main/mathematics/discrete-mathematics/ternary-braiding-of-ordered-dimensions/lean}{Lean source}\quad /\quad\href{https://research.aquariuslab.org/ternary-braiding-of-ordered-dimensions/}{aquarius lab}\quad /\quad\href{https://zenodo.org/records/25585728}{Archive and plate}
+\noindent\small\sffamily\href{https://github.com/lmtlssss/math/tree/ternary-braiding-of-ordered-dimensions-v1.1.0/mathematics/discrete-mathematics/ternary-braiding-of-ordered-dimensions/lean}{Lean source}\quad /\quad\href{https://research.aquariuslab.org/ternary-braiding-of-ordered-dimensions/}{aquarius lab}\quad /\quad\href{https://zenodo.org/records/25603513}{Archive and plate}\hfill\href{https://doi.org/10.5281/zenodo.25585728}{Previous edition}
 \end{document}

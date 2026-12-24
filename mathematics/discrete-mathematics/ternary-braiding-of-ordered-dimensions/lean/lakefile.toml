@@ -1,5 +1,5 @@
 name = "ternary"
-version = "1.0.0"
+version = "1.1.0"
 defaultTargets = ["Ternary"]
 
 [[require]]
@@ -10,4 +10,4 @@ rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 [[lean_lib]]
 name = "Ternary"
 leanOptions = { warningAsError = true }
-roots = ["Walk","Walsh","Phase","RingWalk","Flux","Energy","Rigidity","Coin","Coherent","Trace","Bridge","UnitWalk","Dispersion","RingLoss","Density","Packet","Labels","Distinguish","PairGate","Brunnian","Reversal","Decoder","PairLocal"]
+roots = ["Walk","Walsh","Phase","Coin","Bridge","Energy","Coherent","Rigidity","Flux","RingWalk","Dispersion","Trace","RingLoss","Packet","Brunnian","UnitWalk","PairGate","Density","Distinguish","Decoder","Labels","PairLocal","Reversal","HalfCrossing","CutMode","CliquePlane","ReversibleEcho","Interaction","TwoHeads","Exposure","IsolatedSign","ThreeTails","OneReading","ModeGap","ModeLift","TwoLevel","QbitState","QbitRead","Launch","Agreement","Rays","RaysFacts","RaysAdjoint","RaysJunction","RaysCore","RaysColumns","UniversalRead","ThreadTheorem","Nominal","SourceLaw","MarkedShift","LoadErrors","LoadTransfer","LoadBasis","LoadBlock","Compression","StrongLoad","Independent","Retune","SearchCost","UnboundedSource"]

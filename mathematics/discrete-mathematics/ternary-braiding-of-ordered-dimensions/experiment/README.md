@@ -1,0 +1,9 @@
+# Read the same sign twice
+
+Run `make experiment` in the paper directory. The native C implementation and header are from [qbit](https://github.com/colonytech/qbit/tree/329028ec896c70eb1674e97bb59c9975f12b9aaa/native). QbitState.lean uses the nested coordinates from [state.lean](https://github.com/colonytech/qbit/blob/e68e0dfc9bcca5175bf990846b7feb649dd52240/proofs/lean/state.lean). I moved the axiom reports to the common audit. The included qbit sources retain their [Apache 2.0 license](qbit-LICENSE).
+
+The qbit run prepares both relative signs at nine register lengths. It checks the two complementary computational words at every site. It checks parity in X and Y measurement settings. The argument of q_even counts the initial Y axes. Zero selects X on the full register. Each value is twice an even-parity probability. A single Z gate changes the answer. A second Z restores it. The recorded run uses qbit on silicon. It is a numerical implementation of the register. The Lean theorem uses the nested coordinate definition, and the infinite-path walk is a Hilbert-space proof.
+
+The Python calculation uses the package versions in versions.txt. The variable n denotes N in the text. The variable tau denotes scaled time. The first table compares 40 and 80 sites in the symmetric sector. The second uses a full three-wire register with 40 sites per path and a clock computed at 80 sites. Its last column is the Euclidean norm of the error after the selected branch returns. The final table uses symmetric combinations of ordinary rays at the mark. The two plots go to the figures directory.
+
+observations-reference.txt records the original numbers. The replay checks 33 rows within absolute and relative tolerances of 1e-9. Small floating-point differences can occur across numerical libraries.

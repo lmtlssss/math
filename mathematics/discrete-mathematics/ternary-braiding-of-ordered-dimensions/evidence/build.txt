@@ -1,5 +1,11 @@
+glean 0.7.0 / Lean 4.35.0
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
-Compiler recursion companions of safe definitions: Thread.evolve._unsafe_rec, Thread.packetRun._unsafe_rec
-23 modules, 705 distinct compiled declarations, 415 public names, 290 internal or private.
-Verified 415 reports. Axioms used: Classical.choice, Quot.sound, propext.
-CLEAN AUDIT PASS
+Compiler recursion companions of safe definitions: Thread.Qbit.words._unsafe_rec, Thread.evolve._unsafe_rec, Thread.packetRun._unsafe_rec, qbit.coordinates.address._unsafe_rec, qbit.coordinates.join._unsafe_rec, qbit.coordinates.nested._unsafe_rec, qbit.coordinates.split._unsafe_rec
+61 modules, 1552 distinct compiled declarations, 901 public names, 651 internal or private.
+Verified 901 reports. Axioms used: Classical.choice, Quot.sound, propext.
+
+Lean 4.35.0 · independent Lake build
+Build completed successfully (3620 jobs).
+61 modules, 1552 distinct compiled declarations, 901 public names, 651 internal or private.
+Verified 901 reports. Axioms used: Classical.choice, Quot.sound, propext.
+All 901 public reports matched the glean build.

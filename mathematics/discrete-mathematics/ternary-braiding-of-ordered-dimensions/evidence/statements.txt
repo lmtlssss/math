@@ -1,0 +1,85 @@
+Selected definitions and theorem statements from the audited source files.
+
+Full proofs are in lean/. Dependency reports follow each theorem.
+
+HalfCrossing.lean
+
+def crossEnd (n : ℕ) : ℝ := π / (4 * √(n : ℝ))
+
+UniversalRead.lean
+
+def recover (w : Fin n) (t : ℝ) (a b : Bool) :=
+  W w t (Echo.select (Launch.plane (e (n:=n))) a (W w t (launch n b)))
+
+UniversalRead.lean
+
+def sameReading (n : ℕ) (t : ℝ) :=
+  ∀ (w : Fin n) (r : ℕ) (i : Fin r) (a b : Bool),
+    recover w t a b =
+      Launch.embed (e (n:=n)) (Fin r)
+        (Qbit.unpack (Qbit.readWire i a (Qbit.pack (ghz (Fin r) b)))) ∧
+    recover w t a b = if a = b then launch n b else 0
+
+ThreadTheorem.lean
+
+theorem three_entrances {N : ℕ} (hN : 2 ≤ N) :
+    ∃ t ∈ Ioo 0 (crossEnd N), sameReading N t
+
+'Thread.Rays.three_entrances' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ThreadTheorem.lean
+
+theorem exact_readout {N : ℕ} (hN : 2 ≤ N) :
+    ∃ t ∈ Ioo 0 (crossEnd N), sameReading N t ∧
+      ∀ (w : Fin N) (a b : Bool),
+        ‖recover w t a b‖ ^ 2 = if a = b then (1 : ℝ) else 0
+
+'Thread.Rays.exact_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Independent.lean
+
+inductive Independent (m D Δ : ℕ → ℝ) (P : ℕ → ℝ → ℝ) (n : ℕ) : Prop where
+  | mk {E K G : Type}
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
+    [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]
+    [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
+    (e : OrthonormalBasis (Fin n) ℂ E) (w : Fin n)
+    (V : E →L[ℂ] K) (J : K →L[ℂ] K) (H : G →L[ℂ] G)
+    (i : E →ₗᵢ[ℂ] G) (j : K →ₗᵢ[ℂ] G) (hold : IsSelfAdjoint H)
+    (hH : ∀ x y, H (i x + j y) = i (A e w x + V.adjoint y) + j (V x + J y))
+    (hind : ∀ a b, a ≠ b → ⟪V (e a),V (e b)⟫_ℂ = 0)
+    (hm : ∀ a, ‖V (e a)‖^2 ≤ m n) (hD : ‖J‖ ≤ D n)
+    (hΔ : Δ n = (‖V (e w)‖^2 - mu e w V) / ((n : ℝ) * √(n : ℝ)))
+    (hP : ∀ t, P n t = ‖⟪i (e w),evolution H hold t (i (Clique.uniform e))⟫_ℂ‖^2)
+
+Independent.lean
+
+theorem independent (hm : m =O[atTop] (fun n => (n : ℝ) * √(n : ℝ)))
+    (hD : D =o[atTop] (fun n => (n : ℝ))) (hΔ : Tendsto Δ atTop (𝓝 δ))
+    (h : ∀ᶠ n in atTop, Independent m D Δ P n) :
+    (∀ T, TendstoUniformlyOn (fun n τ => P n (τ/√(n : ℝ))) (probability 1 (δ/2))
+      atTop (Set.Icc 0 T)) ∧
+    Tendsto (best P) atTop (𝓝 (1/(1+δ^2/4)))
+
+'Thread.Load.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Independent.lean
+
+theorem independent_critical (hm : m =O[atTop] (fun n => (n : ℝ) * √(n : ℝ)))
+    (hD : D =o[atTop] (fun n => (n : ℝ))) (hΔ : Tendsto Δ atTop (𝓝 δ))
+    (h : ∀ᶠ n in atTop, Independent m D Δ P n) (hδ : |δ| = 2 * √3) :
+    Tendsto (fun n => P n ((π/2)/√(n : ℝ))) atTop (𝓝 0) ∧
+    Tendsto (fun n => P n ((π/4)/√(n : ℝ))) atTop (𝓝 (1/4)) ∧
+    Tendsto (best P) atTop (𝓝 (1/4))
+
+'Thread.Load.independent_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Independent.lean
+
+theorem independent_balanced (hm : m =O[atTop] (fun n => (n : ℝ) * √(n : ℝ)))
+    (hD : D =o[atTop] (fun n => (n : ℝ))) (hΔ : Tendsto Δ atTop (𝓝 0))
+    (h : ∀ᶠ n in atTop, Independent m D Δ P n) :
+    Tendsto (fun n => P n ((π/2)/√(n : ℝ))) atTop (𝓝 1) ∧
+    Tendsto (best P) atTop (𝓝 1)
+
+'Thread.Load.independent_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]

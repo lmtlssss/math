@@ -1,0 +1,19 @@
+def Thread.Rays.sameReading : ℕ → ℝ → Prop :=
+fun n t =>
+  ∀ (w : Fin n) (r : ℕ) (i : Fin r) (a b : Bool),
+    Thread.Rays.recover w t a b =
+        (Thread.Launch.embed Thread.Rays.e (Fin r))
+          (Thread.Qbit.unpack (Thread.Qbit.readWire i a (Thread.Qbit.pack (Thread.ghz (Fin r) b)))) ∧
+      Thread.Rays.recover w t a b = if a = b then Thread.Rays.launch n b else 0
+Thread.Rays.exact_readout {N : ℕ} (hN : 2 ≤ N) :
+  ∃ t ∈ Set.Ioo 0 (Thread.crossEnd N),
+    Thread.Rays.sameReading N t ∧ ∀ (w : Fin N) (a b : Bool), ‖Thread.Rays.recover w t a b‖ ^ 2 = if a = b then 1 else 0
+Thread.Load.independent {m D Δ : ℕ → ℝ} {P : ℕ → ℝ → ℝ} {δ : ℝ} (hm : m =O[Filter.atTop] fun n => ↑n * √↑n)
+  (hD : D =o[Filter.atTop] fun n => ↑n) (hΔ : Filter.Tendsto Δ Filter.atTop (nhds δ))
+  (h : ∀ᶠ (n : ℕ) in Filter.atTop, Thread.Load.Independent m D Δ P n) :
+  (∀ (T : ℝ),
+      TendstoUniformlyOn (fun n τ => P n (τ / √↑n)) (Thread.TwoLevel.probability 1 (δ / 2)) Filter.atTop
+        (Set.Icc 0 T)) ∧
+    Filter.Tendsto (Thread.TwoLevel.best P) Filter.atTop (nhds (1 / (1 + δ ^ 2 / 4)))
+'Thread.Rays.exact_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thread.Load.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
