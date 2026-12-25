@@ -23,9 +23,10 @@ r11 above and below: what stands above and the word come to what stands below, f
 r11 only one: of 36 words of two numerals, 29 alone is a fourth with a fifth for its turn, stands at the squares, is summed where it turns and leaves a unit, 0 failed
 r12 the boundary: classical circuits lifted into nested coordinates for widths 1..4, fixed boundary (0, B) and exact unwind, 0 failed
 r13 the load: Walsh orthogonality for m=1..6 and 11 Apple M6 bipartite CZ runs (4*2^m - 3), 0 failed
+r14 p = fqp and phi ladder: exact P = FQP involutory lift and 18-rung Zeckendorf modular ladder for 10^15, 0 failed
 measured: 45 counts of the paper read again from the traces of frost and glean, 0 failed
 the figure in glean: three builds on one digest, the borrowing strung and asked nothing, the world closed with nothing foreign, glean 0.8.0, 0 failed
 the laws and worlds to be refused: 19 of glean's own, each refused in the words above it and nothing else said; the 19 the internet-draft names are these, letter for letter, 0 failed
 the kernel's own theorems: 6 reports of the kernel of glean 0.8.0 kept, on propext, Classical.choice and Quot.sound at most: what a strung borrowing was lent is nothing again, and what is left to a run is enough for every way back, 0 failed
-lean: 56 axiom reports kept, on propext and Quot.sound at most; 56 declarations named in the paper, 0 failed
-verify: 30 checks, 0 failed
+lean: 66 axiom reports kept, on propext and Quot.sound at most; 66 declarations named in the paper, 0 failed
+verify: 31 checks, 0 failed

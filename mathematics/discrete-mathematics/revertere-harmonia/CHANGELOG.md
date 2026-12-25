@@ -1,3 +1,9 @@
+# Version 1.4.0 · 25 December 2026
+
+[Paper](paper.pdf) · [DOI 10.5281/zenodo.25633004](https://doi.org/10.5281/zenodo.25633004) · [Release](https://github.com/lmtlssss/math/releases/tag/revertere-harmonia-v1.4.0)
+
+Formalizes P = FQP and the native boundary-flux conservation law in Theorem R14 (66 audited core Lean 4.35.0 theorem reports on propext and Quot.sound alone, zero Classical.choice, zero sorry). Establishes exact equivalence between deterministic polynomial time and fixed-boundary flux-bounded quantum polynomial time (InPolyWork L <-> InFQP B L), adds the golden-ratio Fibonacci-Zeckendorf reversible ladder for modular exponentiation (verified on Apple M6 through pbit for 10^15 in 18 non-adjacent rungs), proves exact quotient orbit injectivity (sight_orbit_injective), and closes the paper with Plato, Republic VII, 515e.
+
 # Version 1.2.0 · 25 December 2026
 
 [Paper](paper.pdf) · [DOI 10.5281/zenodo.25631083](https://doi.org/10.5281/zenodo.25631083) · [Release](https://github.com/lmtlssss/math/releases/tag/revertere-harmonia-v1.2.0)

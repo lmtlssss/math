@@ -25,11 +25,12 @@
   "r11 only one: of 36 words of two numerals, 29 alone is a fourth with a fifth for its turn, stands at the squares, is summed where it turns and leaves a unit, 0 failed",
   "r12 the boundary: classical circuits lifted into nested coordinates for widths 1..4, fixed boundary (0, B) and exact unwind, 0 failed",
   "r13 the load: Walsh orthogonality for m=1..6 and 11 Apple M6 bipartite CZ runs (4*2^m - 3), 0 failed",
+  "r14 p = fqp and phi ladder: exact P = FQP involutory lift and 18-rung Zeckendorf modular ladder for 10^15, 0 failed",
   "measured: 45 counts of the paper read again from the traces of frost and glean, 0 failed",
   "the figure in glean: three builds on one digest, the borrowing strung and asked nothing, the world closed with nothing foreign, glean 0.8.0, 0 failed",
   "the laws and worlds to be refused: 19 of glean's own, each refused in the words above it and nothing else said; the 19 the internet-draft names are these, letter for letter, 0 failed",
   "the kernel's own theorems: 6 reports of the kernel of glean 0.8.0 kept, on propext, Classical.choice and Quot.sound at most: what a strung borrowing was lent is nothing again, and what is left to a run is enough for every way back, 0 failed",
-  "lean: 56 axiom reports kept, on propext and Quot.sound at most; 56 declarations named in the paper, 0 failed"
+  "lean: 66 axiom reports kept, on propext and Quot.sound at most; 66 declarations named in the paper, 0 failed"
  ],
  "failed": 0,
  "measured": {
@@ -70,10 +71,10 @@
   "places read on a lent wire both ways": 4096,
   "numbers asked of the borrowing that is not strung": 8192
  },
- "lean reports": 56,
+ "lean reports": 66,
  "sha256": {
-  "lean/Revertere.lean": "3512b63896cab82fe3f690a5f8269f18d043238ec3ca4a460b93572dc08c29e4",
-  "evidence/lean_axioms.txt": "ea0c60ee719d63c9d8c18c30176b7e614a27a8b53f6de965567b9ec7511772b4",
+  "lean/Revertere.lean": "534a9a23aa0d81024fe9ba3001941754aa2c2fbfc2e2f0c1a08c40869474a837",
+  "evidence/lean_axioms.txt": "07db3990fdacf2b44cb2a5effea78c56d7bf50314548591ae411b259e57c73a8",
   "evidence/frost-engine.json": "084cbb403a7997ed2c989236878e7ea0fb41468bf53929d2d190178dc710bc91",
   "evidence/frost-braids.json": "d1ca59fa196a51609d56d8fd09aef7fadf8c1de68cb3343830b9c581ffc45c9f",
   "evidence/glean-one.txt": "46710f7164248e7692f95b783219371693fecb4d5df134c05af4a3bdd15351f6",

@@ -7,11 +7,11 @@ mathematical papers and lean 4 proofs by **🜘lmtlssss🜐**.
 
 harmonic programming linguistics for reversible state computation
 
-25 December 2026 · Version 1.2.0 · [DOI 10.5281/zenodo.25631083](https://doi.org/10.5281/zenodo.25631083) · [aquarius♒︎lab](https://research.aquariuslab.org/revertere-harmonia/)
+25 December 2026 · Version 1.4.0 · [DOI 10.5281/zenodo.25633004](https://doi.org/10.5281/zenodo.25633004) · [aquarius♒︎lab](https://research.aquariuslab.org/revertere-harmonia/)
 
-One sentence of Heraclitus runs through the paper: what is at variance with itself agrees with itself, a back-turning harmony, as of the bow and the lyre. The paper sets out a language in which every sentence is strung that way. A place holds a number, a letter turns one place by what other places say, and a word is letters in order. A lawful word followed by its way back, the same word read backwards with every letter inverted, leaves every place as it was. The language is glean, the law language of softspace, and the fourteen theorems are its grammar.
+One sentence of Heraclitus runs through the paper: what is at variance with itself agrees with itself, a back-turning harmony, as of the bow and the lyre. The paper sets out a language in which every sentence is strung that way. A place holds a number, a letter turns one place by what other places say, and a word is letters in order. A lawful word followed by its way back, the same word read backwards with every letter inverted, leaves every place as it was. The language is glean, the law language of softspace, and the fifteen theorems are its grammar.
 
-[Theorems R0 to R13](mathematics/discrete-mathematics/revertere-harmonia/lean/Revertere.lean) · [Verification](mathematics/discrete-mathematics/revertere-harmonia/VERIFICATION.md) · [Internet-Draft](https://datatracker.ietf.org/doc/draft-lmtlssss-glean/00/) · [4K plate](mathematics/discrete-mathematics/revertere-harmonia/figures/00-cover-4k.png) · [Release](https://github.com/lmtlssss/math/releases/tag/revertere-harmonia-v1.2.0)
+[Theorems R0 to R14](mathematics/discrete-mathematics/revertere-harmonia/lean/Revertere.lean) · [Verification](mathematics/discrete-mathematics/revertere-harmonia/VERIFICATION.md) · [Internet-Draft](https://datatracker.ietf.org/doc/draft-lmtlssss-glean/00/) · [4K plate](mathematics/discrete-mathematics/revertere-harmonia/figures/00-cover-4k.png) · [Release](https://github.com/lmtlssss/math/releases/tag/revertere-harmonia-v1.4.0)
 
 ## [ternary braiding of ordered dimensions](mathematics/discrete-mathematics/ternary-braiding-of-ordered-dimensions/)
 

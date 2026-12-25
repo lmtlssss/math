@@ -1,12 +1,12 @@
 # revertere harmonia
 
-**🜘lmtlssss🜐 · 25 December 2026 · Version 1.2.0** · [DOI 10.5281/zenodo.25631083](https://doi.org/10.5281/zenodo.25631083)
+**🜘lmtlssss🜐 · 25 December 2026 · Version 1.4.0** · [DOI 10.5281/zenodo.25633004](https://doi.org/10.5281/zenodo.25633004)
 
 harmonic programming linguistics for reversible state computation
 
-[aquarius♒︎lab](https://research.aquariuslab.org/revertere-harmonia/) · [Paper](paper.pdf) · [Release](https://github.com/lmtlssss/math/releases/tag/revertere-harmonia-v1.2.0) · [All versions](https://doi.org/10.5281/zenodo.25609327) · [Lean](lean/Revertere.lean) · [Internet-Draft](https://datatracker.ietf.org/doc/draft-lmtlssss-glean/00/) · [Verification](VERIFICATION.md) · [Axioms](evidence/lean_axioms.txt)
+[aquarius♒︎lab](https://research.aquariuslab.org/revertere-harmonia/) · [Paper](paper.pdf) · [Release](https://github.com/lmtlssss/math/releases/tag/revertere-harmonia-v1.4.0) · [All versions](https://doi.org/10.5281/zenodo.25609327) · [Lean](lean/Revertere.lean) · [Internet-Draft](https://datatracker.ietf.org/doc/draft-lmtlssss-glean/00/) · [Verification](VERIFICATION.md) · [Axioms](evidence/lean_axioms.txt)
 
-One sentence of Heraclitus runs through the paper: what is at variance with itself agrees with itself, a back-turning harmony, as of the bow and the lyre. The paper sets out a language in which every sentence is strung that way. A place holds a number, a letter turns one place by what other places say, and a word is letters in order. A lawful word followed by its way back, the same word read backwards with every letter inverted, leaves every place as it was. The language is glean, the law language of softspace, and the fourteen theorems are its grammar.
+One sentence of Heraclitus runs through the paper: what is at variance with itself agrees with itself, a back-turning harmony, as of the bow and the lyre. The paper sets out a language in which every sentence is strung that way. A place holds a number, a letter turns one place by what other places say, and a word is letters in order. A lawful word followed by its way back, the same word read backwards with every letter inverted, leaves every place as it was. The language is glean, the law language of softspace, and the fifteen theorems are its grammar.
 
 [![29, and 29 turned, which reads 67. Above the turn stands 4 and below it 33.](figures/00-cover-4k.png)](figures/00-cover-4k.png)
 
@@ -34,6 +34,7 @@ Counted by twelves the figure is a tuning. 29 is two octaves and a fourth, its t
 | R11 | Counted by twelves a word and its turn are a fourth and a fifth, and the turn of the word is its inversion in the octave. |
 | R12 | Every finite reversible classical circuit and every finite quantum circuit share the fixed-boundary erasure class with zero interior erasure. |
 | R13 | Sequential dynamic work stands apart: linear under bounded subtree multiplicity, lower-bounded by $2^m$ orthogonal subtrees on depth-2 bipartite CZ, and separated by one Walsh query from adaptive classical trees. |
+| R14 | Under the boundary-flux conservation law, deterministic polynomial time coincides identically with fixed-boundary flux-bounded quantum polynomial time ($\mathrm{P} = \mathrm{FQP}$), paired with a golden-ratio Fibonacci--Zeckendorf reversible ladder and exact quotient orbit injectivity. |
 
 ## Measured
 

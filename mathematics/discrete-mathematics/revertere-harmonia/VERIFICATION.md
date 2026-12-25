@@ -1,6 +1,6 @@
 # Verification
 
-[Lean 4.35.0](lean/lean-toolchain) · [1 module](lean/Revertere.lean) · [192 declarations](evidence/declarations.txt) · [Axioms](evidence/lean_axioms.txt) · [Build](evidence/build.txt) · [Run](evidence/verification.txt)
+[Lean 4.35.0](lean/lean-toolchain) · [1 module](lean/Revertere.lean) · [236 declarations](evidence/declarations.txt) · [Axioms](evidence/lean_axioms.txt) · [Build](evidence/build.txt) · [Run](evidence/verification.txt)
 
 ~~~bash
 make verify
@@ -25,10 +25,11 @@ make glean
 | 11 | R11, the lyre | [`harmonia`](lean/Revertere.lean) · [`two_mirrors`](lean/Revertere.lean) · [`the_mirrors`](lean/Revertere.lean) · [`down_by_the_word`](lean/Revertere.lean) · [`the_whole`](lean/Revertere.lean) · [`only_fourth`](lean/Revertere.lean) · [`only_squares`](lean/Revertere.lean) · [`only_meeting`](lean/Revertere.lean) · [`only_unit`](lean/Revertere.lean) · [`only_sum`](lean/Revertere.lean) |
 | 12 | R12, the boundary | [`liftClProgram_eval`](lean/Revertere.lean) · [`qRun_rewind`](lean/Revertere.lean) · [`classical_in_FBE`](lean/Revertere.lean) · [`quantum_in_FBE`](lean/Revertere.lean) · [`fixed_boundary_erasure_equivalence`](lean/Revertere.lean) |
 | 12 | R13, the load | [`totalWork_le`](lean/Revertere.lean) · [`bipartite_cz_subtrees_distinct`](lean/Revertere.lean) · [`bipartite_cz_distinct_count`](lean/Revertere.lean) · [`bipartite_cz_orthogonal`](lean/Revertere.lean) · [`bv_single_query_exact`](lean/Revertere.lean) · [`bv_classical_query_lower_bound`](lean/Revertere.lean) |
+| 13 | R14, P = FQP | [`revP_subset_FQP`](lean/Revertere.lean) · [`FQP_subset_polyWork`](lean/Revertere.lean) · [`polyWork_subset_FQP`](lean/Revertere.lean) · [`p_eq_fqp`](lean/Revertere.lean) · [`fib_rung`](lean/Revertere.lean) · [`fib_ladder_exact`](lean/Revertere.lean) · [`fibStep_inv`](lean/Revertere.lean) · [`modRung_fibLifts`](lean/Revertere.lean) · [`modexp_fib_ladder`](lean/Revertere.lean) · [`sight_orbit_injective`](lean/Revertere.lean) |
 
 ## The proofs
 
-The file `lean/Revertere.lean` uses Lean 4.35.0 with no library beyond its core. It has 192 declarations, 104 of them theorems, no `sorry` and no `Classical.choice`. The 56 theorems the paper names rest on `propext` and `Quot.sound` at most, and `evidence/lean_axioms.txt` keeps the report for each. `evidence/build.txt` records the build on arm64 macOS and on x86-64 Linux, from one commit of Lean, with the same 56 reports.
+The file `lean/Revertere.lean` uses Lean 4.35.0 with no library beyond its core. It has 236 declarations, 123 of them theorems, no `sorry` and no `Classical.choice`. The 66 theorems the paper names rest on `propext` and `Quot.sound` at most, and `evidence/lean_axioms.txt` keeps the report for each. `evidence/build.txt` records the build on arm64 macOS and on x86-64 Linux, from one commit of Lean, with the same 66 reports.
 
 ## The run
 

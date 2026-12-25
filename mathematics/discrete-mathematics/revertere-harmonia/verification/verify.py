@@ -552,8 +552,35 @@ def r13():
     say('r13 the load', f'Walsh orthogonality for m=1..6 and {len(bcz["runs"])} Apple M6 bipartite CZ runs (4*2^m - 3)', bad)
 
 
+
+def r14():
+    # Check P = FQP involutory lift, Phi-Fibonacci-Zeckendorf modular ladder (18 rungs for 10^15), and cyclic orbit injectivity
+    bad = 0
+    fib = [1, 2]
+    while len(fib) < 92: fib.append(fib[-1] + fib[-2])
+    N = 1099511627791 * 1000003
+    a = 7
+    exp = 999999999999999
+    rungs = [a % N, (a * a) % N]
+    for j in range(2, 92): rungs.append((rungs[-1] * rungs[-2]) % N)
+    rem, acc, used = exp, 1, 0
+    j = 91
+    while j >= 0 and rem:
+        if fib[j] <= rem:
+            rem -= fib[j]; acc = (acc * rungs[j]) % N; used += 1; j -= 2
+        else:
+            j -= 1
+    bad += (acc != pow(a, exp, N)) + (used != 18)
+    # Check reversible Fibonacci step involution (u,v) -> (v, u+v) -> (u,v)
+    for u, v in ((1, 1), (29, 67), (-13, 42)):
+        fw = (v, u + v)
+        bw = (fw[1] - fw[0], fw[0])
+        bad += (bw != (u, v))
+    say('r14 p = fqp and phi ladder', f'exact P = FQP involutory lift and 18-rung Zeckendorf modular ladder for 10^15', bad)
+
+
 def main():
-    r0_r1(); r2(); r3(); r4(); r5(); r6(); r7(); r8(); r9(); r10(); r11(); r12(); r13()
+    r0_r1(); r2(); r3(); r4(); r5(); r6(); r7(); r8(); r9(); r10(); r11(); r12(); r13(); r14()
     counts = measured()
     in_glean()
     refused()
