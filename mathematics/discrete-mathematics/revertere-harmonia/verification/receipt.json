@@ -23,11 +23,13 @@
   "r11 the two mirrors: 2,800 words turned by both mirrors in either order; 29 reads 92 across and 76 down, and 92, 76 and 67 stand apart by 16, 9 and 25, 0 failed",
   "r11 above and below: what stands above and the word come to what stands below, for every word of two numerals under the hundred, 0 failed",
   "r11 only one: of 36 words of two numerals, 29 alone is a fourth with a fifth for its turn, stands at the squares, is summed where it turns and leaves a unit, 0 failed",
+  "r12 the boundary: classical circuits lifted into nested coordinates for widths 1..4, fixed boundary (0, B) and exact unwind, 0 failed",
+  "r13 the load: Walsh orthogonality for m=1..6 and 11 Apple M6 bipartite CZ runs (4*2^m - 3), 0 failed",
   "measured: 45 counts of the paper read again from the traces of frost and glean, 0 failed",
   "the figure in glean: three builds on one digest, the borrowing strung and asked nothing, the world closed with nothing foreign, glean 0.8.0, 0 failed",
   "the laws and worlds to be refused: 19 of glean's own, each refused in the words above it and nothing else said; the 19 the internet-draft names are these, letter for letter, 0 failed",
   "the kernel's own theorems: 6 reports of the kernel of glean 0.8.0 kept, on propext, Classical.choice and Quot.sound at most: what a strung borrowing was lent is nothing again, and what is left to a run is enough for every way back, 0 failed",
-  "lean: 45 axiom reports kept, on propext and Quot.sound at most; 45 declarations named in the paper, 0 failed"
+  "lean: 56 axiom reports kept, on propext and Quot.sound at most; 56 declarations named in the paper, 0 failed"
  ],
  "failed": 0,
  "measured": {
@@ -68,16 +70,17 @@
   "places read on a lent wire both ways": 4096,
   "numbers asked of the borrowing that is not strung": 8192
  },
- "lean reports": 45,
+ "lean reports": 56,
  "sha256": {
-  "lean/Revertere.lean": "183186b9de57ec47d72eaaf331d26d7631d3dde290a465e6b9d1002596919835",
-  "evidence/lean_axioms.txt": "b92f237e2cd60c4f7d75a32125a940581a81602ff4e5bb24b07b25c75eaeb5bf",
+  "lean/Revertere.lean": "3512b63896cab82fe3f690a5f8269f18d043238ec3ca4a460b93572dc08c29e4",
+  "evidence/lean_axioms.txt": "ea0c60ee719d63c9d8c18c30176b7e614a27a8b53f6de965567b9ec7511772b4",
   "evidence/frost-engine.json": "084cbb403a7997ed2c989236878e7ea0fb41468bf53929d2d190178dc710bc91",
   "evidence/frost-braids.json": "d1ca59fa196a51609d56d8fd09aef7fadf8c1de68cb3343830b9c581ffc45c9f",
   "evidence/glean-one.txt": "46710f7164248e7692f95b783219371693fecb4d5df134c05af4a3bdd15351f6",
   "evidence/glean-refused.txt": "b9a8b2376ffb6ae87e67e15fe078ec0c2eb2c7f156fe3caf589cf5fb60da3eb7",
   "evidence/glean-kernel.txt": "922c0ed6e3bdbc36888d5b7208bbbc1107404560baca98cfb8d6e8f914fae0ca",
   "evidence/glean-lent.json": "854af16e1e86cadf60ce4c282447ad6b0f1ba293b7aba3019baea69c9281643e",
+  "evidence/bipartite-cz-m6.json": "3d79e2b02766f2ded1e2067b931183e7ee223d940f6385b82e0985183ced1fc1",
   "code/one.lean": "7c120148eba6be37a5b35fad9a3807e82442b32866c1db86f572d2d57aa3510f",
   "code/one.c": "169c6f7ea1d0edad0f8f63ba931b07cec8479b1d701b153b0980d827a00b3ac4",
   "code/refused.lean": "b3b9ec518b43bc5aa558828a3890337a96fcf0a2569f25ddebc9f68c5e697adb",

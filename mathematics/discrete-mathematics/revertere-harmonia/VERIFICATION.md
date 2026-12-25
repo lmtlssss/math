@@ -1,6 +1,6 @@
 # Verification
 
-[Lean 4.35.0](lean/lean-toolchain) · [1 module](lean/Revertere.lean) · [133 declarations](evidence/declarations.txt) · [Axioms](evidence/lean_axioms.txt) · [Build](evidence/build.txt) · [Run](evidence/verification.txt)
+[Lean 4.35.0](lean/lean-toolchain) · [1 module](lean/Revertere.lean) · [192 declarations](evidence/declarations.txt) · [Axioms](evidence/lean_axioms.txt) · [Build](evidence/build.txt) · [Run](evidence/verification.txt)
 
 ~~~bash
 make verify
@@ -23,10 +23,12 @@ make glean
 | 10 | R10, one | [`strung_agrees`](lean/Revertere.lean) · [`strung_read`](lean/Revertere.lean) · [`even_self_turned`](lean/Revertere.lean) · [`strung_one_word`](lean/Revertere.lean) · [`one`](lean/Revertere.lean) · [`self_turned_undoes_itself`](lean/Revertere.lean) · [`self_turned_even_is_one`](lean/Revertere.lean) · [`lawful_moved`](lean/Revertere.lean) · [`moved_keeps`](lean/Revertere.lean) |
 | 10 | the figure | [`the_row`](lean/Revertere.lean) · [`figure_lawful`](lean/Revertere.lean) · [`figure_down`](lean/Revertere.lean) · [`figure_up`](lean/Revertere.lean) · [`figure_stops`](lean/Revertere.lean) · [`a_unit_is_left`](lean/Revertere.lean) |
 | 11 | R11, the lyre | [`harmonia`](lean/Revertere.lean) · [`two_mirrors`](lean/Revertere.lean) · [`the_mirrors`](lean/Revertere.lean) · [`down_by_the_word`](lean/Revertere.lean) · [`the_whole`](lean/Revertere.lean) · [`only_fourth`](lean/Revertere.lean) · [`only_squares`](lean/Revertere.lean) · [`only_meeting`](lean/Revertere.lean) · [`only_unit`](lean/Revertere.lean) · [`only_sum`](lean/Revertere.lean) |
+| 12 | R12, the boundary | [`liftClProgram_eval`](lean/Revertere.lean) · [`qRun_rewind`](lean/Revertere.lean) · [`classical_in_FBE`](lean/Revertere.lean) · [`quantum_in_FBE`](lean/Revertere.lean) · [`fixed_boundary_erasure_equivalence`](lean/Revertere.lean) |
+| 12 | R13, the load | [`totalWork_le`](lean/Revertere.lean) · [`bipartite_cz_subtrees_distinct`](lean/Revertere.lean) · [`bipartite_cz_distinct_count`](lean/Revertere.lean) · [`bipartite_cz_orthogonal`](lean/Revertere.lean) · [`bv_single_query_exact`](lean/Revertere.lean) · [`bv_classical_query_lower_bound`](lean/Revertere.lean) |
 
 ## The proofs
 
-The file `lean/Revertere.lean` uses Lean 4.35.0 with no library beyond its core. It has 133 declarations, 77 of them theorems, no `sorry` and no `Classical.choice`. The 45 theorems the paper names rest on `propext` and `Quot.sound` at most, and `evidence/lean_axioms.txt` keeps the report for each. `evidence/build.txt` records the build on arm64 macOS and on x86-64 Linux, from one commit of Lean, with the same 45 reports on both.
+The file `lean/Revertere.lean` uses Lean 4.35.0 with no library beyond its core. It has 192 declarations, 104 of them theorems, no `sorry` and no `Classical.choice`. The 56 theorems the paper names rest on `propext` and `Quot.sound` at most, and `evidence/lean_axioms.txt` keeps the report for each. `evidence/build.txt` records the build on arm64 macOS and on x86-64 Linux, from one commit of Lean, with the same 56 reports.
 
 ## The run
 

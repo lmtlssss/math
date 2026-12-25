@@ -2,13 +2,13 @@
   "schema": "colony.scribe.gate.v1",
   "version": "1.0.0",
   "file": "CHANGELOG.md",
-  "sha256": "4c990e24d6487bf48b96dd70d2a296bbe39cb14f3013bc287bed899fc25943ef",
+  "sha256": "0ae313afdfa79f832ff6336b5188c0b5fe608f8abf1957744d48b6da2bbc7e62",
   "status": "PASS",
   "checks": {
     "lint": {
       "ok": true,
       "flagged": 0,
-      "total": 18,
+      "total": 23,
       "hits": []
     },
     "operator": {
@@ -20,7 +20,7 @@
     },
     "ranker": {
       "ok": true,
-      "score": 63.66,
+      "score": 70.24,
       "hard_pass": true
     },
     "factdiff": {
@@ -43,9 +43,9 @@
         "fraction_editorial": 0.0,
         "fraction_blended": 0.0,
         "fraction_synthetic": 1.0,
-        "words": 304,
-        "paragraphs": 9,
-        "elapsed_s": 32.16,
+        "words": 436,
+        "paragraphs": 12,
+        "elapsed_s": 9.42,
         "via": "proxy"
       }
     }

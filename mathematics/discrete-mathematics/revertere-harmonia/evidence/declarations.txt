@@ -1,140 +1,192 @@
-Revertere 133
-abbrev 1
-structure 6
-def 47
-theorem 77
-inductive 2
-
-abbrev State
-structure Letter
-def agree
-structure Lawful
-def inv
-theorem inv_inv
-theorem lawful_inv
-def run
-theorem run_at
-theorem run_off
-theorem arg_run
-theorem run_inv
-theorem inv_run
-def runW
-def back
-theorem runW_append
-theorem back_cons
-theorem mem_back
-theorem returns
-theorem forth
-def image
-def preimage
-theorem adjunction
-theorem retardation_is_advancement
-theorem one_way_through
-def targets
-def footprint
-theorem runW_off
-theorem run_agree
-theorem runW_agree
-theorem target_mem_footprint
-theorem reads_mem_footprint
-theorem targets_append
-theorem mem_targets_back
-theorem lent_comes_back
-def apartL
-theorem run_comm
-theorem run_runW_comm
-theorem harmony
-def lift
-theorem octave
-theorem octave_back
-structure Mix
-structure Ins
-structure Sound
-def step
-def exec
-def letter
-def braid
-theorem lawful_letter
-theorem palindrome
-def Straight
-theorem braid_computes
-theorem contract_kept
-def dates
-theorem dates_succ
-theorem fixed_law_returns
-def iter
-theorem trace_kept
-def Distinct
-theorem mem_targets_map
-theorem off_map
-theorem together
-theorem mix_same
-def both
-def lay
-def out
-def home
-def over
-def clear
-def bow
-theorem lawful_out
-theorem lawful_home
-theorem lawful_over
-theorem lawful_clear
-theorem bow_length
-theorem the_bow
-structure Turned
-def turn
-theorem length_turn
-theorem turn_append
-theorem turn_turn
-def strung
-theorem strung_agrees
-theorem strung_read
-theorem strung_one_word
-theorem even_self_turned
-inductive Glyph
-def halfTurn
-def numerals
-theorem the_row
-def letters
-theorem back_is_turn
-theorem one
-theorem self_turned_undoes_itself
-theorem self_turned_even_is_one
-def take
-def give
-theorem lawful_take
-def moved
-theorem lawful_moved
-theorem take_keeps
-theorem give_keeps
-theorem moved_keeps
-inductive Mark
-def figure
-def before
-def after
-theorem figure_lawful
-theorem figure_down
-theorem figure_up
-theorem figure_stops
-theorem a_unit_is_left
-def digit
-def glyph
-def number
-def written
-def turners
-def whole
-theorem the_whole
-theorem down_by_the_word
-theorem only_sum
-theorem only_meeting
-theorem only_unit
-def semitones
-def across
-def down
-theorem two_mirrors
-theorem harmonia
-theorem the_mirrors
-theorem only_fourth
-theorem only_squares
-def bit
+11:abbrev State (P V : Type) := P → V
+14:structure Letter (P V : Type) where
+24:def agree (L : List P) (s t : State P V) : Prop := ∀ p, p ∈ L → s p = t p
+28:structure Lawful (l : Letter P V) : Prop where
+35:def inv (l : Letter P V) : Letter P V := { l with op := l.un, un := l.op }
+37:theorem inv_inv (l : Letter P V) : inv (inv l) = l := by cases l; rfl
+39:theorem lawful_inv {l : Letter P V} (h : Lawful l) : Lawful (inv l) := ⟨h.apart, h.form, h.forth, h.back⟩
+44:def run (l : Letter P V) (s : State P V) : State P V :=
+47:theorem run_at (l : Letter P V) (s : State P V) : run l s l.target = l.op (s l.target) (l.arg s) := by
+50:theorem run_off (l : Letter P V) (s : State P V) {p : P} (h : p ≠ l.target) : run l s p = s p := by
+53:theorem arg_run {l : Letter P V} (h : Lawful l) (s : State P V) : l.arg (run l s) = l.arg s :=
+57:theorem run_inv {l : Letter P V} (h : Lawful l) (s : State P V) : run (inv l) (run l s) = s := by
+67:theorem inv_run {l : Letter P V} (h : Lawful l) (s : State P V) : run l (run (inv l) s) = s := by
+72:def runW (w : List (Letter P V)) (s : State P V) : State P V := w.foldl (fun t l => run l t) s
+75:def back (w : List (Letter P V)) : List (Letter P V) := (w.map inv).reverse
+77:theorem runW_append (u w : List (Letter P V)) (s : State P V) : runW (u ++ w) s = runW w (runW u s) := by
+80:theorem back_cons (l : Letter P V) (w : List (Letter P V)) : back (l :: w) = back w ++ [inv l] := by
+83:theorem mem_back {w : List (Letter P V)} {m : Letter P V} (h : m ∈ back w) : ∃ l, l ∈ w ∧ m = inv l := by
+89:theorem returns : ∀ (w : List (Letter P V)), (∀ l, l ∈ w → Lawful l) → ∀ s : State P V, runW (back w) (runW w s) = s
+100:theorem forth : ∀ (w : List (Letter P V)), (∀ l, l ∈ w → Lawful l) → ∀ s : State P V, runW w (runW (back w) s) = s
+116:def image (U : S → S) (A : S → Prop) : S → Prop := fun y => ∃ x, A x ∧ U x = y
+117:def preimage (U : S → S) (B : S → Prop) : S → Prop := fun x => B (U x)
+120:theorem adjunction (U : S → S) (A B : S → Prop) : (∀ y, image U A y → B y) ↔ (∀ x, A x → preimage U B x) :=
+124:theorem retardation_is_advancement {U U' : S → S} (h1 : ∀ x, U' (U x) = x) (h2 : ∀ y, U (U' y) = y) (B : S → Prop) :
+136:theorem one_way_through {U U' : S → S} (h1 : ∀ x, U' (U x) = x) (h2 : ∀ y, U (U' y) = y) (x : S) :
+146:def targets : List (Letter P V) → List P
+151:def footprint : List (Letter P V) → List P
+155:theorem runW_off : ∀ (w : List (Letter P V)) (s : State P V) (p : P), p ∉ targets w → runW w s p = s p
+163:theorem run_agree {l : Letter P V} (hl : Lawful l) {L : List P} (hL : ∀ q, q ∈ l.reads → q ∈ L) {s t : State P V}
+171:theorem runW_agree : ∀ (w : List (Letter P V)), (∀ l, l ∈ w → Lawful l) → ∀ (L : List P),
+178:theorem target_mem_footprint : ∀ (w : List (Letter P V)) (p : P), p ∈ targets w → p ∈ footprint w
+187:theorem reads_mem_footprint : ∀ (w : List (Letter P V)) (l : Letter P V), l ∈ w → ∀ q, q ∈ l.reads → q ∈ footprint w
+196:theorem targets_append (u w : List (Letter P V)) : targets (u ++ w) = targets u ++ targets w := by
+201:theorem mem_targets_back : ∀ (w : List (Letter P V)) (p : P), p ∈ targets (back w) → p ∈ targets w
+214:theorem lent_comes_back {b r : List (Letter P V)} (hb : ∀ l, l ∈ b → Lawful l)
+243:def apartL (l m : Letter P V) : Prop := l.target ≠ m.target ∧ l.target ∉ m.reads ∧ m.target ∉ l.reads
+245:theorem run_comm {l m : Letter P V} (hl : Lawful l) (hm : Lawful m) (h : apartL l m) (s : State P V) :
+258:theorem run_runW_comm {l : Letter P V} (hl : Lawful l) : ∀ (w : List (Letter P V)), (∀ m, m ∈ w → Lawful m) →
+267:theorem harmony : ∀ (u w : List (Letter P V)), (∀ l, l ∈ u → Lawful l) → (∀ m, m ∈ w → Lawful m) →
+276:def lift {I : Type} (w : List (Letter P V)) (N : I → State P V) : I → State P V := fun i => runW w (N i)
+279:theorem octave {I : Type} {w : List (Letter P V)} (h : ∀ l, l ∈ w → Lawful l) (N : I → State P V) :
+287:theorem octave_back {X Y : Type} {A A' : X → X} {B B' : Y → Y} {E : Y → X} (h : ∀ y, A (E y) = E (B y))
+298:structure Mix (V : Type) where
+305:structure Ins (P V : Type) where
+310:structure Sound (i : Ins P V) : Prop where
+315:def step (i : Ins P V) (s : State P V) : State P V := fun p => if p = i.wire then i.f s else s p
+316:def exec (prog : List (Ins P V)) (s : State P V) : State P V := prog.foldl (fun t i => step i t) s
+319:def letter (M : Mix V) (i : Ins P V) : Letter P V :=
+321:def braid (M : Mix V) (prog : List (Ins P V)) : List (Letter P V) := prog.map (letter M)
+323:theorem lawful_letter (M : Mix V) {i : Ins P V} (h : Sound i) : Lawful (letter M i) :=
+327:theorem palindrome (M : Mix V) : ∀ prog : List (Ins P V), back (braid M prog) = (braid M prog).reverse
+335:def Straight : List (Ins P V) → Prop
+340:theorem braid_computes (M : Mix V) : ∀ (prog : List (Ins P V)), Straight prog → ∀ s : State P V,
+362:theorem contract_kept (M : Mix V) {prog : List (Ins P V)} (hs : Straight prog) (hsound : ∀ i, i ∈ prog → Sound i)
+383:def dates (w : List (Letter P V)) : Nat → State P V → State P V
+387:theorem dates_succ (w : List (Letter P V)) : ∀ (k : Nat) (s : State P V), dates w (k + 1) s = runW w (dates w k s)
+394:theorem fixed_law_returns {w : List (Letter P V)} (h : ∀ l, l ∈ w → Lawful l) : ∀ (k : Nat) (s : State P V),
+404:def iter {X : Type} (f : X → X) : Nat → X → X
+410:theorem trace_kept {S M : Type} (cross : S → S) (D : S → M) (F : M → M) (B : S → Prop)
+425:def Distinct {I : Type} : List I → Prop
+429:theorem mem_targets_map {I Q : Type} [DecidableEq Q] (mk : I → Letter Q V) :
+439:theorem off_map {I Q : Type} [DecidableEq Q] (mk : I → Letter Q V) (ps : List I) (s : State Q V) (z : Q)
+446:theorem together {I Q : Type} [DecidableEq Q] (mk : I → Letter Q V) :
+468:theorem mix_same (M : Mix V) (a : V) : M.mix a a = M.zero := by
+476:def both (a b : State P V) : State (Sum P P) V := fun z => match z with
+481:def lay (M : Mix V) (x : State P V) : State (Sum P P) V := both x (fun _ => M.zero)
+485:def out (M : Mix V) (ps : List P) (F : State P V → State P V) (p : P) : Letter (Sum P P) V :=
+487:def home (M : Mix V) (ps : List P) (G : State P V → State P V) (p : P) : Letter (Sum P P) V :=
+489:def over (M : Mix V) (p : P) : Letter (Sum P P) V := letter M ⟨.inl p, [.inr p], fun s => s (.inr p)⟩
+490:def clear (M : Mix V) (p : P) : Letter (Sum P P) V := letter M ⟨.inr p, [.inl p], fun s => s (.inl p)⟩
+492:def bow (M : Mix V) (ps : List P) (F G : State P V → State P V) : List (Letter (Sum P P) V) :=
+495:theorem lawful_out (M : Mix V) (ps : List P) (hall : ∀ p, p ∈ ps) (F : State P V → State P V) (p : P) :
+504:theorem lawful_home (M : Mix V) (ps : List P) (hall : ∀ p, p ∈ ps) (G : State P V → State P V) (p : P) :
+513:theorem lawful_over (M : Mix V) (p : P) : Lawful (over M p) := by
+517:theorem lawful_clear (M : Mix V) (p : P) : Lawful (clear M p) := by
+521:theorem bow_length (M : Mix V) (ps : List P) (F G : State P V → State P V) : (bow M ps F G).length = 4 * ps.length := by
+527:theorem the_bow (M : Mix V) (ps : List P) (hd : Distinct ps) (hall : ∀ p, p ∈ ps)
+590:structure Turned (A : Type) where
+597:def turn (T : Turned A) (w : List A) : List A := (w.map T.t).reverse
+599:theorem length_turn (T : Turned A) (w : List A) : (turn T w).length = w.length := by simp [turn]
+601:theorem turn_append (T : Turned A) (u w : List A) : turn T (u ++ w) = turn T w ++ turn T u := by simp [turn]
+603:theorem turn_turn (T : Turned A) : ∀ w : List A, turn T (turn T w) = w
+611:def strung (T : Turned A) (w : List A) : List A := w ++ turn T w
+614:theorem strung_agrees (T : Turned A) (w : List A) : turn T (strung T w) = strung T w := by
+618:theorem strung_read (T : Turned A) (w r : List A) :
+623:theorem strung_one_word (T : Turned A) (u v : List A) (h : strung T u = strung T v) : u = v := by
+631:theorem even_self_turned (T : Turned A) (w : List A) (h : turn T w = w) (he : w.length % 2 = 0) :
+647:inductive Glyph where
+651:def halfTurn : Glyph → Glyph
+655:def numerals : Turned Glyph := ⟨halfTurn, fun a => by cases a <;> rfl⟩
+658:theorem the_row : strung numerals [.g2, .g9] = [.g2, .g9, .g6, .g7] := rfl
+664:def letters (P V : Type) : Turned (Letter P V) := ⟨inv, inv_inv⟩
+666:theorem back_is_turn (w : List (Letter P V)) : back w = turn (letters P V) w := rfl
+669:theorem one {w : List (Letter P V)} (h : ∀ l, l ∈ w → Lawful l) (s : State P V) :
+675:theorem self_turned_undoes_itself {w : List (Letter P V)} (h : ∀ l, l ∈ w → Lawful l) (hb : back w = w)
+682:theorem self_turned_even_is_one {w : List (Letter P V)} (h : ∀ l, l ∈ w → Lawful l) (hb : back w = w)
+690:def take (x y : P) : Letter P Int :=
+694:def give (x y : P) : Letter P Int := inv (take x y)
+696:theorem lawful_take {x y : P} (h : x ≠ y) : Lawful (take x y) :=
+701:def moved (w : List (Bool × P × P)) : List (Letter P Int) :=
+704:theorem lawful_moved (w : List (Bool × P × P)) (h : ∀ m, m ∈ w → m.2.1 ≠ m.2.2) :
+714:theorem take_keeps {x y : P} (h : x ≠ y) (s : State P Int) (d : Int) :
+736:theorem give_keeps {x y : P} (h : x ≠ y) (s : State P Int) (d : Int) :
+759:theorem moved_keeps : ∀ (w : List (Bool × P × P)), (∀ m, m ∈ w → m.2.1 ≠ m.2.2) → ∀ (s : State P Int) (d : Int),
+775:inductive Mark where
+781:def figure : List (Bool × Mark × Mark) :=
+785:def before : State Mark Int := fun m => match m with
+787:def after : State Mark Int := fun m => match m with
+790:theorem figure_lawful : ∀ l, l ∈ moved figure → Lawful l := lawful_moved figure (by decide)
+793:theorem figure_down : runW (moved figure) before = after := by
+797:theorem figure_up : runW (back (moved figure)) after = before := by
+801:theorem figure_stops :
+807:theorem a_unit_is_left (d : Int) (h4 : d ∣ 4) (h29 : d ∣ 29) (h67 : d ∣ 67) : d ∣ 1 := by
+821:def digit : Glyph → Nat
+826:def glyph : Nat → Glyph
+830:def number : List Glyph → Nat := List.foldl (fun n g => 10 * n + digit g) 0
+833:def written (n : Nat) : List Glyph :=
+838:def turners : List Glyph := [.g1, .g2, .g6, .g7, .g8, .g9]
+841:def whole : Nat := 100
+846:theorem the_whole :
+855:theorem down_by_the_word (w v : Nat) (h : w + v ≤ whole) : (whole - (w + v)) + w = whole - v := by
+860:theorem only_sum : ∀ x ∈ turners, ∀ y ∈ turners,
+865:theorem only_meeting : ∀ x ∈ turners, ∀ y ∈ turners,
+870:theorem only_unit : ∀ x ∈ turners, ∀ y ∈ turners, number [x, y] + number (turn numerals [x, y]) ≤ whole →
+877:def semitones : Nat := 12
+880:def across {A : Type} (w : List A) : List A := w.reverse
+883:def down {A : Type} (T : Turned A) (w : List A) : List A := w.map T.t
+886:theorem two_mirrors {A : Type} (T : Turned A) (w : List A) :
+899:theorem harmonia :
+908:theorem the_mirrors :
+914:theorem only_fourth : ∀ x ∈ turners, ∀ y ∈ turners,
+918:theorem only_squares : ∀ x ∈ turners, ∀ y ∈ turners,
+925:def bit : Mix Bool := ⟨false, xor, fun a => by cases a <;> rfl, fun v a => by cases v <;> cases a <;> rfl⟩
+1031:def qAddr : Nat → Type
+1036:def qNested (A : Type) : Nat → Type
+1040:def qSplit {A : Type} : (n : Nat) → (qAddr n → A) → qNested A n
+1044:def qJoin {A : Type} : (n : Nat) → qNested A n → (qAddr n → A)
+1048:theorem qJoin_split {A : Type} (n : Nat) (f : qAddr n → A) : qJoin n (qSplit n f) = f := by
+1057:theorem qSplit_join {A : Type} (n : Nat) (t : qNested A n) : qSplit n (qJoin n t) = t := by
+1066:def qGate {A : Type} (n : Nat) (g : (qAddr n → A) → (qAddr n → A)) (t : qNested A n) : qNested A n :=
+1069:theorem qGate_evolve {A : Type} (n : Nat) (g : (qAddr n → A) → (qAddr n → A)) (t : qNested A n) :
+1072:theorem qGate_rewind {A : Type} (n : Nat) (g inv : (qAddr n → A) → (qAddr n → A))
+1077:def qAddrDecEq : (m : Nat) → DecidableEq (qAddr m)
+1090:structure ClPerm (n : Nat) where
+1096:abbrev ClProgram (n : Nat) := List (ClPerm n)
+1098:def clRunAddr {n : Nat} (p : ClProgram n) (x : qAddr n) : qAddr n :=
+1102:structure QOp (A : Type) (n : Nat) where
+1108:abbrev QProgram (A : Type) (n : Nat) := List (QOp A n)
+1110:def QOp.swap {A : Type} {n : Nat} (g : QOp A n) : QOp A n :=
+1113:def qAdjoint {A : Type} {n : Nat} (p : QProgram A n) : QProgram A n :=
+1116:def qFlat {A : Type} {n : Nat} (p : QProgram A n) (s : qAddr n → A) : qAddr n → A :=
+1119:def qRun {A : Type} {n : Nat} (p : QProgram A n) (t : qNested A n) : qNested A n :=
+1122:def liftPerm (A : Type) {n : Nat} (g : ClPerm n) : QOp A n where
+1128:def liftClProgram (A : Type) {n : Nat} (p : ClProgram n) : QProgram A n :=
+1131:theorem qFlat_append {A : Type} {n : Nat} (p q : QProgram A n) (s : qAddr n → A) :
+1135:theorem qAdjoint_append {A : Type} {n : Nat} (p q : QProgram A n) :
+1139:theorem qAdjoint_cons {A : Type} {n : Nat} (g : QOp A n) (p : QProgram A n) :
+1143:theorem qRead_run {A : Type} {n : Nat} (p : QProgram A n) (t : qNested A n) :
+1151:theorem qRun_eq_gate {A : Type} {n : Nat} (p : QProgram A n) (t : qNested A n) :
+1155:theorem qFlat_rewind {A : Type} {n : Nat} (p : QProgram A n) (s : qAddr n → A) :
+1164:theorem qRun_rewind {A : Type} {n : Nat} (p : QProgram A n) (t : qNested A n) :
+1169:theorem liftClProgram_eval (A : Type) {n : Nat} (p : ClProgram n) (s : qAddr n → A) (x : qAddr n) :
+1184:structure ErasureAccount where
+1189:def boundaryExecute {A Out : Type} {n : Nat} (B : Nat)
+1197:def InFBE {A Out : Type} {n : Nat} (B : Nat)
+1201:theorem quantum_in_FBE {A Out : Type} {n : Nat} (B : Nat)
+1206:theorem classical_in_FBE {A Out : Type} {n : Nat} (B : Nat)
+1212:theorem fixed_boundary_erasure_equivalence {A Out₁ Out₂ : Type} {n₁ n₂ : Nat} (B : Nat)
+1221:def stepWork (levelCounts : List Nat) : Nat := levelCounts.foldl (· + ·) 0
+1223:def totalWork (trace : List (List Nat)) : Nat :=
+1234:theorem stepWork_le (counts : List Nat) (R : Nat) (hb : ∀ c ∈ counts, c ≤ R) :
+1248:theorem totalWork_le (trace : List (List Nat)) (n R : Nat)
+1264:def dotBool : (m : Nat) → qAddr m → qAddr m → Bool
+1268:def dotSign (m : Nat) (x y : qAddr m) : Int :=
+1271:def allQAddrs : (m : Nat) → List (qAddr m)
+1277:theorem allQAddrs_length (m : Nat) : (allQAddrs m).length = 2 ^ m := by
+1296:theorem allQAddrs_nodup (m : Nat) : (allQAddrs m).Nodup := by
+1313:def zeroQAddr : (m : Nat) → qAddr m
+1323:theorem exists_separating_probe :
+1339:theorem bipartite_cz_subtrees_distinct (m : Nat) (x₁ x₂ : qAddr m)
+1356:def bipartiteSubtrees (m : Nat) : List (qNested Int m) :=
+1359:theorem bipartite_cz_distinct_count (m : Nat) :
+1366:def innerProd (m : Nat) (f g : qAddr m → Int) : Int :=
+1424:theorem bipartite_cz_orthogonal (m : Nat) (x₁ x₂ : qAddr m) :
+1494:theorem bv_single_query_exact (m : Nat) (s t : qAddr m) :
+1498:inductive DetTree (m : Nat) where
+1502:def DetTree.depth : DetTree m → Nat
+1506:def DetTree.eval (O : qAddr m → Bool) : DetTree m → qAddr m
+1510:def DetTree.outputs : DetTree m → List (qAddr m)
+1514:theorem DetTree.eval_mem_outputs (T : DetTree m) (O : qAddr m → Bool) :
+1522:theorem DetTree.outputs_length_le (T : DetTree m) :
+1611:theorem bv_classical_query_lower_bound (m : Nat) (T : DetTree m) (hd : T.depth < m) :

@@ -60,7 +60,7 @@
 
 \title{\vspace{-11mm}\LARGE revertere harmonia\\[9pt]\normalsize harmonic programming linguistics for reversible state computation}
 \author{{\authorsymbol 🜘}\,lmtlssss\,{\authorsymbol 🜐}}
-\date{24 December 2026\\[3pt]\small Version 1.1.0\quad\textperiodcentered\quad \href{https://doi.org/10.5281/zenodo.25614284}{10.5281/zenodo.25614284}}
+\date{25 December 2026\\[3pt]\small Version 1.2.0\quad\textperiodcentered\quad \href{https://doi.org/10.5281/zenodo.25609327}{10.5281/zenodo.25609327}}
 
 \begin{document}
 \maketitle\thispagestyle{plain}
@@ -72,7 +72,7 @@ Where an evolution has a way back, the retarding future of a terminal set is the
 
 On a world with as many lent places as it has places, every bijection of the states is a lawful word of four letters for each place, strung of the bijection and of its own way back; the lawful words are the bijections, all of them and nothing else. The harmonious function takes a word to the sentence made of the word and its turn. That sentence is its own turn, every even sentence that is its own turn is made so from exactly one word, and it leaves every place as it was. One figure says this in numerals: 29, turned, reads 67, and 67 less 29, less 33, less 4, is 1. Counted by twelves the figure is a tuning: the word is a fourth and its turn a fifth, eight octaves together, and the turn of the word is its inversion in the octave.
 
-These are Theorems~R0 to~R11, machine-checked in Lean~4 on \code{propext} and \code{Quot.sound} at most. The language is glean, the law language of softspace, and the theorems are its grammar. Measured apart from them, glean reads as closed worlds 59,336 methods of a shipped game's engine, and each says what the Java machine says in 4,172,004 numbers of 4,172,004, with 14,014,592 lent places looked at and every one of them nothing again. Since version~0.8.0 the kernel of glean decides Theorem~R4 from the form of a borrowing, and the run of a strung borrowing is asked nothing.
+Lifting finite reversible classical circuits into nested \code{qbit} coordinates places every finite classical and every finite quantum program in the same fixed-boundary erasure class with zero interior erasure and fixed boundary cost, independent of width and circuit length. Sequential dynamic load stands in its own column: bounded subtree multiplicity keeps work linear in depth and width, whereas depth-2 bipartite CZ entanglement forces $2^m$ pairwise distinct orthogonal subtrees and separates one quantum Walsh query from adaptive classical decision trees. These are Theorems~R0 to~R13, machine-checked in Lean~4 on \code{propext} and \code{Quot.sound} at most. The language is glean, the law language of softspace, and the theorems are its grammar. Measured apart from them, glean reads as closed worlds 59,336 methods of a shipped game's engine, and each says what the Java machine says in 4,172,004 numbers of 4,172,004, with 14,014,592 lent places looked at and every one of them nothing again. Since version~0.8.0 the kernel of glean decides Theorem~R4 from the form of a borrowing, and the run of a strung borrowing is asked nothing.
 \end{abstract}
 
 \begingroup\small\raggedright
@@ -458,6 +458,30 @@ The bow of Section~\ref{sec:bow} gives back what it was given. The lyre is the s
 
 \endgroup
 \clearpage
+\section{The boundary and the load}\label{sec:boundary}
+
+Classical complexity counts the sequential steps a machine takes on a tape. Reversible physics counts the bits erased inside the machine between entry and exit. Under an irreversible substrate those two counts grew together, because every gate overwrote a register and paid for the overwrite in heat.
+
+In glean and qbit~\cite{qbit} those two counts live in separate columns. Every interior transition acts as a bijection on nested binary coordinates $S U J$, and every lent wire returns empty by its form. We lift every finite reversible classical program \code{ClProgram n} into a finite nested quantum program \code{QProgram A n} through \code{liftClProgram} (\code{liftClProgram\_eval}), run either program forward, record one readout across a fixed $B$-bit boundary, and run \code{qAdjoint} back to recover the interior intact (\code{qRun\_rewind}).
+
+\begin{theorem}[Fixed-boundary erasure equivalence]{R12}
+For every fixed boundary size $B$, every pair of finite widths $n_1, n_2$, every finite reversible classical program \code{cp : ClProgram n\textsubscript{1}} with readout $r_1$, and every finite quantum program \code{qp : QProgram A n\textsubscript{2}} with readout $r_2$, both executions return their interior state identically and lie in the fixed-boundary erasure class \code{InFBE B} with identical erasure account $(0, B)$, independent of width and gate count (\code{classical\_in\_FBE}, \code{quantum\_in\_FBE}, \code{fixed\_boundary\_erasure\_equivalence}).
+\end{theorem}
+
+On the physical boundary-erasure axis, finite classical and quantum computation collapse into one class at a fixed boundary cost. Sequential dynamic work stands apart in its own column, governed by three bounds proved over the same nested coordinate type.
+
+\begin{theorem}[Dynamic-load separation]{R13}
+Keeping boundary erasure fixed at $(0, B)$ leaves sequential dynamic work governed by:
+\begin{enumerate}
+  \item[(a)] \emph{Bounded multiplicity (\code{totalWork\_le}).} Across $T$ nested steps over $n$ levels holding at most $R$ distinct subtrees per level, total subtree evaluations stay within $T \cdot n \cdot R$.
+  \item[(b)] \emph{Bipartite entanglement rank (\code{bipartite\_cz\_subtrees\_distinct}, \code{bipartite\_cz\_distinct\_count}, \code{bipartite\_cz\_orthogonal}).} For every $m \ge 1$, the depth-2, $3m$-gate bipartite CZ state $(-1)^{x \cdot y}$ on $2m$ sites yields $2^m$ pairwise distinct canonical right subtrees in \code{qNested Int m} whose Walsh vectors are pairwise orthogonal with squared norm $2^m$.
+  \item[(c)] \emph{Constructive oracle separation (\code{bv\_single\_query\_exact}, \code{bv\_classical\_query\_lower\_bound}).} Over \code{qAddr m}, one Walsh-Hadamard query places weight $2^m$ strictly on the hidden string $s$, while every adaptive deterministic classical decision tree of depth strictly less than $m$ fails on at least one string $s$.
+\end{enumerate}
+\end{theorem}
+
+On Apple~M6 silicon, qbit's nested C11 runner confirms both columns side by side. At bounded cross-cut rank, \code{depth} evaluates 65,536 active sites and 65,538 reversible gates inside one fixed 4,096-byte boundary page and one 237,600-byte pbit bank (327,678 peak nodes, restored intact). On the depth-2 bipartite CZ family of Theorem~R13(b) across $m = 1 \dots 11$ ($n = 2m$, $3m$ gates), the boundary page stays fixed at 4,096 bytes and every run restores intact, while live inner nodes follow $4 \cdot 2^m - 3$ (5 nodes at $m = 1$ to 8,189 nodes and 4.001\,ms at $m = 11$; peak nodes $5 \cdot 2^m - 2$, recorded in \code{evidence/bipartite-cz-m6.json}). Theorem~R12 settles equivalence on the boundary-erasure axis; Theorem~R13 isolates the $2^m$ bipartite entanglement rank barrier that governs the sequential step-count axis between $\mathrm{P}$ and $\mathrm{BQP}$.
+
+\clearpage
 \section{glean}\label{sec:glean}
 
 The calculus is glean with its particulars removed, and each part of it has a name there.
@@ -567,7 +591,7 @@ And the contract of Section~\ref{sec:contract} is kept here by braids run on an 
 \clearpage
 \section{Conclusion}
 
-A letter turns one place by what other places say, and is lawful by its form (Theorem~R0). A word of lawful letters is a bijection, and its way back is the same word read backwards with every letter inverted, written without asking what any letter means (Theorems~R1 and~R2). Where there is a way back, retardation is advancement, and the meeting that~\cite{ars} and~\cite{principia} call Da'at is carried along one trajectory through each state (Theorem~R3). A braid on lent places, a reading apart from it, and the braid's way back leave nothing in the world but the reading (Theorem~R4). Words that stand apart sound together, and worlds that keep time going out keep it coming back (Theorems~R5 and~R6). An ordinary program laid on wires that are nothing makes what the ordinary machine makes and is its own way back read backwards, so the contract of~\cite{closure} and~\cite{native} is kept and the history it allows is returned (Theorem~R7). A fixed law run date after date returns date for date, and its contract composes (Theorem~R8). Every bijection of a world is a word strung of the bijection and of its way back (Theorem~R9). A word followed by its turn is its own turn, and is one (Theorem~R10). Counted by twelves a word and its turn are a fourth and a fifth, and the turn of the word is its inversion in the octave (Theorem~R11).
+A letter turns one place by what other places say, and is lawful by its form (Theorem~R0). A word of lawful letters is a bijection, and its way back is the same word read backwards with every letter inverted, written without asking what any letter means (Theorems~R1 and~R2). Where there is a way back, retardation is advancement, and the meeting that~\cite{ars} and~\cite{principia} call Da'at is carried along one trajectory through each state (Theorem~R3). A braid on lent places, a reading apart from it, and the braid's way back leave nothing in the world but the reading (Theorem~R4). Words that stand apart sound together, and worlds that keep time going out keep it coming back (Theorems~R5 and~R6). An ordinary program laid on wires that are nothing makes what the ordinary machine makes and is its own way back read backwards, so the contract of~\cite{closure} and~\cite{native} is kept and the history it allows is returned (Theorem~R7). A fixed law run date after date returns date for date, and its contract composes (Theorem~R8). Every bijection of a world is a word strung of the bijection and of its way back (Theorem~R9). A word followed by its turn is its own turn, and is one (Theorem~R10). Counted by twelves a word and its turn are a fourth and a fifth, and the turn of the word is its inversion in the octave (Theorem~R11). Every finite reversible classical circuit and every finite quantum circuit share the same fixed-boundary erasure class with zero interior erasure (Theorem~R12). Sequential dynamic work stands apart in its own column, linear under bounded subtree multiplicity and lower-bounded by $2^m$ orthogonal subtrees on depth-2 bipartite CZ entanglement alongside constructive Walsh oracle separation (Theorem~R13).
 
 \medskip
 The bow is the oldest machine that stores what it is given and gives all of it back, and the lyre is the same frame strung to be heard. Heraclitus saw that the two pulls at variance were one agreement, and that those who did not understand it were hearing a quarrel. A sentence of this language is the same frame. What it does and what undoes it are one word, read from the two sides of the table.
@@ -612,7 +636,15 @@ R11, the lyre: (a) & \code{harmonia} & none\\
 \phantom{R11, the lyre: }(b) & \code{two\_mirrors}, \code{the\_mirrors} & \code{propext}, \code{Quot.sound}\\
 \phantom{R11, the lyre: }(c) & \code{down\_by\_the\_word}, \code{the\_whole} & \code{propext}, \code{Quot.sound}\\
 \phantom{R11, the lyre: }(d) & \code{only\_fourth}, \code{only\_squares}, \code{only\_meeting}, & none\\
-& \code{only\_unit}, \code{only\_sum} & \\
+& \code{only\_unit}, \code{only\_sum} & \\\addlinespace[3pt]
+R12, the boundary & \code{liftClProgram\_eval}, \code{qRun\_rewind}, & \code{propext}, \code{Quot.sound}\\
+& \code{classical\_in\_FBE}, \code{quantum\_in\_FBE}, & \\
+& \code{fixed\_boundary\_erasure\_equivalence} & \\addlinespace[3pt]
+R13, the load: (a) & \code{totalWork\_le} & \code{propext}, \code{Quot.sound}\\
+\phantom{R13, the load: }(b) & \code{bipartite\_cz\_subtrees\_distinct}, & \code{propext}, \code{Quot.sound}\\
+& \code{bipartite\_cz\_distinct\_count}, \code{bipartite\_cz\_orthogonal} & \\
+\phantom{R13, the load: }(c) & \code{bv\_single\_query\_exact}, & \code{propext}, \code{Quot.sound}\\
+& \code{bv\_classical\_query\_lower\_bound} & \\
 \bottomrule
 \end{tabular}
 \end{center}

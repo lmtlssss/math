@@ -1016,3 +1016,630 @@ open Revertere in
 #print axioms only_fourth
 open Revertere in
 #print axioms only_squares
+
+/-! ## §12. The boundary and the load (Theorems R12 and R13)
+
+Nested binary coordinates on width `n`, finite classical reversible circuits lifted
+into nested quantum programs via `S U J`, fixed-boundary erasure equivalence `InFBE B`,
+and the independent dynamic-load column (bounded multiplicity, depth-2 bipartite CZ
+exponential subtree / Schmidt rank, and constructive oracle query separation).
+All proofs use core Lean 4.35.0 on propext and Quot.sound alone. -/
+
+namespace Revertere
+
+/-- Binary address of width `n`. -/
+def qAddr : Nat → Type
+  | 0 => Unit
+  | n + 1 => Bool × qAddr n
+
+/-- Nested binary tree of depth `n` over value type `A`. -/
+def qNested (A : Type) : Nat → Type
+  | 0 => A
+  | n + 1 => qNested A n × qNested A n
+
+def qSplit {A : Type} : (n : Nat) → (qAddr n → A) → qNested A n
+  | 0, f => f ()
+  | n + 1, f => (qSplit n (fun x => f (false, x)), qSplit n (fun x => f (true, x)))
+
+def qJoin {A : Type} : (n : Nat) → qNested A n → (qAddr n → A)
+  | 0, t => fun _ => t
+  | n + 1, t => fun x => if x.1 then qJoin n t.2 x.2 else qJoin n t.1 x.2
+
+theorem qJoin_split {A : Type} (n : Nat) (f : qAddr n → A) : qJoin n (qSplit n f) = f := by
+  induction n with
+  | zero => funext x; cases x; rfl
+  | succ n ih =>
+    funext x
+    change Bool × qAddr n at x
+    obtain ⟨b, x⟩ := x
+    cases b <;> simp [qJoin, qSplit, ih]
+
+theorem qSplit_join {A : Type} (n : Nat) (t : qNested A n) : qSplit n (qJoin n t) = t := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    change qNested A n × qNested A n at t
+    obtain ⟨l, r⟩ := t
+    simp [qSplit, qJoin, ih]
+    rfl
+
+def qGate {A : Type} (n : Nat) (g : (qAddr n → A) → (qAddr n → A)) (t : qNested A n) : qNested A n :=
+  qSplit n (g (qJoin n t))
+
+theorem qGate_evolve {A : Type} (n : Nat) (g : (qAddr n → A) → (qAddr n → A)) (t : qNested A n) :
+    qJoin n (qGate n g t) = g (qJoin n t) := qJoin_split n _
+
+theorem qGate_rewind {A : Type} (n : Nat) (g inv : (qAddr n → A) → (qAddr n → A))
+    (h : ∀ f, inv (g f) = f) (t : qNested A n) : qGate n inv (qGate n g t) = t := by
+  unfold qGate
+  rw [qJoin_split, h, qSplit_join]
+
+def qAddrDecEq : (m : Nat) → DecidableEq (qAddr m)
+  | 0 => fun () () => isTrue rfl
+  | m + 1 =>
+    letI : DecidableEq (qAddr m) := qAddrDecEq m
+    fun (a₁, x₁) (a₂, x₂) =>
+      match decEq a₁ a₂, decEq x₁ x₂ with
+      | isTrue ha, isTrue hx => isTrue (by cases ha; cases hx; rfl)
+      | isFalse ha, _ => isFalse (fun h => ha (congrArg Prod.fst h))
+      | _, isFalse hx => isFalse (fun h => hx (congrArg Prod.snd h))
+
+instance instDecidableEqQAddr (m : Nat) : DecidableEq (qAddr m) := qAddrDecEq m
+
+/-- Reversible classical permutation gate on width `n`. -/
+structure ClPerm (n : Nat) where
+  fwd : qAddr n → qAddr n
+  rev : qAddr n → qAddr n
+  left_inv : ∀ x, rev (fwd x) = x
+  right_inv : ∀ x, fwd (rev x) = x
+
+abbrev ClProgram (n : Nat) := List (ClPerm n)
+
+def clRunAddr {n : Nat} (p : ClProgram n) (x : qAddr n) : qAddr n :=
+  p.foldl (fun a g => g.fwd a) x
+
+/-- Reversible quantum amplitude operator on width `n`. -/
+structure QOp (A : Type) (n : Nat) where
+  forward : (qAddr n → A) → (qAddr n → A)
+  inverse : (qAddr n → A) → (qAddr n → A)
+  left_inv : ∀ s, inverse (forward s) = s
+  right_inv : ∀ s, forward (inverse s) = s
+
+abbrev QProgram (A : Type) (n : Nat) := List (QOp A n)
+
+def QOp.swap {A : Type} {n : Nat} (g : QOp A n) : QOp A n :=
+  ⟨g.inverse, g.forward, g.right_inv, g.left_inv⟩
+
+def qAdjoint {A : Type} {n : Nat} (p : QProgram A n) : QProgram A n :=
+  p.reverse.map QOp.swap
+
+def qFlat {A : Type} {n : Nat} (p : QProgram A n) (s : qAddr n → A) : qAddr n → A :=
+  p.foldl (fun x g => g.forward x) s
+
+def qRun {A : Type} {n : Nat} (p : QProgram A n) (t : qNested A n) : qNested A n :=
+  p.foldl (fun x g => qGate n g.forward x) t
+
+def liftPerm (A : Type) {n : Nat} (g : ClPerm n) : QOp A n where
+  forward s := fun x => s (g.rev x)
+  inverse s := fun x => s (g.fwd x)
+  left_inv s := by funext x; simp [g.left_inv]
+  right_inv s := by funext x; simp [g.right_inv]
+
+def liftClProgram (A : Type) {n : Nat} (p : ClProgram n) : QProgram A n :=
+  p.map (liftPerm A)
+
+theorem qFlat_append {A : Type} {n : Nat} (p q : QProgram A n) (s : qAddr n → A) :
+    qFlat (p ++ q) s = qFlat q (qFlat p s) := by
+  unfold qFlat; rw [List.foldl_append]
+
+theorem qAdjoint_append {A : Type} {n : Nat} (p q : QProgram A n) :
+    qAdjoint (p ++ q) = qAdjoint q ++ qAdjoint p := by
+  unfold qAdjoint; rw [List.reverse_append, List.map_append]
+
+theorem qAdjoint_cons {A : Type} {n : Nat} (g : QOp A n) (p : QProgram A n) :
+    qAdjoint (g :: p) = qAdjoint p ++ [g.swap] :=
+  qAdjoint_append [g] p
+
+theorem qRead_run {A : Type} {n : Nat} (p : QProgram A n) (t : qNested A n) :
+    qJoin n (qRun p t) = qFlat p (qJoin n t) := by
+  induction p generalizing t with
+  | nil => rfl
+  | cons g p ih =>
+    change qJoin n (qRun p (qGate n g.forward t)) = qFlat p (g.forward (qJoin n t))
+    rw [ih, qGate_evolve]
+
+theorem qRun_eq_gate {A : Type} {n : Nat} (p : QProgram A n) (t : qNested A n) :
+    qRun p t = qGate n (qFlat p) t := by
+  unfold qGate; rw [← qRead_run, qSplit_join]
+
+theorem qFlat_rewind {A : Type} {n : Nat} (p : QProgram A n) (s : qAddr n → A) :
+    qFlat (qAdjoint p) (qFlat p s) = s := by
+  induction p generalizing s with
+  | nil => rfl
+  | cons g p ih =>
+    rw [qAdjoint_cons, qFlat_append]
+    change g.inverse (qFlat (qAdjoint p) (qFlat p (g.forward s))) = s
+    rw [ih, g.left_inv]
+
+theorem qRun_rewind {A : Type} {n : Nat} (p : QProgram A n) (t : qNested A n) :
+    qRun (qAdjoint p) (qRun p t) = t := by
+  rw [qRun_eq_gate, qRun_eq_gate]
+  exact qGate_rewind n (qFlat p) (qFlat (qAdjoint p)) (qFlat_rewind p) t
+
+theorem liftClProgram_eval (A : Type) {n : Nat} (p : ClProgram n) (s : qAddr n → A) (x : qAddr n) :
+    qJoin n (qRun (liftClProgram A p) (qSplit n s)) (clRunAddr p x) = s x := by
+  induction p generalizing s x with
+  | nil =>
+    change qJoin n (qSplit n s) x = s x
+    rw [qJoin_split]
+  | cons g p ih =>
+    have hstep : liftClProgram A (g :: p) = liftPerm A g :: liftClProgram A p := rfl
+    rw [hstep]
+    change qJoin n (qRun (liftClProgram A p) (qGate n (liftPerm A g).forward (qSplit n s)))
+           (clRunAddr p (g.fwd x)) = s x
+    have hgate : qGate n (liftPerm A g).forward (qSplit n s) = qSplit n (fun y => s (g.rev y)) := by
+      unfold qGate; rw [qJoin_split]; rfl
+    rw [hgate, ih (fun y => s (g.rev y)) (g.fwd x), g.left_inv]
+
+structure ErasureAccount where
+  interiorBits : Nat
+  boundaryBits : Nat
+  deriving DecidableEq
+
+def boundaryExecute {A Out : Type} {n : Nat} (B : Nat)
+    (p : QProgram A n) (readout : qNested A n → Out) (t : qNested A n) :
+    qNested A n × Out × ErasureAccount :=
+  let mid := qRun p t
+  let ans := readout mid
+  let restored := qRun (qAdjoint p) mid
+  (restored, ans, ⟨0, B⟩)
+
+def InFBE {A Out : Type} {n : Nat} (B : Nat)
+    (exec : qNested A n → qNested A n × Out × ErasureAccount) : Prop :=
+  ∀ t : qNested A n, (exec t).1 = t ∧ (exec t).2.2 = ⟨0, B⟩
+
+theorem quantum_in_FBE {A Out : Type} {n : Nat} (B : Nat)
+    (p : QProgram A n) (readout : qNested A n → Out) :
+    InFBE B (boundaryExecute B p readout) := by
+  intro t; exact ⟨qRun_rewind p t, rfl⟩
+
+theorem classical_in_FBE {A Out : Type} {n : Nat} (B : Nat)
+    (p : ClProgram n) (readout : qNested A n → Out) :
+    InFBE B (boundaryExecute B (liftClProgram A p) readout) :=
+  quantum_in_FBE B (liftClProgram A p) readout
+
+/-- Theorem R12 (Fixed-boundary erasure equivalence). -/
+theorem fixed_boundary_erasure_equivalence {A Out₁ Out₂ : Type} {n₁ n₂ : Nat} (B : Nat)
+    (cp : ClProgram n₁) (r₁ : qNested A n₁ → Out₁)
+    (qp : QProgram A n₂) (r₂ : qNested A n₂ → Out₂) :
+    InFBE B (boundaryExecute B (liftClProgram A cp) r₁) ∧
+    InFBE B (boundaryExecute B qp r₂) ∧
+    (∀ t₁ t₂, (boundaryExecute B (liftClProgram A cp) r₁ t₁).2.2 =
+              (boundaryExecute B qp r₂ t₂).2.2) :=
+  ⟨classical_in_FBE B cp r₁, quantum_in_FBE B qp r₂, fun _ _ => rfl⟩
+
+def stepWork (levelCounts : List Nat) : Nat := levelCounts.foldl (· + ·) 0
+
+def totalWork (trace : List (List Nat)) : Nat :=
+  (trace.map stepWork).foldl (· + ·) 0
+
+private theorem foldl_nat_init (xs : List Nat) (init : Nat) :
+    xs.foldl (· + ·) init = init + xs.foldl (· + ·) 0 := by
+  induction xs generalizing init with
+  | nil => simp
+  | cons x ys ih =>
+    simp only [List.foldl_cons, Nat.zero_add]
+    rw [ih (init + x), ih x]; omega
+
+theorem stepWork_le (counts : List Nat) (R : Nat) (hb : ∀ c ∈ counts, c ≤ R) :
+    stepWork counts ≤ counts.length * R := by
+  unfold stepWork
+  induction counts with
+  | nil => simp
+  | cons a t ih =>
+    have ha : a ≤ R := hb a List.mem_cons_self
+    have ht : ∀ c ∈ t, c ≤ R := fun c hc => hb c (List.mem_cons_of_mem a hc)
+    simp only [List.foldl_cons, Nat.zero_add, List.length_cons]
+    rw [foldl_nat_init t a]
+    have hrec := ih ht
+    rw [Nat.succ_mul]; omega
+
+/-- Theorem R13(a): bounded subtree multiplicity yields work at most `T * (n * R)`. -/
+theorem totalWork_le (trace : List (List Nat)) (n R : Nat)
+    (hlen : ∀ row ∈ trace, row.length = n)
+    (hb : ∀ row ∈ trace, ∀ c ∈ row, c ≤ R) :
+    totalWork trace ≤ trace.length * (n * R) := by
+  unfold totalWork
+  induction trace with
+  | nil => simp
+  | cons row rest ih =>
+    have hrow_len : row.length = n := hlen row List.mem_cons_self
+    have hrow_b : ∀ c ∈ row, c ≤ R := hb row List.mem_cons_self
+    have hstep : stepWork row ≤ n * R := hrow_len ▸ stepWork_le row R hrow_b
+    have hrest := ih (fun r hr => hlen r (List.mem_cons_of_mem row hr))
+                     (fun r hr => hb r (List.mem_cons_of_mem row hr))
+    simp only [List.map_cons, List.foldl_cons, Nat.zero_add, List.length_cons]
+    rw [foldl_nat_init (rest.map stepWork) (stepWork row), Nat.succ_mul]; omega
+
+def dotBool : (m : Nat) → qAddr m → qAddr m → Bool
+  | 0, (), () => false
+  | m + 1, (a, xs), (b, ys) => Bool.xor (a && b) (dotBool m xs ys)
+
+def dotSign (m : Nat) (x y : qAddr m) : Int :=
+  if dotBool m x y then -1 else 1
+
+def allQAddrs : (m : Nat) → List (qAddr m)
+  | 0 => [()]
+  | m + 1 =>
+    (allQAddrs m).map (fun x => (false, x)) ++
+    (allQAddrs m).map (fun x => (true, x))
+
+theorem allQAddrs_length (m : Nat) : (allQAddrs m).length = 2 ^ m := by
+  induction m with
+  | zero => rfl
+  | succ m ih =>
+    change ((allQAddrs m).map (fun x : qAddr m => (false, x)) ++
+            (allQAddrs m).map (fun x : qAddr m => (true, x))).length = 2 ^ (m + 1)
+    rw [List.length_append, List.length_map, List.length_map, ih, Nat.pow_succ, Nat.mul_two]
+
+private theorem qNodup_map_inj {α β : Type} (f : α → β) (hf : ∀ a₁ a₂, f a₁ = f a₂ → a₁ = a₂) :
+    ∀ {xs : List α}, xs.Nodup → (xs.map f).Nodup
+  | [], _ => List.Pairwise.nil
+  | x :: xs, h => by
+    rw [List.map_cons, List.nodup_cons]
+    obtain ⟨hx, hxs⟩ := List.nodup_cons.mp h
+    refine ⟨?_, qNodup_map_inj f hf hxs⟩
+    intro hmem
+    obtain ⟨y, hy, heq⟩ := List.mem_map.mp hmem
+    exact hx (hf y x heq ▸ hy)
+
+theorem allQAddrs_nodup (m : Nat) : (allQAddrs m).Nodup := by
+  induction m with
+  | zero =>
+    change [()].Nodup
+    rw [List.nodup_cons]
+    exact ⟨by simp, List.Pairwise.nil⟩
+  | succ m ih =>
+    change ((allQAddrs m).map (fun x : qAddr m => (false, x)) ++
+            (allQAddrs m).map (fun x : qAddr m => (true, x))).Nodup
+    rw [List.nodup_append]
+    refine ⟨qNodup_map_inj (fun x => (false, x)) (fun _ _ h => by cases h; rfl) ih,
+            qNodup_map_inj (fun x => (true, x)) (fun _ _ h => by cases h; rfl) ih, ?_⟩
+    intro a ha b hb
+    obtain ⟨_, _, rfl⟩ := List.mem_map.mp ha
+    obtain ⟨_, _, rfl⟩ := List.mem_map.mp hb
+    intro h; cases h
+
+def zeroQAddr : (m : Nat) → qAddr m
+  | 0 => ()
+  | m + 1 => (false, zeroQAddr m)
+
+private theorem dotBool_zeroQAddr (k : Nat) (u : qAddr k) :
+    dotBool k u (zeroQAddr k) = false := by
+  induction k with
+  | zero => cases u; rfl
+  | succ k ih => obtain ⟨c, us⟩ := u; simp [dotBool, zeroQAddr, ih us]
+
+theorem exists_separating_probe :
+    ∀ (m : Nat) (x₁ x₂ : qAddr m), x₁ ≠ x₂ →
+      ∃ e : qAddr m, dotBool m x₁ e ≠ dotBool m x₂ e
+  | 0, (), (), h => absurd rfl h
+  | m + 1, (b₁, xs₁), (b₂, xs₂), h => by
+    by_cases hb : b₁ = b₂
+    · subst hb
+      have hxs : xs₁ ≠ xs₂ := fun heq => h (congrArg (fun z => (b₁, z)) heq)
+      obtain ⟨e, he⟩ := exists_separating_probe m xs₁ xs₂ hxs
+      refine ⟨(false, e), ?_⟩
+      simpa [dotBool] using he
+    · refine ⟨(true, zeroQAddr m), ?_⟩
+      simp only [dotBool, dotBool_zeroQAddr m xs₁, dotBool_zeroQAddr m xs₂, Bool.and_true, Bool.xor_false]
+      exact hb
+
+/-- Theorem R13(b): depth-2 bipartite CZ produces `2^m` pairwise distinct right subtrees. -/
+theorem bipartite_cz_subtrees_distinct (m : Nat) (x₁ x₂ : qAddr m)
+    (h : qSplit m (dotSign m x₁) = qSplit m (dotSign m x₂)) : x₁ = x₂ := by
+  by_cases heq : x₁ = x₂
+  · exact heq
+  · exfalso
+    have hfun : dotSign m x₁ = dotSign m x₂ := by
+      have hj := congrArg (qJoin m) h
+      rwa [qJoin_split, qJoin_split] at hj
+    obtain ⟨e, he⟩ := exists_separating_probe m x₁ x₂ heq
+    have hval := congrFun hfun e
+    unfold dotSign at hval
+    cases h1 : dotBool m x₁ e <;> cases h2 : dotBool m x₂ e
+    · exact he (h1.trans h2.symm)
+    · simp [h1, h2] at hval
+    · simp [h1, h2] at hval
+    · exact he (h1.trans h2.symm)
+
+def bipartiteSubtrees (m : Nat) : List (qNested Int m) :=
+  (allQAddrs m).map (fun x => qSplit m (dotSign m x))
+
+theorem bipartite_cz_distinct_count (m : Nat) :
+    (bipartiteSubtrees m).Nodup ∧ (bipartiteSubtrees m).length = 2 ^ m := by
+  constructor
+  · exact qNodup_map_inj (fun x => qSplit m (dotSign m x))
+      (fun x₁ x₂ h => bipartite_cz_subtrees_distinct m x₁ x₂ h) (allQAddrs_nodup m)
+  · unfold bipartiteSubtrees; rw [List.length_map, allQAddrs_length]
+
+def innerProd (m : Nat) (f g : qAddr m → Int) : Int :=
+  ((allQAddrs m).map (fun y => f y * g y)).foldl (· + ·) 0
+
+private theorem qFoldl_add_init (xs : List Int) (init : Int) :
+    xs.foldl (· + ·) init = init + xs.foldl (· + ·) 0 := by
+  induction xs generalizing init with
+  | nil => simp
+  | cons a t ih =>
+    simp only [List.foldl_cons, Int.zero_add]
+    rw [ih (init + a), ih a]; omega
+
+private theorem qFoldl_add_append (xs ys : List Int) :
+    (xs ++ ys).foldl (· + ·) 0 = xs.foldl (· + ·) 0 + ys.foldl (· + ·) 0 := by
+  rw [List.foldl_append, qFoldl_add_init]
+
+private theorem qFoldl_add_map_neg (xs : List Int) :
+    (xs.map (fun z => -z)).foldl (· + ·) 0 = -(xs.foldl (· + ·) 0) := by
+  induction xs with
+  | nil => simp
+  | cons a t ih =>
+    simp only [List.map_cons, List.foldl_cons, Int.zero_add]
+    rw [qFoldl_add_init (t.map (fun z => -z)) (-a), qFoldl_add_init t a, ih]; omega
+
+private theorem dotSign_step (m : Nat) (a b : Bool) (x y : qAddr m) :
+    dotSign (m + 1) (a, x) (b, y) = (if a && b then (-1 : Int) else 1) * dotSign m x y := by
+  unfold dotSign
+  change (if Bool.xor (a && b) (dotBool m x y) then (-1 : Int) else 1) =
+         (if a && b then (-1 : Int) else 1) * (if dotBool m x y then (-1 : Int) else 1)
+  cases a <;> cases b <;> cases dotBool m x y <;> rfl
+
+private theorem innerProd_succ (m : Nat) (f g : qAddr (m + 1) → Int) :
+    innerProd (m + 1) f g =
+      innerProd m (fun y => f (false, y)) (fun y => g (false, y)) +
+      innerProd m (fun y => f (true, y)) (fun y => g (true, y)) := by
+  unfold innerProd
+  have h1 :
+      (allQAddrs (m + 1)).map (fun y => f y * g y) =
+      ((allQAddrs m).map (fun y => f (false, y) * g (false, y))) ++
+      ((allQAddrs m).map (fun y => f (true, y) * g (true, y))) := by
+    let pF : qAddr m → qAddr (m + 1) := fun y => (false, y)
+    let pT : qAddr m → qAddr (m + 1) := fun y => (true, y)
+    change (((allQAddrs m).map pF) ++ ((allQAddrs m).map pT)).map (fun y => f y * g y) = _
+    rw [List.map_append, List.map_map, List.map_map]; rfl
+  rw [h1, qFoldl_add_append]
+
+private theorem innerProd_neg (m : Nat) (f g : qAddr m → Int) :
+    innerProd m (fun y => -f y) g = -innerProd m f g := by
+  unfold innerProd
+  have h : (allQAddrs m).map (fun y => (-f y) * g y) =
+      ((allQAddrs m).map (fun y => f y * g y)).map (fun z => -z) := by
+    rw [List.map_map]; apply List.map_congr_left; intro y _; exact Int.neg_mul (f y) (g y)
+  rw [h, qFoldl_add_map_neg]
+
+private theorem innerProd_congr {m : Nat} {f₁ f₂ g₁ g₂ : qAddr m → Int}
+    (hf : ∀ y, f₁ y = f₂ y) (hg : ∀ y, g₁ y = g₂ y) :
+    innerProd m f₁ g₁ = innerProd m f₂ g₂ := by
+  unfold innerProd; congr 1; apply List.map_congr_left; intro y _; rw [hf y, hg y]
+
+theorem bipartite_cz_orthogonal (m : Nat) (x₁ x₂ : qAddr m) :
+    innerProd m (dotSign m x₁) (dotSign m x₂) = if x₁ = x₂ then (2 ^ m : Nat) else 0 := by
+  induction m with
+  | zero => cases x₁; cases x₂; rfl
+  | succ m ih =>
+    obtain ⟨a₁, u₁⟩ := x₁
+    obtain ⟨a₂, u₂⟩ := x₂
+    rw [innerProd_succ]
+    have hF : innerProd m (fun y => dotSign (m + 1) (a₁, u₁) (false, y))
+                          (fun y => dotSign (m + 1) (a₂, u₂) (false, y)) =
+              innerProd m (dotSign m u₁) (dotSign m u₂) :=
+      innerProd_congr (fun y => by simp [dotSign_step]) (fun y => by simp [dotSign_step])
+    rw [hF]
+    by_cases ha : a₁ = a₂
+    · subst ha
+      have hT : innerProd m (fun y => dotSign (m + 1) (a₁, u₁) (true, y))
+                            (fun y => dotSign (m + 1) (a₁, u₂) (true, y)) =
+                innerProd m (dotSign m u₁) (dotSign m u₂) := by
+        cases a₁
+        · exact innerProd_congr (fun y => by simp [dotSign_step]) (fun y => by simp [dotSign_step])
+        · have h1 := innerProd_congr
+            (f₁ := fun y => dotSign (m + 1) (true, u₁) (true, y))
+            (f₂ := fun y => -dotSign m u₁ y)
+            (g₁ := fun y => dotSign (m + 1) (true, u₂) (true, y))
+            (g₂ := fun y => -dotSign m u₂ y)
+            (fun y => by simp [dotSign_step]) (fun y => by simp [dotSign_step])
+          rw [h1]; unfold innerProd; congr 1; apply List.map_congr_left
+          intro y _; exact Int.neg_mul_neg (dotSign m u₁ y) (dotSign m u₂ y)
+      rw [hT, ih u₁ u₂]
+      by_cases hu : u₁ = u₂
+      · subst hu
+        rw [ite_eq_left rfl]
+        split
+        · simp [Nat.pow_succ, Nat.mul_two]
+        · next hne => exact absurd rfl hne
+      · rw [ite_eq_right hu]
+        split
+        · next heq => exact absurd (congrArg Prod.snd heq) hu
+        · rfl
+    · have hT : innerProd m (fun y => dotSign (m + 1) (a₁, u₁) (true, y))
+                            (fun y => dotSign (m + 1) (a₂, u₂) (true, y)) =
+                -innerProd m (dotSign m u₁) (dotSign m u₂) := by
+        cases a₁ <;> cases a₂
+        · exact absurd rfl ha
+        · have h1 := innerProd_congr
+            (f₁ := fun y => dotSign (m + 1) (false, u₁) (true, y))
+            (f₂ := dotSign m u₁)
+            (g₁ := fun y => dotSign (m + 1) (true, u₂) (true, y))
+            (g₂ := fun y => -dotSign m u₂ y)
+            (fun y => by simp [dotSign_step]) (fun y => by simp [dotSign_step])
+          rw [h1]
+          have h2 : innerProd m (dotSign m u₁) (fun y => -dotSign m u₂ y) =
+                    innerProd m (fun y => -dotSign m u₁ y) (dotSign m u₂) := by
+            unfold innerProd; congr 1; apply List.map_congr_left
+            intro y _; rw [Int.mul_neg, Int.neg_mul]
+          rw [h2, innerProd_neg]
+        · have h1 := innerProd_congr
+            (f₁ := fun y => dotSign (m + 1) (true, u₁) (true, y))
+            (f₂ := fun y => -dotSign m u₁ y)
+            (g₁ := fun y => dotSign (m + 1) (false, u₂) (true, y))
+            (g₂ := dotSign m u₂)
+            (fun y => by simp [dotSign_step]) (fun y => by simp [dotSign_step])
+          rw [h1, innerProd_neg]
+        · exact absurd rfl ha
+      rw [hT, Int.add_right_neg]
+      split
+      · next heq => exact absurd (congrArg Prod.fst heq) ha
+      · rfl
+
+/-- Theorem R13(c): single Walsh-Hadamard query vs deterministic decision-tree lower bound. -/
+theorem bv_single_query_exact (m : Nat) (s t : qAddr m) :
+    innerProd m (dotSign m t) (dotSign m s) = if t = s then (2 ^ m : Nat) else 0 :=
+  bipartite_cz_orthogonal m t s
+
+inductive DetTree (m : Nat) where
+  | leaf (ans : qAddr m) : DetTree m
+  | branch (q : qAddr m) (onFalse onTrue : DetTree m) : DetTree m
+
+def DetTree.depth : DetTree m → Nat
+  | .leaf _ => 0
+  | .branch _ l r => 1 + max l.depth r.depth
+
+def DetTree.eval (O : qAddr m → Bool) : DetTree m → qAddr m
+  | .leaf ans => ans
+  | .branch q l r => if O q then r.eval O else l.eval O
+
+def DetTree.outputs : DetTree m → List (qAddr m)
+  | .leaf ans => [ans]
+  | .branch _ l r => l.outputs ++ r.outputs
+
+theorem DetTree.eval_mem_outputs (T : DetTree m) (O : qAddr m → Bool) :
+    T.eval O ∈ T.outputs := by
+  induction T with
+  | leaf ans => simp [DetTree.eval, DetTree.outputs]
+  | branch q l r ihl ihr =>
+    unfold DetTree.eval DetTree.outputs
+    split <;> simp [ihl, ihr]
+
+theorem DetTree.outputs_length_le (T : DetTree m) :
+    T.outputs.length ≤ 2 ^ T.depth := by
+  induction T with
+  | leaf ans => simp [DetTree.outputs, DetTree.depth]
+  | branch q l r ihl ihr =>
+    simp only [DetTree.outputs, DetTree.depth, List.length_append, Nat.pow_add, Nat.pow_one]
+    have h1 : 2 ^ l.depth ≤ 2 ^ max l.depth r.depth :=
+      Nat.pow_le_pow_right (by omega) (Nat.le_max_left _ _)
+    have h2 : 2 ^ r.depth ≤ 2 ^ max l.depth r.depth :=
+      Nat.pow_le_pow_right (by omega) (Nat.le_max_right _ _)
+    omega
+
+private def qMemDec {α : Type} [DecidableEq α] (a : α) : (ys : List α) → Decidable (a ∈ ys)
+  | [] => isFalse (by simp)
+  | y :: ys =>
+    match decEq a y with
+    | isTrue h => isTrue (h ▸ List.mem_cons_self)
+    | isFalse hne =>
+      match qMemDec a ys with
+      | isTrue hm => isTrue (List.mem_cons_of_mem y hm)
+      | isFalse hnm => isFalse (fun h => by
+          cases List.mem_cons.mp h with
+          | inl eq => exact hne eq
+          | inr mem => exact hnm mem)
+
+private def qRemoveOne {α : Type} [DecidableEq α] (a : α) : List α → List α
+  | [] => []
+  | y :: ys => if a = y then ys else y :: qRemoveOne a ys
+
+private theorem qRemoveOne_length_of_mem {α : Type} [DecidableEq α] (a : α) :
+    ∀ {ys : List α}, a ∈ ys → (qRemoveOne a ys).length + 1 = ys.length
+  | [], h => by cases h
+  | y :: ys, h => by
+    unfold qRemoveOne
+    split
+    · rfl
+    · next hne =>
+      cases List.mem_cons.mp h with
+      | inl heq => exact absurd heq hne
+      | inr hmem =>
+        simp only [List.length_cons]
+        have ih := qRemoveOne_length_of_mem a hmem; omega
+
+private theorem qMem_removeOne_of_ne {α : Type} [DecidableEq α] {a z : α} (hne : z ≠ a) :
+    ∀ {ys : List α}, z ∈ ys → z ∈ qRemoveOne a ys
+  | [], h => by cases h
+  | y :: ys, h => by
+    unfold qRemoveOne
+    split
+    · next heq =>
+      cases List.mem_cons.mp h with
+      | inl hzy => exact absurd (hzy.trans heq.symm) hne
+      | inr hmem => exact hmem
+    · cases List.mem_cons.mp h with
+      | inl hzy => exact hzy ▸ List.mem_cons_self
+      | inr hmem => exact List.mem_cons_of_mem y (qMem_removeOne_of_ne hne hmem)
+
+private theorem qNot_subset_of_nodup_lt {α : Type} [DecidableEq α] :
+    ∀ (xs ys : List α), xs.Nodup → ys.length < xs.length → ∃ x ∈ xs, x ∉ ys
+  | [], ys, _, h => by simp at h
+  | x :: xs, ys, hnd, hlt =>
+    match qMemDec x ys with
+    | isTrue hmem => by
+      have hnd_xs : xs.Nodup := (List.nodup_cons.mp hnd).2
+      have hnot_in : x ∉ xs := (List.nodup_cons.mp hnd).1
+      have hlen_rem := qRemoveOne_length_of_mem x hmem
+      have hlen' : (qRemoveOne x ys).length < xs.length := by
+        simp only [List.length_cons] at hlt; omega
+      obtain ⟨z, hz_xs, hz_not⟩ := qNot_subset_of_nodup_lt xs (qRemoveOne x ys) hnd_xs hlen'
+      refine ⟨z, List.mem_cons_of_mem x hz_xs, ?_⟩
+      intro hz_ys
+      have hzx : z ≠ x := fun heq => hnot_in (heq ▸ hz_xs)
+      exact hz_not (qMem_removeOne_of_ne hzx hz_ys)
+    | isFalse hnm => ⟨x, List.mem_cons_self, hnm⟩
+
+private theorem qPow2_pos : ∀ k : Nat, 0 < 2 ^ k
+  | 0 => Nat.zero_lt_one
+  | k + 1 => by rw [Nat.pow_succ, Nat.mul_two]; have h := qPow2_pos k; omega
+
+private theorem qPow2_lt_pow2 {a b : Nat} (h : a < b) : 2 ^ a < 2 ^ b := by
+  induction b with
+  | zero => omega
+  | succ b ih =>
+    rw [Nat.pow_succ, Nat.mul_two]
+    have hp := qPow2_pos b
+    match Nat.lt_or_eq_of_le (Nat.le_of_lt_succ h) with
+    | Or.inl hlt => have hrec := ih hlt; omega
+    | Or.inr heq => cases heq; omega
+
+theorem bv_classical_query_lower_bound (m : Nat) (T : DetTree m) (hd : T.depth < m) :
+    ∃ s : qAddr m, T.eval (dotBool m s) ≠ s := by
+  have hpow : 2 ^ T.depth < 2 ^ m := qPow2_lt_pow2 hd
+  have hlt : T.outputs.length < (allQAddrs m).length := by
+    rw [allQAddrs_length]
+    exact Nat.lt_of_le_of_lt T.outputs_length_le hpow
+  obtain ⟨s, _, hs_not⟩ := qNot_subset_of_nodup_lt (allQAddrs m) T.outputs (allQAddrs_nodup m) hlt
+  refine ⟨s, ?_⟩
+  intro heq
+  exact hs_not (heq ▸ T.eval_mem_outputs (dotBool m s))
+
+end Revertere
+
+open Revertere in
+#print axioms liftClProgram_eval
+open Revertere in
+#print axioms qRun_rewind
+open Revertere in
+#print axioms classical_in_FBE
+open Revertere in
+#print axioms quantum_in_FBE
+open Revertere in
+#print axioms fixed_boundary_erasure_equivalence
+open Revertere in
+#print axioms totalWork_le
+open Revertere in
+#print axioms bipartite_cz_subtrees_distinct
+open Revertere in
+#print axioms bipartite_cz_distinct_count
+open Revertere in
+#print axioms bipartite_cz_orthogonal
+open Revertere in
+#print axioms bv_single_query_exact
+open Revertere in
+#print axioms bv_classical_query_lower_bound

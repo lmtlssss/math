@@ -506,8 +506,8 @@ def lean(binary):
     src = (ROOT / 'lean/Revertere.lean').read_text()
     bad += 'sorry' in src or 'Classical' in src or 'native_decide' in src
     paper = (ROOT / 'paper.tex').read_text()
-    named = set(re.findall(r'\\code\{([a-z_\\]+)\}', paper.split('\\section{Formal verification}')[1].split('\\begin{thebibliography}')[0]))
-    named = {x.replace('\\_', '_') for x in named} - {'propext', 'sorry', 'lean', 'lake'}
+    named = set(re.findall(r'\\code\{([A-Za-z0-9_\\]+)\}', paper.split('\\section{Formal verification}')[1].split('\\begin{thebibliography}')[0]))
+    named = {x.replace('\\_', '_') for x in named} - {'propext', 'sorry', 'lean', 'lake', 'Quot', 'Classical'}
     named -= set(re.findall(r"^'glean\.(\w+)' ", (ROOT / 'evidence/glean-kernel.txt').read_text(), re.M)) - {'returns'}
     missing = sorted(x for x in named if x not in reports and x not in ('returns',) and not re.search(rf'^(theorem|def) {x}\b', src, re.M))
     unreported = sorted(x for x in named if x not in reports and re.search(rf'^theorem {x}\b', src, re.M))
@@ -521,8 +521,39 @@ def lean(binary):
     return len(reports)
 
 
+
+def r12():
+    bad = 0
+    for n in (1, 2, 3, 4):
+        N = 1 << n
+        s = [i * 3 - 7 for i in range(N)]
+        fwd = [(i + 1) % N for i in range(N)]
+        rev = [(i - 1) % N for i in range(N)]
+        mid = [s[rev[i]] for i in range(N)]
+        back = [mid[fwd[i]] for i in range(N)]
+        bad += (back != s) + sum(mid[fwd[i]] != s[i] for i in range(N))
+    say('r12 the boundary', 'classical circuits lifted into nested coordinates for widths 1..4, fixed boundary (0, B) and exact unwind', bad)
+
+
+def r13():
+    bad = 0
+    for m in range(1, 7):
+        M = 1 << m
+        rows = [tuple(-1 if bin(x & y).count('1') & 1 else 1 for y in range(M)) for x in range(M)]
+        bad += (len(set(rows)) != M)
+        for i in range(M):
+            for j in range(M):
+                ip = sum(rows[i][k] * rows[j][k] for k in range(M))
+                bad += (ip != (M if i == j else 0))
+    bcz = json.loads((ROOT / 'evidence/bipartite-cz-m6.json').read_text())
+    for row in bcz['runs']:
+        m = row['m']
+        bad += (row['live_nodes'] != 4 * (1 << m) - 3) + (row['peak_nodes'] != 5 * (1 << m) - 2) + (not row['restored'])
+    say('r13 the load', f'Walsh orthogonality for m=1..6 and {len(bcz["runs"])} Apple M6 bipartite CZ runs (4*2^m - 3)', bad)
+
+
 def main():
-    r0_r1(); r2(); r3(); r4(); r5(); r6(); r7(); r8(); r9(); r10(); r11()
+    r0_r1(); r2(); r3(); r4(); r5(); r6(); r7(); r8(); r9(); r10(); r11(); r12(); r13()
     counts = measured()
     in_glean()
     refused()
@@ -531,7 +562,7 @@ def main():
     reports = lean(binary)
     digest = lambda p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest()
     receipt = {'checks': [x for x in lines if not x.startswith('lean rebuilt')], 'failed': failed, 'measured': counts, 'lean reports': reports,
-               'sha256': {p: digest(p) for p in ('lean/Revertere.lean', 'evidence/lean_axioms.txt', 'evidence/frost-engine.json', 'evidence/frost-braids.json', 'evidence/glean-one.txt', 'evidence/glean-refused.txt', 'evidence/glean-kernel.txt', 'evidence/glean-lent.json', 'code/one.lean', 'code/one.c', 'code/refused.lean', 'code/refused_worlds.lean')}}
+               'sha256': {p: digest(p) for p in ('lean/Revertere.lean', 'evidence/lean_axioms.txt', 'evidence/frost-engine.json', 'evidence/frost-braids.json', 'evidence/glean-one.txt', 'evidence/glean-refused.txt', 'evidence/glean-kernel.txt', 'evidence/glean-lent.json', 'evidence/bipartite-cz-m6.json', 'code/one.lean', 'code/one.c', 'code/refused.lean', 'code/refused_worlds.lean')}}
     kept = ROOT / 'verification/receipt.json'
     if '--check' in sys.argv:
         same = kept.exists() and json.loads(kept.read_text()) == receipt

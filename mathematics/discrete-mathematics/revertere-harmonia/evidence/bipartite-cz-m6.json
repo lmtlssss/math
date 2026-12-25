@@ -1,0 +1,130 @@
+{
+ "hardware": "Apple M6",
+ "date": "2026-12-25",
+ "boundary_bytes": 4096,
+ "bank_bytes": 237600,
+ "bounded_multiplicity_depth_c": {
+  "active_sites": 65536,
+  "gates": 65538,
+  "live_nodes": 131074,
+  "peak_nodes": 327678,
+  "peak_table_bytes": 33554432,
+  "restored": true
+ },
+ "bipartite_cz_formula": {
+  "live_nodes": "4 * 2^m - 3",
+  "peak_nodes": "5 * 2^m - 2"
+ },
+ "runs": [
+  {
+   "m": 1,
+   "n": 2,
+   "gates": 3,
+   "live_nodes": 5,
+   "peak_nodes": 8,
+   "peak_table_bytes": 4096,
+   "ms": 1.153,
+   "restored": true
+  },
+  {
+   "m": 2,
+   "n": 4,
+   "gates": 6,
+   "live_nodes": 13,
+   "peak_nodes": 18,
+   "peak_table_bytes": 4096,
+   "ms": 0.055,
+   "restored": true
+  },
+  {
+   "m": 3,
+   "n": 6,
+   "gates": 9,
+   "live_nodes": 29,
+   "peak_nodes": 38,
+   "peak_table_bytes": 4096,
+   "ms": 0.053,
+   "restored": true
+  },
+  {
+   "m": 4,
+   "n": 8,
+   "gates": 12,
+   "live_nodes": 61,
+   "peak_nodes": 78,
+   "peak_table_bytes": 8192,
+   "ms": 0.075,
+   "restored": true
+  },
+  {
+   "m": 5,
+   "n": 10,
+   "gates": 15,
+   "live_nodes": 125,
+   "peak_nodes": 158,
+   "peak_table_bytes": 16384,
+   "ms": 0.11,
+   "restored": true
+  },
+  {
+   "m": 6,
+   "n": 12,
+   "gates": 18,
+   "live_nodes": 253,
+   "peak_nodes": 318,
+   "peak_table_bytes": 32768,
+   "ms": 0.167,
+   "restored": true
+  },
+  {
+   "m": 7,
+   "n": 14,
+   "gates": 21,
+   "live_nodes": 509,
+   "peak_nodes": 638,
+   "peak_table_bytes": 65536,
+   "ms": 0.285,
+   "restored": true
+  },
+  {
+   "m": 8,
+   "n": 16,
+   "gates": 24,
+   "live_nodes": 1021,
+   "peak_nodes": 1278,
+   "peak_table_bytes": 131072,
+   "ms": 0.515,
+   "restored": true
+  },
+  {
+   "m": 9,
+   "n": 18,
+   "gates": 27,
+   "live_nodes": 2045,
+   "peak_nodes": 2558,
+   "peak_table_bytes": 262144,
+   "ms": 1.056,
+   "restored": true
+  },
+  {
+   "m": 10,
+   "n": 20,
+   "gates": 30,
+   "live_nodes": 4093,
+   "peak_nodes": 5118,
+   "peak_table_bytes": 524288,
+   "ms": 1.975,
+   "restored": true
+  },
+  {
+   "m": 11,
+   "n": 22,
+   "gates": 33,
+   "live_nodes": 8189,
+   "peak_nodes": 10238,
+   "peak_table_bytes": 1048576,
+   "ms": 4.001,
+   "restored": true
+  }
+ ]
+}
