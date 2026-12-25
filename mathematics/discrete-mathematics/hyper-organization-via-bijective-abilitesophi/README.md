@@ -1,5 +1,7 @@
 # hyper-organization via bijective abilitesophi
 
+proof of the tight quantum query complexity of Shannon entropy estimation at fixed additive precision
+
 **🜘lmtlssss🜐 · 22 December 2026 · Version 1.2.0**
 
 [Read at aquarius♒︎lab](https://research.aquariuslab.org/hyper-organization-via-bijective-abilitesophi/) · [Paper](https://zenodo.org/api/records/25540219/files/paper.pdf/content) · [DOI](https://doi.org/10.5281/zenodo.25540219) · [Release](https://github.com/lmtlssss/math/releases/tag/hyper-organization-via-bijective-abilitesophi-v1.2.0)

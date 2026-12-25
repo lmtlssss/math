@@ -25,6 +25,8 @@ Give me any one of the threads. I can tell you which way I braided the entire th
 
 ## [hyper-organization via bijective abilitesophi](mathematics/discrete-mathematics/hyper-organization-via-bijective-abilitesophi/)
 
+proof of the tight quantum query complexity of Shannon entropy estimation at fixed additive precision
+
 22 December 2026 · Version 1.2.0 · [DOI 10.5281/zenodo.25540219](https://doi.org/10.5281/zenodo.25540219) · [aquarius♒︎lab](https://research.aquariuslab.org/hyper-organization-via-bijective-abilitesophi/)
 
 I set one wire and toss a fair coin for each of the others. I can arrange the wires reversibly so that you can leave any one of them out and read independent fair coins on all the rest. One complete reading tells you which way I set the first wire. I ask how far a relation can travel in this sense, then how often I have to let you back into the machine to read a single number. For Shannon entropy I get two prices for the reading. One comes from a small share of the probability divided among many places. The other comes from moving the share itself. I get $\Theta(\sqrt{N/\varepsilon}+(\ln N)/\varepsilon)$ queries for an error of $\varepsilon$ bits on $N$ labels. The proof in Lean begins with a blank register and ends with the probability of reading the right interval.
