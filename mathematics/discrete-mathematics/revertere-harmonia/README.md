@@ -4,7 +4,7 @@
 
 harmonic programming linguistics for reversible state computation
 
-[aquarius♒︎lab](https://research.aquariuslab.org/revertere-harmonia/) · [Paper](paper.pdf) · [Release](https://github.com/lmtlssss/math/releases/tag/revertere-harmonia-v1.1.0) · [All versions](https://doi.org/10.5281/zenodo.25609327) · [Lean](lean/Revertere.lean) · [Internet-Draft](ietf/draft-lmtlssss-glean-00.txt) · [Verification](VERIFICATION.md) · [Axioms](evidence/lean_axioms.txt)
+[aquarius♒︎lab](https://research.aquariuslab.org/revertere-harmonia/) · [Paper](paper.pdf) · [Release](https://github.com/lmtlssss/math/releases/tag/revertere-harmonia-v1.1.0) · [All versions](https://doi.org/10.5281/zenodo.25609327) · [Lean](lean/Revertere.lean) · [Internet-Draft](https://datatracker.ietf.org/doc/draft-lmtlssss-glean/00/) · [Verification](VERIFICATION.md) · [Axioms](evidence/lean_axioms.txt)
 
 One sentence of Heraclitus runs through the paper: what is at variance with itself agrees with itself, a back-turning harmony, as of the bow and the lyre. The paper sets out a language in which every sentence is strung that way. A place holds a number, a letter turns one place by what other places say, and a word is letters in order. A lawful word followed by its way back, the same word read backwards with every letter inverted, leaves every place as it was. The language is glean, the law language of softspace, and the twelve theorems are its grammar.
 
