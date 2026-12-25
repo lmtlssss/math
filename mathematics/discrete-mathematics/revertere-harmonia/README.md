@@ -1,6 +1,6 @@
 # revertere harmonia
 
-**🜘lmtlssss🜐 · 25 December 2026 · Version 1.2.0** · [DOI 10.5281/zenodo.25609327](https://doi.org/10.5281/zenodo.25609327)
+**🜘lmtlssss🜐 · 25 December 2026 · Version 1.2.0** · [DOI 10.5281/zenodo.25631083](https://doi.org/10.5281/zenodo.25631083)
 
 harmonic programming linguistics for reversible state computation
 

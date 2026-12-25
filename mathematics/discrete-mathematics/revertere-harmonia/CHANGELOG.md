@@ -1,6 +1,6 @@
 # Version 1.2.0 · 25 December 2026
 
-[Paper](paper.pdf) · [Concept DOI 10.5281/zenodo.25609327](https://doi.org/10.5281/zenodo.25609327) · [Release](https://github.com/lmtlssss/math/releases/tag/revertere-harmonia-v1.2.0)
+[Paper](paper.pdf) · [DOI 10.5281/zenodo.25631083](https://doi.org/10.5281/zenodo.25631083) · [Release](https://github.com/lmtlssss/math/releases/tag/revertere-harmonia-v1.2.0)
 
 The boundary and the load are separated cleanly in two new theorems proved in core Lean 4.35.0 on propext and Quot.sound alone. Theorem R12 proves fixed-boundary erasure equivalence: every finite reversible classical circuit lifts into nested qbit coordinates and shares the same fixed-boundary erasure class with every finite quantum circuit at zero interior erasure. Theorem R13 separates sequential dynamic load into its own column: bounded subtree multiplicity holds work within T * n * R, depth-2 bipartite CZ forces 2^m pairwise distinct orthogonal subtrees (confirmed on Apple M6 silicon at 4 * 2^m - 3 live nodes across m = 1..11 behind a fixed 4,096-byte boundary), and one Walsh query separates quantum readout from adaptive classical decision trees.
 
