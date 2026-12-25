@@ -35,7 +35,7 @@ I set one wire and toss a fair coin for each of the others. I can arrange the wi
 
 ## aquarius♒︎lab
 
-[Aquarius: Exact Reading and Writing in a Closed Circulation](https://aquariuslab.org/#paper)
+[aquarius: exact reading and writing in a closed circulation](https://aquariuslab.org/#paper)
 
 20 December 2026 · Version 2.2.2 · [DOI 10.5281/zenodo.25464866](https://doi.org/10.5281/zenodo.25464866) · [All versions](https://doi.org/10.5281/zenodo.24620018) · [Paper and Lean source](https://github.com/aquariuslab/pulsar/tree/main/paper)
 
@@ -55,7 +55,7 @@ Version 1.8.0 unifies eleven papers from this archive into one boundary-locked r
 
 1 December 2026 · Version 1.1.1 · DOI: [10.5281/zenodo.24728012](https://doi.org/10.5281/zenodo.24728012) (Concept: [10.5281/zenodo.24724860](https://doi.org/10.5281/zenodo.24724860))
 
-Certifies Rooke Alan Poole's nullity-one spectral--Smith twins (`PST-009-U`, `PST-009-S`), explains the invariant collision structurally under observation-relative exact state contraction (`ᑕ._G`, *The Unifier* T4/T6, *Aquarius* A10/A18(c)) via an explicit balanced-ternary witness in `{-1, 0, +1}^9`, and proves a constructive permutation-invariant Trit-Ceiling Frontier Automaton solving arbitrary rank and nullity alongside new nullity-two twins (`HNC-009-U`, `HNC-009-M`). All 25 Lean 4.35.0 declarations across Theorems S1 to S8 are machine-checked on the standard axioms alone with zero sorry.
+Certifies Rooke Alan Poole's nullity-one spectral--Smith twins (`PST-009-U`, `PST-009-S`), explains the invariant collision structurally under observation-relative exact state contraction (`ᑕ._G`, *The Unifier* T4/T6, *aquarius* A10/A18(c)) via an explicit balanced-ternary witness in `{-1, 0, +1}^9`, and proves a constructive permutation-invariant Trit-Ceiling Frontier Automaton solving arbitrary rank and nullity alongside new nullity-two twins (`HNC-009-U`, `HNC-009-M`). All 25 Lean 4.35.0 declarations across Theorems S1 to S8 are machine-checked on the standard axioms alone with zero sorry.
 
 ## winding and mirrored
 
