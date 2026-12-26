@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "cite the paper using this record."
+title: "ternary braiding of ordered dimensions"
+authors:
+  - name: "🜘lmtlssss🜐"
+version: "1.1.1"
+date-released: "2026-12-26"
+doi: "10.5281/zenodo.25668933"
+repository-code: "https://github.com/lmtlssss/math/tree/main/mathematics/discrete-mathematics/ternary-braiding-of-ordered-dimensions"
+url: "https://research.aquariuslab.org/ternary-braiding-of-ordered-dimensions/"
+license: CC-BY-4.0
+type: article

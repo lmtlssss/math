@@ -2,9 +2,11 @@
 
 proof of the tight quantum query complexity of Shannon entropy estimation at fixed additive precision
 
-**🜘lmtlssss🜐 · 22 December 2026 · Version 1.2.0**
+**🜘lmtlssss🜐 · 26 december 2026 · 1.2.1**
 
-[Read at aquarius♒︎lab](https://research.aquariuslab.org/hyper-organization-via-bijective-abilitesophi/) · [Paper](https://zenodo.org/api/records/25540219/files/paper.pdf/content) · [DOI](https://doi.org/10.5281/zenodo.25540219) · [Release](https://github.com/lmtlssss/math/releases/tag/hyper-organization-via-bijective-abilitesophi-v1.2.0)
+[Read at aquarius♒︎lab](https://research.aquariuslab.org/hyper-organization-via-bijective-abilitesophi/) · [paper](paper.pdf) · [10.5281/zenodo.25668929](https://doi.org/10.5281/zenodo.25668929) · [Release](https://github.com/lmtlssss/math/releases/tag/hyper-organization-via-bijective-abilitesophi-v1.2.1)
+
+§3 compares the complete deficit profile of the two tetrahedra with the parity of a single address.
 
 I set one wire and toss a fair coin for each of the others. I can arrange the wires reversibly so that you can leave any one of them out and read independent fair coins on all the rest. One complete reading tells you which way I set the first wire. I ask how far a relation can travel in this sense, then how often I have to let you back into the machine to read a single number. For Shannon entropy I get two prices for the reading. One comes from a small share of the probability divided among many places. The other comes from moving the share itself. I get $\Theta(\sqrt{N/\varepsilon}+(\ln N)/\varepsilon)$ queries for an error of $\varepsilon$ bits on $N$ labels. The proof in Lean begins with a blank register and ends with the probability of reading the right interval.
 

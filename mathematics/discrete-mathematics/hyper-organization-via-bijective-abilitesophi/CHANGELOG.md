@@ -1,3 +1,9 @@
+# 1.2.1 · 26 december 2026
+
+§3 compares the complete deficit profile of the two tetrahedra with the parity of a single address.
+
+[10.5281/zenodo.25668929](https://doi.org/10.5281/zenodo.25668929)
+
 # Version 1.2.0 · 22 December 2026
 
 I set one wire and toss a fair coin for each of the others. I can arrange the wires reversibly so that you can leave any one of them out and read independent fair coins on all the rest. One complete reading tells you which way I set the first wire. I ask how far a relation can travel in this sense, then how often I have to let you back into the machine to read a single number. For Shannon entropy I get two prices for the reading. One comes from a small share of the probability divided among many places. The other comes from moving the share itself. I get $\Theta(\sqrt{N/\varepsilon}+(\ln N)/\varepsilon)$ queries for an error of $\varepsilon$ bits on $N$ labels. The proof in Lean begins with a blank register and ends with the probability of reading the right interval.

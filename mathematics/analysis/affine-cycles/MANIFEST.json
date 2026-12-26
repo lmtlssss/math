@@ -1,18 +1,23 @@
 {
   "schema": "mathematics.source.v1",
   "title": "Affine Cycles: Exact Cut Defects and Minimal Retained State",
-  "doi": "10.5281/zenodo.23931722",
-  "version": "1.1.0",
+  "doi": "10.5281/zenodo.25668926",
+  "version": "1.1.1",
   "files": [
     {
+      "path": "CHANGELOG.md",
+      "bytes": 425,
+      "sha256": "42cba7bd362244e09f5dc0e9a66d9d18456f2f4a5cd86957407654352f3ea64f"
+    },
+    {
       "path": "CITATION.bib",
-      "bytes": 384,
-      "sha256": "287984855bbf0081ba69c16f45043c6957f2d2c457f1e83c09f4b01c6cbddd2e"
+      "bytes": 350,
+      "sha256": "dcf987f7c1afad459c42ee58dfb75c17b54e69f0de83da483e149aaf0dfd8938"
     },
     {
       "path": "CITATION.cff",
       "bytes": 494,
-      "sha256": "1e500b910482b20495e9a8f235d94dee1ad0915f0019870a11862f35ed689be2"
+      "sha256": "13b468e76c3906a204c095e9e89dc809a7747924ee72279d1a91df8fe586152c"
     },
     {
       "path": "LICENSE.md",
@@ -26,8 +31,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 6317,
-      "sha256": "81f4cbb385cdc2095875f2252bd16f5b16eb7422cf246fe866fada765103a63b"
+      "bytes": 6460,
+      "sha256": "3b4cd41bf2288b8def0002d8dbbd5ed8c0cc88c9d983d8d85bd98500c2745839"
     },
     {
       "path": "VERIFICATION.md",
@@ -41,8 +46,8 @@
     },
     {
       "path": "evidence/PRIOR_ART.md",
-      "bytes": 1955,
-      "sha256": "e89ff3980894ac00b72a256afb170a194852f4d0680647651dacff1e2fc41336"
+      "bytes": 1804,
+      "sha256": "dff32c4851aa93db1e2e6101bb99a6036d59779322f46c8e397fcd0c17bb23bb"
     },
     {
       "path": "evidence/PROOF_REVIEW.md",
@@ -76,8 +81,8 @@
     },
     {
       "path": "metadata.json",
-      "bytes": 2116,
-      "sha256": "861099dded25491d12079314379dc765e8232a2da48cbf766afa3acd4f90acaa"
+      "bytes": 2120,
+      "sha256": "b139fee27e15f37e67a3eabe9d224cc5c025cff85b5735b00a00f68d6007396c"
     },
     {
       "path": "package_release.py",
@@ -86,8 +91,8 @@
     },
     {
       "path": "paper.tex",
-      "bytes": 23911,
-      "sha256": "a2a93af2df43f1abbfdff31a15cb9bd55319dd314a9fe2577251fa3d45083e5d"
+      "bytes": 23988,
+      "sha256": "d35f7db2cf86ac5e6892c7834c3d1e2fcbf8fc088e82c3475bacab36b633a89f"
     },
     {
       "path": "requirements.txt",

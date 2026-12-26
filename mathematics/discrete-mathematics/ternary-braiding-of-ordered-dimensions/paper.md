@@ -2,7 +2,7 @@
 
 lean proven solution to distinguishing classically indistinguishable quantum states
 
-🜘lmtlssss🜐 · 24 December 2026 · Version 1.1.0 · DOI 10.5281/zenodo.25603513
+🜘lmtlssss🜐 · 26 december 2026 · 1.1.1 · 10.5281/zenodo.25668933
 
 ## Abstract
 
@@ -79,6 +79,8 @@ B_i^{-1}Q_{i,a}B_i g_b=\begin{cases}g_b & a=b,\\0 & a\ne b.\end{cases}
 \]
 
 Indeed every word of nonzero amplitude now has \(b\) at \(i\). Selection keeps all of those amplitudes or none of them. The inverse undoes the XORs and then the Walsh transformation. This proves the assertion, including its normalization.
+
+give me one more wire carrying \(y\). after \(B_i\), XOR place \(i\) into \(y\). now run \(B_i^{-1}\) on the original wires. you get \(g_b\) back and the extra wire holds \(y\oplus b\). start it at zero and you keep the answer while i hand you the thread again.
 
 If you’re prepared to use up the state you can measure every label in the Walsh basis and add up the answers modulo two. Local discrimination of orthogonal states has a much more general treatment in [7]. What I want to do next requires me to keep the state.
 

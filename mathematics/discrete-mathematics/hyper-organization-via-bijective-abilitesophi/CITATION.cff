@@ -1,12 +1,12 @@
 cff-version: 1.2.0
-message: "Please cite the paper when using this result."
+message: "cite the paper using this record."
 title: "hyper-organization via bijective abilitesophi"
 authors:
   - name: "🜘lmtlssss🜐"
-version: 1.2.0
-date-released: 2026-12-22
-doi: 10.5281/zenodo.25540219
-url: "https://research.aquariuslab.org/hyper-organization-via-bijective-abilitesophi/"
+version: "1.2.1"
+date-released: "2026-12-26"
+doi: "10.5281/zenodo.25668929"
 repository-code: "https://github.com/lmtlssss/math/tree/main/mathematics/discrete-mathematics/hyper-organization-via-bijective-abilitesophi"
+url: "https://research.aquariuslab.org/hyper-organization-via-bijective-abilitesophi/"
 license: CC-BY-4.0
 type: article

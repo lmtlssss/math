@@ -2,9 +2,11 @@
 
 lean proven solution to distinguishing classically indistinguishable quantum states
 
-🜘lmtlssss🜐 · 24 December 2026 · Version 1.1.0 · [DOI 10.5281/zenodo.25603513](https://doi.org/10.5281/zenodo.25603513)
+🜘lmtlssss🜐 · 26 december 2026 · 1.1.1
 
-[Read at aquarius♒︎lab](https://research.aquariuslab.org/ternary-braiding-of-ordered-dimensions/) · [Paper](paper.pdf) · [Release](https://github.com/lmtlssss/math/releases/tag/ternary-braiding-of-ordered-dimensions-v1.1.0) · [Proof record](VERIFICATION.md) · [Plate](figures/00-cover-4k.png) · [Previous edition](https://doi.org/10.5281/zenodo.25585728)
+[10.5281/zenodo.25668933](https://doi.org/10.5281/zenodo.25668933) · [Read at aquarius♒︎lab](https://research.aquariuslab.org/ternary-braiding-of-ordered-dimensions/) · [Paper](paper.pdf) · [Release](https://github.com/lmtlssss/math/releases/tag/ternary-braiding-of-ordered-dimensions-v1.1.1) · [Proof record](VERIFICATION.md) · [Plate](figures/00-cover-4k.png) · [Previous edition](https://doi.org/10.5281/zenodo.25603513)
+
+§3 keeps the sign on a separate wire and reverses the braid on the original wires.
 
 Give me any one of the threads. I can tell you which way I braided the entire thing from that one thread, give it back to you and you can hand me any other one and ask me again. If you had cut the very same thread out and given me all the rest of them I couldn’t have told you. I give the two preparations, the operation that puts the answer on a thread of your choice and the inverse that returns the preparation intact. I then use the same operation to bind an arbitrary number of walkers with a two-body interaction. Leave any two or more of them, short of the whole group. Given enough room, the probability of finding all the remaining walkers within any fixed distance of one another goes to zero. Now let three threads run to infinity. I get the same answer and the same state back by reversing the phase at the first point of each thread and reversing the walk. I prove the agreement in Lean. Where the threads take hold of the graph determines how well I can find a marked vertex.
 

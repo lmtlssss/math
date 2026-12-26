@@ -1,17 +1,17 @@
 cff-version: 1.2.0
-message: "Please cite the manuscript and its exact mathematical certificates using this record."
+message: "cite the paper using this record."
 title: "Affine Cycles: Exact Cut Defects and Minimal Retained State"
 authors:
   - name: "🜘lmtlssss🜐"
-version: "1.1.0"
-date-released: "2026-11-28"
-doi: "10.5281/zenodo.24618347"
-url: "https://doi.org/10.5281/zenodo.24618347"
-license: "CC-BY-4.0"
-type: dataset
+version: "1.1.1"
+date-released: "2026-12-26"
+doi: "10.5281/zenodo.25668926"
+repository-code: "https://github.com/lmtlssss/math/tree/main/mathematics/analysis/affine-cycles"
 keywords:
   - affine maps
   - cyclic composition
   - accumulated costs
   - minimal linear state
   - exact arithmetic
+license: CC-BY-4.0
+type: article
