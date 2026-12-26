@@ -1,6 +1,6 @@
-scribed gate: PASS  paper.tex  sha256=f615cc9c174edffa...
-  lint      PASS (0/953 flagged)
-  operator  PASS (dist=0.0 slop=0.00 sab=0.00)
-  ranker    PASS (score=68.28)
-  meter     FAIL (cadence=15% blended=0% synthetic=85% via=proxy bar=94%)
-exit 0
+scribed gate: PASS  paper.tex  sha256=ee13ce81603b4ef0...
+read from gate-paper-tex.json
+  lint  PASS
+  operator  PASS
+  ranker  PASS
+  meter  FAIL (reference)

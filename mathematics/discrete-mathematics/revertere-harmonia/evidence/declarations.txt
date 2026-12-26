@@ -190,47 +190,85 @@
 1514:theorem DetTree.eval_mem_outputs (T : DetTree m) (O : qAddr m → Bool) :
 1522:theorem DetTree.outputs_length_le (T : DetTree m) :
 1611:theorem bv_classical_query_lower_bound (m : Nat) (T : DetTree m) (hd : T.depth < m) :
-1667:structure PolyBound where
-1671:def PolyBound.eval (p : PolyBound) (n : Nat) : Nat := p.c * (n + 1) ^ p.k
-1673:def polyOne : PolyBound := ⟨1, 0⟩
-1674:def polyLinear : PolyBound := ⟨1, 1⟩
-1675:def polyMul (p q : PolyBound) : PolyBound := ⟨p.c * q.c, p.k + q.k⟩
-1677:theorem polyMul_eval (p q : PolyBound) (n : Nat) :
-1683:theorem polyMul_le {a b n : Nat} {p q : PolyBound}
-1689:theorem mem_allQAddrs (m : Nat) (x : qAddr m) : x ∈ allQAddrs m := by
-1700:def ClPerm.inv {n : Nat} (g : ClPerm n) : ClPerm n :=
-1703:def clBack {n : Nat} (p : ClProgram n) : ClProgram n :=
-1706:theorem clRunAddr_append {n : Nat} (p q : ClProgram n) (x : qAddr n) :
-1711:theorem clRunAddr_back_fwd {n : Nat} (p : ClProgram n) (x : qAddr n) :
-1721:theorem clRunAddr_fwd_back {n : Nat} (p : ClProgram n) (x : qAddr n) :
-1732:def basisState {n : Nat} (x : qAddr n) : qAddr n → Int :=
-1735:theorem liftClProgram_basis {n : Nat} (p : ClProgram n) (x a : qAddr n) :
-1753:abbrev DecisionProblem := (n : Nat) → qAddr n → Bool
-1756:def unitFluxTrace (T w : Nat) : List (List Nat) :=
-1759:theorem unitFluxTrace_spec (T w : Nat) :
-1774:structure RevPWitness (L : DecisionProblem) where
-1785:def InRevP (L : DecisionProblem) : Prop := Nonempty (RevPWitness L)
-1790:structure FQPWitness (B : Nat) (L : DecisionProblem) where
-1806:def InFQP (B : Nat) (L : DecisionProblem) : Prop := Nonempty (FQPWitness B L)
-1809:structure PolyWorkWitness (L : DecisionProblem) where
-1816:def InPolyWork (L : DecisionProblem) : Prop := Nonempty (PolyWorkWitness L)
-1820:theorem revP_subset_FQP (B : Nat) (L : DecisionProblem) (h : InRevP L) : InFQP B L := by
-1901:theorem FQP_subset_polyWork (B : Nat) (L : DecisionProblem) (h : InFQP B L) : InPolyWork L := by
-1923:def evalInvolution {n : Nat} (f : qAddr n → Bool) : ClPerm (n + 1) where
-1937:theorem polyWork_subset_FQP (B : Nat) (L : DecisionProblem) (h : InPolyWork L) : InFQP B L := by
-1958:theorem p_eq_fqp (B : Nat) (L : DecisionProblem) :
-1964:def qTimes {α : Type} (f : α → α) : Nat → α → α
-1968:theorem qTimes_add {α : Type} (f : α → α) (m n : Nat) (a : α) :
-1974:def qFib : Nat → Nat
-1979:def fibLifts {α : Type} (L : Nat → α → α) : Prop :=
-1982:theorem fib_rung {α : Type} (L : Nat → α → α) (h : fibLifts L) :
-2000:def zeckSum : List Nat → Nat
-2004:def fibCross {α : Type} (L : Nat → α → α) (zs : List Nat) (a : α) : α :=
-2007:theorem fib_ladder_exact {α : Type} (L : Nat → α → α) (h : fibLifts L) (zs : List Nat) (a : α) :
-2015:def fibStepFwd (p : Int × Int) : Int × Int := (p.2, p.1 + p.2)
-2016:def fibStepRev (p : Int × Int) : Int × Int := (p.2 - p.1, p.1)
-2018:theorem fibStep_inv (p : Int × Int) :
-2023:def modRung (N a j y : Nat) : Nat := (y * (a ^ qFib (j + 2))) % N
-2025:theorem modRung_fibLifts (N a : Nat) : fibLifts (modRung N a) := by
-2038:theorem modexp_fib_ladder (N a : Nat) (zs : List Nat) (y : Nat) :
-2049:theorem sight_orbit_injective {G Q Y : Type}
+1665:structure PolyBound where
+1669:def PolyBound.eval (p : PolyBound) (n : Nat) : Nat := p.c * (n + 1) ^ p.k
+1671:def polyOne : PolyBound := ⟨1, 0⟩
+1672:def polyLinear : PolyBound := ⟨1, 1⟩
+1673:def polyMul (p q : PolyBound) : PolyBound := ⟨p.c * q.c, p.k + q.k⟩
+1675:theorem polyMul_eval (p q : PolyBound) (n : Nat) :
+1681:theorem polyMul_le {a b n : Nat} {p q : PolyBound}
+1687:theorem mem_allQAddrs (m : Nat) (x : qAddr m) : x ∈ allQAddrs m := by
+1698:def ClPerm.inv {n : Nat} (g : ClPerm n) : ClPerm n :=
+1701:def clBack {n : Nat} (p : ClProgram n) : ClProgram n :=
+1704:theorem clRunAddr_append {n : Nat} (p q : ClProgram n) (x : qAddr n) :
+1709:theorem clRunAddr_back_fwd {n : Nat} (p : ClProgram n) (x : qAddr n) :
+1719:theorem clRunAddr_fwd_back {n : Nat} (p : ClProgram n) (x : qAddr n) :
+1730:def basisState {n : Nat} (x : qAddr n) : qAddr n → Int :=
+1733:theorem liftClProgram_basis {n : Nat} (p : ClProgram n) (x a : qAddr n) :
+1751:abbrev DecisionProblem := (n : Nat) → qAddr n → Bool
+1755:inductive Move where
+1758:def Move.apply (s : List Bool) : Move → List Bool
+1763:structure Machine where
+1768:abbrev Config (M : Machine) := Bool ⊕ (Fin M.states × List Bool × List Bool)
+1770:def bits : (n : Nat) → qAddr n → List Bool
+1774:def start (M : Machine) (n : Nat) (x : qAddr n) : Config M :=
+1777:def tick (M : Machine) : Config M → Config M
+1784:def advance (M : Machine) : Nat → Config M → Config M
+1788:theorem advance_more (M : Machine) {s : Config M} {a : Bool} {t u : Nat}
+1794:theorem start_ne_halt (M : Machine) (n : Nat) (x : qAddr n) (a : Bool) :
+1797:structure PolyWorkWitness (L : DecisionProblem) where
+1802:def InPolyWork (L : DecisionProblem) : Prop := Nonempty (PolyWorkWitness L)
+1805:def treeEq : (n : Nat) → DecidableEq (qNested Int n)
+1811:def emptyTree (n : Nat) := qSplit n (fun _ => (0 : Int))
+1813:def live (n : Nat) (xs : List (qNested Int n)) : List (qNested Int n) :=
+1817:def profile : (n : Nat) → List (qNested Int n) → List Nat
+1823:theorem profile_width (n : Nat) (xs : List (qNested Int n)) :
+1829:def ket {n : Nat} (x : qAddr n) := qSplit n (basisState x)
+1831:theorem ket_live {n : Nat} (x : qAddr n) : ket x ≠ emptyTree n := by
+1836:theorem live_ket {n : Nat} (x : qAddr n) :
+1847:theorem basis_child {n : Nat} (b : Bool) (y z : qAddr n) :
+1854:theorem other_child {n : Nat} (b c : Bool) (h : b ≠ c) (y z : qAddr n) :
+1858:theorem ket_profile (n : Nat) (x : qAddr n) (xs : List (qNested Int n))
+1883:def rows {n : Nat} : QProgram Int n → qNested Int n → List (List Nat)
+1887:def roundTrip {n : Nat} (p : QProgram Int n) (s : qNested Int n) :=
+1890:theorem rows_shape {n : Nat} (p : QProgram Int n) (s : qNested Int n) :
+1899:theorem basis_rows {n : Nat} (p : ClProgram n) (x : qAddr n) :
+1918:def compileQuestion {A Out : Type} {n : Nat} :
+1923:theorem question_return {A Out : Type} {n : Nat} (B : Nat) (p : QProgram A n)
+1936:theorem question_separates {S Y : Type} (read : S → Y) (ask : S → Bool)
+1942:def intensities (s : Int × Int) := (s.1*s.1, s.2*s.2)
+1943:def darkPort (s : Int × Int) :=
+1946:theorem two_ports : ¬ ∃ d : Int × Int → Bool, ∀ s, d (intensities s) = darkPort s :=
+1951:theorem finer_reading :
+1961:structure Realization (f : DecisionProblem) (visits : (n : Nat) → qAddr n → Nat) where
+1967:structure FQPWitness (B : Nat) (L : DecisionProblem) where
+1983:def InFQP (B : Nat) (L : DecisionProblem) : Prop := Nonempty (FQPWitness B L)
+1985:def pad (p : PolyBound) : PolyBound := ⟨p.c+1, p.k⟩
+1987:theorem pad_le (n : Nat) (p : PolyBound) : p.eval n + 1 ≤ (pad p).eval n := by
+1992:def visitsBound (p w r : PolyBound) := polyMul (polyMul ⟨2,0⟩ (pad p)) (polyMul w r)
+1994:theorem roundTrip_bound {B : Nat} {L : DecisionProblem} (W : FQPWitness B L)
+2009:theorem FQP_subset_polyWork (B : Nat) (L : DecisionProblem) (h : InFQP B L) :
+2023:structure RevPWitness (L : DecisionProblem) where
+2035:def InRevP (L : DecisionProblem) : Prop := Nonempty (RevPWitness L)
+2037:def readBasis {n : Nat} (r : qAddr n → Bool) (t : qNested Int n) : Bool :=
+2040:theorem basis_question {n : Nat} (p : ClProgram n) (r : qAddr n → Bool) (x : qAddr n) :
+2056:theorem revP_subset_FQP (B : Nat) (L : DecisionProblem) (h : InRevP L) : InFQP B L := by
+2087:def evalInvolution {n : Nat} (f : qAddr n → Bool) : ClPerm (n + 1) where
+2099:def computed (M : Machine) (p : PolyBound) (n : Nat) (x : qAddr n) : Bool :=
+2104:theorem polyWork_subset_FQP (B : Nat) (L : DecisionProblem) (h : InPolyWork L) : InFQP B L := by
+2124:theorem p_eq_fqp (B : Nat) (L : DecisionProblem) : InPolyWork L ↔ InFQP B L :=
+2139:def qTimes {α : Type} (f : α → α) : Nat → α → α
+2143:theorem qTimes_add {α : Type} (f : α → α) (m n : Nat) (a : α) :
+2149:def qFib : Nat → Nat
+2154:def fibLifts {α : Type} (L : Nat → α → α) : Prop :=
+2157:theorem fib_rung {α : Type} (L : Nat → α → α) (h : fibLifts L) :
+2175:def zeckSum : List Nat → Nat
+2179:def fibCross {α : Type} (L : Nat → α → α) (zs : List Nat) (a : α) : α :=
+2182:theorem fib_ladder_exact {α : Type} (L : Nat → α → α) (h : fibLifts L) (zs : List Nat) (a : α) :
+2190:def fibStepFwd (p : Int × Int) : Int × Int := (p.2, p.1 + p.2)
+2191:def fibStepRev (p : Int × Int) : Int × Int := (p.2 - p.1, p.1)
+2193:theorem fibStep_inv (p : Int × Int) :
+2198:def modRung (N a j y : Nat) : Nat := (y * (a ^ qFib (j + 2))) % N
+2200:theorem modRung_fibLifts (N a : Nat) : fibLifts (modRung N a) := by
+2213:theorem modexp_fib_ladder (N a : Nat) (zs : List Nat) (y : Nat) :
+2224:theorem sight_orbit_injective {G Q Y : Type}

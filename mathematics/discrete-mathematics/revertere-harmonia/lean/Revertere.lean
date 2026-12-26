@@ -1650,12 +1650,10 @@ Formalizes the native Boundary-Flux Conservation Law over `qAddr n` and `qNested
 1. Exact polynomial-bound closure (`PolyBound`, `polyMul_eval`, `polyMul_le`).
 2. Reversible classical circuit inversion and exact basis-state readout (`clRunAddr_back_fwd`,
    `clRunAddr_fwd_back`, `liftClProgram_basis`).
-3. Exact constructive equivalence `P = FQP` (`revP_subset_FQP`, `FQP_subset_polyWork`,
-   `polyWork_subset_FQP`, `p_eq_fqp`): every reversible classical polynomial-time circuit lifts
-   faithfully into fixed-boundary flux-bounded quantum polynomial time `InFQP B` at unit interior
-   flux `R = 1` and erasure account `(0, B)`; every `InFQP B` program executes deterministically
-   on classical silicon in polynomial total work `T * (w * R)`; and deterministic polynomial-work
-   decision problems coincide identically with `InFQP B`.
+3. R14(a) compiles the observable with the program. One fixed finite control
+   table realizes the answer. Its transition budget depends on the profiles
+   computed along the actual round trip. The certificate covers the entire
+   question, including input, arithmetic and readout.
 4. Phi-Fibonacci-Zeckendorf reversible circulation and exact `glean.sight` orbit injectivity
    (`fib_rung`, `fib_ladder_exact`, `fibStep_inv`, `modRung_fibLifts`, `modexp_fib_ladder`,
    `sight_orbit_injective`).
@@ -1752,25 +1750,276 @@ theorem liftClProgram_basis {n : Nat} (p : ClProgram n) (x a : qAddr n) :
 /-- Decision problem family over nested binary addresses. -/
 abbrev DecisionProblem := (n : Nat) → qAddr n → Bool
 
-/-- Uniform unit-flux trace of length `T` and width `w`. -/
-def unitFluxTrace (T w : Nat) : List (List Nat) :=
-  List.replicate T (List.replicate w 1)
+/-- One finite control table for every input length. Each instruction sees
+    just the two stack tops and changes at most one bit of each stack. -/
+inductive Move where
+  | stay | pop | push (bit : Bool)
 
-theorem unitFluxTrace_spec (T w : Nat) :
-    (unitFluxTrace T w).length = T ∧
-    ∀ row ∈ unitFluxTrace T w, row.length = w ∧ ∀ c ∈ row, c ≤ 1 := by
-  constructor
-  · simp [unitFluxTrace]
-  · intro row hrow
-    have hr := List.eq_of_mem_replicate hrow
-    subst hr
-    constructor
-    · simp
-    · intro c hc
-      have h1 := List.eq_of_mem_replicate hc
-      omega
+def Move.apply (s : List Bool) : Move → List Bool
+  | .stay => s
+  | .pop => s.tail
+  | .push b => b :: s
 
-/-- Reversible classical polynomial-time witness (`InRevP`). -/
+structure Machine where
+  states : Nat
+  first : Fin states
+  table : Fin states → Option Bool → Option Bool → Bool ⊕ (Fin states × Move × Move)
+
+abbrev Config (M : Machine) := Bool ⊕ (Fin M.states × List Bool × List Bool)
+
+def bits : (n : Nat) → qAddr n → List Bool
+  | 0, _ => []
+  | n+1, x => x.1 :: bits n x.2
+
+def start (M : Machine) (n : Nat) (x : qAddr n) : Config M :=
+  .inr (M.first, bits n x, [])
+
+def tick (M : Machine) : Config M → Config M
+  | .inl a => .inl a
+  | .inr (i, l, r) =>
+    match M.table i l.head? r.head? with
+    | .inl a => .inl a
+    | .inr (j, u, v) => .inr (j, u.apply l, v.apply r)
+
+def advance (M : Machine) : Nat → Config M → Config M
+  | 0, s => s
+  | t+1, s => tick M (advance M t s)
+
+theorem advance_more (M : Machine) {s : Config M} {a : Bool} {t u : Nat}
+    (h : advance M t s = .inl a) (hu : t ≤ u) : advance M u s = .inl a := by
+  induction hu with
+  | refl => exact h
+  | step _ ih => rw [advance, ih]; rfl
+
+theorem start_ne_halt (M : Machine) (n : Nat) (x : qAddr n) (a : Bool) :
+    advance M 0 (start M n x) ≠ .inl a := by simp [advance, start]
+
+structure PolyWorkWitness (L : DecisionProblem) where
+  machine : Machine
+  clock : PolyBound
+  decides : ∀ n x, advance machine (clock.eval n) (start machine n x) = .inl (L n x)
+
+def InPolyWork (L : DecisionProblem) : Prop := Nonempty (PolyWorkWitness L)
+
+/-- Equal residuals share a node. The zero residual has no live descendants. -/
+def treeEq : (n : Nat) → DecidableEq (qNested Int n)
+  | 0 => inferInstanceAs (DecidableEq Int)
+  | n+1 =>
+    letI := treeEq n
+    inferInstanceAs (DecidableEq (qNested Int n × qNested Int n))
+
+def emptyTree (n : Nat) := qSplit n (fun _ => (0 : Int))
+
+def live (n : Nat) (xs : List (qNested Int n)) : List (qNested Int n) :=
+  letI := treeEq n
+  (xs.filter fun t => decide (t ≠ emptyTree n)).eraseDups
+
+def profile : (n : Nat) → List (qNested Int n) → List Nat
+  | 0, _ => []
+  | n+1, xs =>
+    let row := live (n+1) xs
+    row.length :: profile n (row.flatMap fun t => [t.1, t.2])
+
+theorem profile_width (n : Nat) (xs : List (qNested Int n)) :
+    (profile n xs).length = n := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp only [profile, List.length_cons, ih]
+
+def ket {n : Nat} (x : qAddr n) := qSplit n (basisState x)
+
+theorem ket_live {n : Nat} (x : qAddr n) : ket x ≠ emptyTree n := by
+  intro h
+  have hh := congrArg (fun t => qJoin n t x) h
+  simp [ket, emptyTree, qJoin_split, basisState] at hh
+
+theorem live_ket {n : Nat} (x : qAddr n) :
+    live n [ket x] = [ket x] ∧ live n [emptyTree n, ket x] = [ket x] ∧
+      live n [ket x, emptyTree n] = [ket x] := by
+  letI : DecidableEq (qNested Int n) := treeEq n
+  have hx : decide (ket x ≠ emptyTree n) = true := decide_eq_true (ket_live x)
+  have hz : decide (emptyTree n ≠ emptyTree n) = false :=
+    decide_eq_false (fun h => h rfl)
+  simp only [live, List.filter_cons, hx, hz, List.filter_nil, ite_true,
+    Bool.false_eq_true, ite_false, and_self]
+  rfl
+
+theorem basis_child {n : Nat} (b : Bool) (y z : qAddr n) :
+    basisState (n := n+1) (b, y) (b, z) = basisState y z := by
+  unfold basisState
+  by_cases h : z = y
+  · subst z; rw [ite_eq_left rfl]; exact ite_eq_left rfl
+  · rw [ite_eq_right h]; exact ite_eq_right (fun e => h (congrArg Prod.snd e))
+
+theorem other_child {n : Nat} (b c : Bool) (h : b ≠ c) (y z : qAddr n) :
+    basisState (n := n+1) (b, y) (c, z) = 0 := by
+  exact ite_eq_right (fun e => h (congrArg Prod.fst e.symm))
+
+theorem ket_profile (n : Nat) (x : qAddr n) (xs : List (qNested Int n))
+    (h : live n xs = [ket x]) : profile n xs = List.replicate n 1 := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [profile, h, List.replicate_succ]
+    obtain ⟨b, y⟩ := x
+    cases b
+    · have e : ket (n := n+1) (false, y) = (ket y, emptyTree n) := by
+        unfold ket emptyTree
+        rw [qSplit]
+        apply Prod.ext <;> apply congrArg (qSplit n) <;> funext z
+        all_goals first | exact basis_child _ _ _ | exact other_child _ _ (by decide) _ _
+      rw [e]
+      exact congrArg (List.cons 1) (ih y _ (live_ket y).2.2)
+    · have e : ket (n := n+1) (true, y) = (emptyTree n, ket y) := by
+        unfold ket emptyTree
+        rw [qSplit]
+        apply Prod.ext <;> apply congrArg (qSplit n) <;> funext z
+        all_goals first | exact basis_child _ _ _ | exact other_child _ _ (by decide) _ _
+      rw [e]
+      exact congrArg (List.cons 1) (ih y _ (live_ket y).2.1)
+
+/-- Each row is computed from the state actually reached. Include the initial
+    state and each return step. There is one row even for an empty program. -/
+def rows {n : Nat} : QProgram Int n → qNested Int n → List (List Nat)
+  | [], s => [profile n [s]]
+  | g :: gs, s => profile n [s] :: rows gs (qGate n g.forward s)
+
+def roundTrip {n : Nat} (p : QProgram Int n) (s : qNested Int n) :=
+  rows (p ++ qAdjoint p) s
+
+theorem rows_shape {n : Nat} (p : QProgram Int n) (s : qNested Int n) :
+    (rows p s).length = p.length + 1 ∧ ∀ r ∈ rows p s, r.length = n := by
+  induction p generalizing s with
+  | nil => simp [rows, profile_width]
+  | cons g gs ih =>
+    have h := ih (qGate n g.forward s)
+    simp only [rows, List.length_cons, h.1, List.mem_cons]
+    exact ⟨trivial, fun r hr => hr.elim (fun e => e ▸ profile_width n [s]) (h.2 r)⟩
+
+theorem basis_rows {n : Nat} (p : ClProgram n) (x : qAddr n) :
+    ∀ r ∈ rows (liftClProgram Int p) (ket x), r = List.replicate n 1 := by
+  induction p generalizing x with
+  | nil => simp [rows, liftClProgram, ket_profile n x _ (live_ket x).1]
+  | cons g gs ih =>
+    have step : qGate n (liftPerm Int g).forward (ket x) = ket (g.fwd x) := by
+      rw [← qSplit_join n (qGate n _ _)]
+      apply congrArg (qSplit n)
+      funext a
+      exact liftClProgram_basis [g] x a
+    change ∀ r ∈ profile n [ket x] :: rows (liftClProgram Int gs)
+        (qGate n (liftPerm Int g).forward (ket x)), r = _
+    rw [step]
+    intro r hr
+    rcases List.mem_cons.mp hr with h | h
+    · exact h.trans (ket_profile n x _ (live_ket x).1)
+    · exact ih _ r h
+
+/-- Pull the question back across one instruction at a time. -/
+def compileQuestion {A Out : Type} {n : Nat} :
+    QProgram A n → (qNested A n → Out) → qNested A n → Out
+  | [], ask => ask
+  | g :: gs, ask => compileQuestion gs ask ∘ qGate n g.forward
+
+theorem question_return {A Out : Type} {n : Nat} (B : Nat) (p : QProgram A n)
+    (ask : qNested A n → Out) (s : qNested A n) :
+    boundaryExecute B p ask s = (s, compileQuestion p ask s, ⟨0, B⟩) := by
+  have h : ask (qRun p s) = compileQuestion p ask s := by
+    induction p generalizing s with
+    | nil => rfl
+    | cons g gs ih => exact ih (qGate n g.forward s)
+  unfold boundaryExecute
+  dsimp only
+  rw [qRun_rewind, h]
+
+/-- A pair identified by one reading and separated by another obstructs
+    every decoder of the second from the first. -/
+theorem question_separates {S Y : Type} (read : S → Y) (ask : S → Bool)
+    (x y : S) (same : read x = read y) (apart : ask x ≠ ask y) :
+    ¬ ∃ d : Y → Bool, ∀ s, d (read s) = ask s := by
+  rintro ⟨d, hd⟩
+  exact apart ((hd x).symm.trans ((congrArg d same).trans (hd y)))
+
+def intensities (s : Int × Int) := (s.1*s.1, s.2*s.2)
+def darkPort (s : Int × Int) :=
+  decide ((s.1 - s.2)*(s.1 - s.2) > (s.1 + s.2)*(s.1 + s.2))
+
+theorem two_ports : ¬ ∃ d : Int × Int → Bool, ∀ s, d (intensities s) = darkPort s :=
+  question_separates intensities darkPort (1,1) (1,-1) (by decide) (by decide)
+
+/-- Strict refinement of observations. Each separate intensity is available
+    from the signed pair. No function of both intensities retrieves the pair. -/
+theorem finer_reading :
+    (∃ d : Int × Int → Int × Int, ∀ s, d (id s) = intensities s) ∧
+    ¬ ∃ d : Int × Int → Int × Int, ∀ s, d (intensities s) = id s := by
+  refine ⟨⟨intensities, fun _ => rfl⟩, ?_⟩
+  rintro ⟨d, hd⟩
+  exact two_ports ⟨darkPort ∘ d, fun s => congrArg darkPort (hd s)⟩
+
+/-- A realization of the compiled question. Its one finite table must halt
+    with that answer within the stated debit, on every input. The debit
+    allows setup even at width zero. All bit operations count. -/
+structure Realization (f : DecisionProblem) (visits : (n : Nat) → qAddr n → Nat) where
+  machine : Machine
+  rate : PolyBound
+  runs : ∀ n x, ∃ t, t ≤ rate.eval n * (visits n x + 1) ∧
+    advance machine t (start machine n x) = .inl (f n x)
+
+structure FQPWitness (B : Nat) (L : DecisionProblem) where
+  w : Nat → Nat
+  pWidth : PolyBound
+  pLen : PolyBound
+  pFlux : PolyBound
+  qp : (n : Nat) → QProgram Int (w n)
+  init : (n : Nat) → qAddr n → qNested Int (w n)
+  readout : (n : Nat) → qNested Int (w n) → Bool
+  hw : ∀ n, w n ≤ pWidth.eval n
+  hl : ∀ n, (qp n).length ≤ pLen.eval n
+  fbe : ∀ n, InFBE B (boundaryExecute B (qp n) (readout n))
+  decides : ∀ n x, compileQuestion (qp n) (readout n) (init n x) = L n x
+  flux_bound : ∀ n x, ∀ r ∈ roundTrip (qp n) (init n x), ∀ c ∈ r, c ≤ pFlux.eval n
+  code : Realization (fun n x => compileQuestion (qp n) (readout n) (init n x))
+    (fun n x => totalWork (roundTrip (qp n) (init n x)))
+
+def InFQP (B : Nat) (L : DecisionProblem) : Prop := Nonempty (FQPWitness B L)
+
+def pad (p : PolyBound) : PolyBound := ⟨p.c+1, p.k⟩
+
+theorem pad_le (n : Nat) (p : PolyBound) : p.eval n + 1 ≤ (pad p).eval n := by
+  have h : 0 < (n+1)^p.k := Nat.pow_pos (by omega)
+  simp only [pad, PolyBound.eval, Nat.succ_mul]
+  omega
+
+def visitsBound (p w r : PolyBound) := polyMul (polyMul ⟨2,0⟩ (pad p)) (polyMul w r)
+
+theorem roundTrip_bound {B : Nat} {L : DecisionProblem} (W : FQPWitness B L)
+    (n : Nat) (x : qAddr n) :
+    totalWork (roundTrip (W.qp n) (W.init n x)) ≤
+      (visitsBound W.pLen W.pWidth W.pFlux).eval n := by
+  have shape := rows_shape (W.qp n ++ qAdjoint (W.qp n)) (W.init n x)
+  apply Nat.le_trans (totalWork_le _ (W.w n) (W.pFlux.eval n) shape.2 (W.flux_bound n x))
+  apply polyMul_le _ (polyMul_le (W.hw n) (Nat.le_refl _))
+  rw [shape.1, polyMul_eval]
+  simp only [qAdjoint, List.length_append, List.length_map, List.length_reverse]
+  have h := W.hl n
+  have k := pad_le n W.pLen
+  have he : (PolyBound.mk 2 0).eval n = 2 := by simp [PolyBound.eval]
+  rw [he]
+  omega
+
+theorem FQP_subset_polyWork (B : Nat) (L : DecisionProblem) (h : InFQP B L) :
+    InPolyWork L := by
+  obtain ⟨W⟩ := h
+  refine ⟨⟨W.code.machine, polyMul W.code.rate
+    (pad (visitsBound W.pLen W.pWidth W.pFlux)), ?_⟩⟩
+  intro n x
+  obtain ⟨t, ht, ha⟩ := W.code.runs n x
+  rw [← W.decides n x]
+  apply advance_more _ ha
+  exact Nat.le_trans ht (polyMul_le (Nat.le_refl _) (Nat.le_trans (Nat.succ_le_succ
+    (roundTrip_bound W n x)) (pad_le n _)))
+
+/-- The reversible circuit and its question have one implementation
+    for all input lengths. -/
 structure RevPWitness (L : DecisionProblem) where
   w : Nat → Nat
   pWidth : PolyBound
@@ -1781,143 +2030,58 @@ structure RevPWitness (L : DecisionProblem) where
   hw : ∀ n, w n ≤ pWidth.eval n
   hl : ∀ n, (cp n).length ≤ pLen.eval n
   decides : ∀ n x, readout n (clRunAddr (cp n) (embed n x)) = L n x
+  code : PolyWorkWitness (fun n x => readout n (clRunAddr (cp n) (embed n x)))
 
 def InRevP (L : DecisionProblem) : Prop := Nonempty (RevPWitness L)
 
-/-- Fixed-boundary flux-bounded quantum polynomial-time witness (`InFQP B`):
-    fixed boundary `B` with zero interior erasure (`InFBE B`), polynomial nesting width,
-    polynomial gate length, and polynomially bounded interior surface flux `R ≤ pFlux`. -/
-structure FQPWitness (B : Nat) (L : DecisionProblem) where
-  w : Nat → Nat
-  pWidth : PolyBound
-  pLen : PolyBound
-  pFlux : PolyBound
-  qp : (n : Nat) → QProgram Int (w n)
-  init : (n : Nat) → qAddr n → qNested Int (w n)
-  readout : (n : Nat) → qNested Int (w n) → Bool
-  trace : (n : Nat) → qAddr n → List (List Nat)
-  hw : ∀ n, w n ≤ pWidth.eval n
-  hl : ∀ n, (qp n).length ≤ pLen.eval n
-  fbe : ∀ n, InFBE B (boundaryExecute B (qp n) (readout n))
-  decides : ∀ n x, (boundaryExecute B (qp n) (readout n) (init n x)).2.1 = L n x
-  flux_len : ∀ n x, (trace n x).length = (qp n).length
-  flux_bound : ∀ n x, ∀ row ∈ trace n x, row.length = w n ∧ ∀ c ∈ row, c ≤ pFlux.eval n
+def readBasis {n : Nat} (r : qAddr n → Bool) (t : qNested Int n) : Bool :=
+  (allQAddrs n).any (fun a => decide (qJoin n t a = 1) && r a)
 
-def InFQP (B : Nat) (L : DecisionProblem) : Prop := Nonempty (FQPWitness B L)
+theorem basis_question {n : Nat} (p : ClProgram n) (r : qAddr n → Bool) (x : qAddr n) :
+    compileQuestion (liftClProgram Int p) (readBasis r) (ket x) = r (clRunAddr p x) := by
+  have h := congrArg (fun z => z.2.1) (question_return 0 (liftClProgram Int p) (readBasis r) (ket x))
+  dsimp only [boundaryExecute] at h
+  rw [← h]
+  apply Bool.eq_iff_iff.mpr
+  rw [readBasis, List.any_eq_true]
+  constructor
+  · rintro ⟨a, _, ha⟩
+    simp only [ket, liftClProgram_basis, Bool.and_eq_true, decide_eq_true_eq] at ha
+    by_cases he : a = clRunAddr p x
+    · exact he ▸ ha.2
+    · simp [he] at ha
+  · intro hr
+    exact ⟨_, mem_allQAddrs n (clRunAddr p x), by simp [ket, liftClProgram_basis, hr]⟩
 
-/-- Deterministic polynomial-work classical witness (`InPolyWork`, class `P`). -/
-structure PolyWorkWitness (L : DecisionProblem) where
-  pWork : PolyBound
-  eval : (n : Nat) → qAddr n → Bool
-  work : (n : Nat) → qAddr n → Nat
-  decides : ∀ n x, eval n x = L n x
-  bounded : ∀ n x, work n x ≤ pWork.eval n
-
-def InPolyWork (L : DecisionProblem) : Prop := Nonempty (PolyWorkWitness L)
-
-/-- Theorem R14(a) (`RevP ⊆ FQP`): every reversible classical polynomial-time circuit lifts
-    faithfully into `InFQP B` at unit interior flux `R = 1` and erasure account `(0, B)`. -/
 theorem revP_subset_FQP (B : Nat) (L : DecisionProblem) (h : InRevP L) : InFQP B L := by
   obtain ⟨W⟩ := h
   refine ⟨{
-    w := W.w
-    pWidth := W.pWidth
-    pLen := W.pLen
-    pFlux := polyOne
+    w := W.w, pWidth := W.pWidth, pLen := W.pLen, pFlux := polyOne
     qp := fun n => liftClProgram Int (W.cp n)
-    init := fun n x => qSplit (W.w n) (basisState (W.embed n x))
-    readout := fun n t =>
-      (allQAddrs (W.w n)).any (fun a => decide (qJoin (W.w n) t a = 1) && W.readout n a)
-    trace := fun n _ => unitFluxTrace (W.cp n).length (W.w n)
+    init := fun n x => ket (W.embed n x)
+    readout := fun n => readBasis (W.readout n)
     hw := W.hw
-    hl := fun n => by
-      unfold liftClProgram
-      rw [List.length_map]
-      exact W.hl n
+    hl := fun n => by simpa [liftClProgram] using W.hl n
     fbe := fun n => classical_in_FBE B (W.cp n) _
-    decides := fun n x => by
-      unfold boundaryExecute
-      dsimp only
-      let target := clRunAddr (W.cp n) (W.embed n x)
-      have hRead : ∀ a : qAddr (W.w n),
-          (decide (qJoin (W.w n) (qRun (liftClProgram Int (W.cp n)) (qSplit (W.w n) (basisState (W.embed n x)))) a = 1) && W.readout n a) =
-          (decide (a = target) && W.readout n a) := by
-        intro a
-        rw [liftClProgram_basis (W.cp n) (W.embed n x) a]
-        by_cases ha : a = target
-        · subst ha
-          rw [ite_eq_left rfl]
-          simp
-        · rw [ite_eq_right ha]
-          simp [ha]
-      have hAny :
-          (allQAddrs (W.w n)).any (fun a => decide (qJoin (W.w n) (qRun (liftClProgram Int (W.cp n)) (qSplit (W.w n) (basisState (W.embed n x)))) a = 1) && W.readout n a) =
-          (allQAddrs (W.w n)).any (fun a => decide (a = target) && W.readout n a) := by
-        have hmap : ∀ (xs : List (qAddr (W.w n))),
-            xs.any (fun a => decide (qJoin (W.w n) (qRun (liftClProgram Int (W.cp n)) (qSplit (W.w n) (basisState (W.embed n x)))) a = 1) && W.readout n a) =
-            xs.any (fun a => decide (a = target) && W.readout n a) := by
-          intro xs
-          induction xs with
-          | nil => rfl
-          | cons u us ih => simp [List.any_cons, hRead u, ih]
-        exact hmap (allQAddrs (W.w n))
-      rw [hAny]
-      cases hL : W.readout n target
-      · have hFalse : ∀ a ∈ allQAddrs (W.w n), (decide (a = target) && W.readout n a) = false := by
-          intro a _
-          by_cases ha : a = target
-          · subst ha; simp [hL]
-          · simp [ha]
-        have hAnyF_gen : ∀ (xs : List (qAddr (W.w n))),
-            (∀ a ∈ xs, (decide (a = target) && W.readout n a) = false) →
-            xs.any (fun a => decide (a = target) && W.readout n a) = false := by
-          intro xs
-          induction xs with
-          | nil => intro _; rfl
-          | cons u us ih =>
-            intro hf
-            simp only [List.any_cons]
-            rw [hf u List.mem_cons_self, ih (fun a ha => hf a (List.mem_cons_of_mem u ha))]
-            rfl
-        have hAnyF := hAnyF_gen (allQAddrs (W.w n)) hFalse
-        rw [hAnyF, ← hL, W.decides n x]
-      · have hAnyT : (allQAddrs (W.w n)).any (fun a => decide (a = target) && W.readout n a) = true := by
-          apply List.any_eq_true.mpr
-          refine ⟨target, mem_allQAddrs (W.w n) target, ?_⟩
-          simp [hL]
-        rw [hAnyT, ← hL, W.decides n x]
-    flux_len := fun n _ => by
-      unfold liftClProgram
-      rw [List.length_map]
-      exact (unitFluxTrace_spec (W.cp n).length (W.w n)).1
-    flux_bound := fun n _ row hrow => by
-      have hspec := (unitFluxTrace_spec (W.cp n).length (W.w n)).2 row hrow
-      refine ⟨hspec.1, fun c hc => ?_⟩
-      simpa [polyOne, PolyBound.eval] using hspec.2 c hc
+    decides := fun n x => (basis_question _ _ _).trans (W.decides n x)
+    flux_bound := ?_
+    code := ⟨W.code.machine, W.code.clock, ?_⟩
   }⟩
-
-/-- Theorem R14(b) (`FQP ⊆ P`): every fixed-boundary flux-bounded quantum polynomial-time program
-    executes deterministically in polynomial total classical work `T * (w * R)`. -/
-theorem FQP_subset_polyWork (B : Nat) (L : DecisionProblem) (h : InFQP B L) : InPolyWork L := by
-  obtain ⟨W⟩ := h
-  refine ⟨{
-    pWork := polyMul W.pLen (polyMul W.pWidth W.pFlux)
-    eval := fun n x => (boundaryExecute B (W.qp n) (W.readout n) (W.init n x)).2.1
-    work := fun n x => totalWork (W.trace n x)
-    decides := W.decides
-    bounded := fun n x => by
-      have h1 : totalWork (W.trace n x) ≤ (W.trace n x).length * (W.w n * W.pFlux.eval n) :=
-        totalWork_le (W.trace n x) (W.w n) (W.pFlux.eval n)
-          (fun row hr => (W.flux_bound n x row hr).1)
-          (fun row hr => (W.flux_bound n x row hr).2)
-      rw [W.flux_len n x] at h1
-      have h2 : W.w n * W.pFlux.eval n ≤ (polyMul W.pWidth W.pFlux).eval n :=
-        polyMul_le (W.hw n) (Nat.le_refl _)
-      have h3 : (W.qp n).length * (W.w n * W.pFlux.eval n) ≤
-                (polyMul W.pLen (polyMul W.pWidth W.pFlux)).eval n :=
-        polyMul_le (W.hl n) h2
-      exact Nat.le_trans h1 h3
-  }⟩
+  · intro n x r hr c hc
+    have join : liftClProgram Int (W.cp n) ++ qAdjoint (liftClProgram Int (W.cp n)) =
+        liftClProgram Int (W.cp n ++ clBack (W.cp n)) := by
+      simp only [liftClProgram, qAdjoint, clBack, List.map_append, List.map_reverse, List.map_map]
+      rfl
+    unfold roundTrip at hr
+    rw [join] at hr
+    rw [basis_rows _ _ r hr] at hc
+    have eq := List.eq_of_mem_replicate hc
+    simp [eq, polyOne, PolyBound.eval]
+  · intro n x
+    refine ⟨W.code.clock.eval n, ?_, ?_⟩
+    · exact Nat.le_mul_of_pos_right _ (Nat.succ_pos _)
+    · rw [basis_question]
+      exact W.code.decides n x
 
 /-- Reversible involutory XOR gate realizing any deterministic classical evaluator on width `n + 1`. -/
 def evalInvolution {n : Nat} (f : qAddr n → Bool) : ClPerm (n + 1) where
@@ -1932,32 +2096,43 @@ def evalInvolution {n : Nat} (f : qAddr n → Bool) : ClPerm (n + 1) where
     change (Bool.xor (Bool.xor b (f x)) (f x), x) = (b, x)
     cases b <;> cases f x <;> rfl
 
-/-- Theorem R14(c) (`P ⊆ FQP`): every deterministic polynomial-work decision procedure embeds
-    reversibly into `InFQP B` at fixed boundary `(0, B)` and unit interior flux `R = 1`. -/
+def computed (M : Machine) (p : PolyBound) (n : Nat) (x : qAddr n) : Bool :=
+  match advance M (p.eval n) (start M n x) with
+  | .inl a => a
+  | .inr _ => false
+
 theorem polyWork_subset_FQP (B : Nat) (L : DecisionProblem) (h : InPolyWork L) : InFQP B L := by
   obtain ⟨W⟩ := h
-  have hRev : InRevP L := ⟨{
-    w := fun n => n + 1
-    pWidth := polyLinear
-    pLen := polyOne
-    cp := fun n => [evalInvolution (W.eval n)]
+  apply revP_subset_FQP
+  have eq (n : Nat) (x : qAddr n) :
+      Bool.xor false (computed W.machine W.clock n x) = L n x := by
+    simp [computed, W.decides n x]
+  exact ⟨{
+    w := fun n => n+1, pWidth := polyLinear, pLen := polyOne
+    cp := fun n => [evalInvolution (computed W.machine W.clock n)]
     embed := fun _ x => (false, x)
-    readout := fun _ p => p.1
+    readout := fun _ y => y.1
     hw := fun n => by simp [polyLinear, PolyBound.eval]
-    hl := fun _ => by simp [polyOne, PolyBound.eval]
-    decides := fun n x => by
-      change Bool.xor false (W.eval n x) = L n x
-      cases hE : W.eval n x <;> simp [← W.decides n x, hE]
+    hl := fun n => by simp [polyOne, PolyBound.eval]
+    decides := eq
+    code := ⟨W.machine, W.clock, fun n x => (W.decides n x).trans
+      (congrArg Sum.inl (eq n x).symm)⟩
   }⟩
-  exact revP_subset_FQP B L hRev
 
-/-- **Theorem R14 (`P = FQP` — Exact Equivalence of Deterministic Polynomial Time and
-    Fixed-Boundary Flux-Bounded Quantum Polynomial Time):**
-    For every fixed boundary size `B` and every decision problem `L`,
-    `InPolyWork L ↔ InFQP B L`. -/
-theorem p_eq_fqp (B : Nat) (L : DecisionProblem) :
-    InPolyWork L ↔ InFQP B L :=
+/-- R14(a) for realizations of the compiled question with polynomial
+    rate and measured polynomial flux. -/
+theorem p_eq_fqp (B : Nat) (L : DecisionProblem) : InPolyWork L ↔ InFQP B L :=
   ⟨polyWork_subset_FQP B L, FQP_subset_polyWork B L⟩
+
+#print axioms start_ne_halt
+#print axioms ket_profile
+#print axioms basis_rows
+#print axioms question_return
+#print axioms question_separates
+#print axioms two_ports
+#print axioms finer_reading
+#print axioms roundTrip_bound
+#print axioms basis_question
 
 /-! ### Phi-Fibonacci-Zeckendorf reversible circulation & `glean.sight` orbit injectivity -/
 

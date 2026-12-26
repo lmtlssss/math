@@ -60,7 +60,7 @@
 
 \title{\vspace{-11mm}\LARGE revertere harmonia\\[9pt]\normalsize harmonic programming linguistics for reversible state computation}
 \author{{\authorsymbol 🜘}\,lmtlssss\,{\authorsymbol 🜐}}
-\date{25 December 2026\\[3pt]\small Version 1.4.0\quad\textperiodcentered\quad \href{https://doi.org/10.5281/zenodo.25633004}{10.5281/zenodo.25633004}}
+\date{26 December 2026\\[3pt]\small Version 1.4.1\quad\textperiodcentered\quad \href{https://doi.org/10.5281/zenodo.25668839}{10.5281/zenodo.25668839}}
 
 \begin{document}
 \maketitle\thispagestyle{plain}
@@ -72,7 +72,7 @@ Where an evolution has a way back, the retarding future of a terminal set is the
 
 On a world with as many lent places as it has places, every bijection of the states is a lawful word of four letters for each place, strung of the bijection and of its own way back; the lawful words are the bijections, all of them and nothing else. The harmonious function takes a word to the sentence made of the word and its turn. That sentence is its own turn, every even sentence that is its own turn is made so from exactly one word, and it leaves every place as it was. One figure says this in numerals: 29, turned, reads 67, and 67 less 29, less 33, less 4, is 1. Counted by twelves the figure is a tuning: the word is a fourth and its turn a fifth, eight octaves together, and the turn of the word is its inversion in the octave.
 
-Lifting finite reversible classical circuits into nested \code{qbit} coordinates places every finite classical and every finite quantum program in the same fixed-boundary erasure class with zero interior erasure and fixed boundary cost, independent of width and circuit length. Sequential dynamic load stands in its own column: bounded subtree multiplicity keeps work linear in depth and width, whereas depth-2 bipartite CZ entanglement forces $2^m$ pairwise distinct orthogonal subtrees and separates one quantum Walsh query from adaptive classical decision trees. Combining fixed-boundary erasure with polynomially bounded interior surface flux defines the class $\mathrm{FQP}$ and yields exact constructive equivalence $\mathrm{P} = \mathrm{FQP}$, accompanied by a golden-ratio Fibonacci--Zeckendorf reversible ladder for modular exponentiation and an orbit-injectivity law for quotient observers. These are Theorems~R0 to~R14, machine-checked in Lean~4 on \code{propext} and \code{Quot.sound} at most. The language is glean, the law language of softspace, and the theorems are its grammar. Measured apart from them, glean reads as closed worlds 59,336 methods of a shipped game's engine, and each says what the Java machine says in 4,172,004 numbers of 4,172,004, with 14,014,592 lent places looked at and every one of them nothing again. Since version~0.8.0 the kernel of glean decides Theorem~R4 from the form of a borrowing, and the run of a strung borrowing is asked nothing.
+Lifting finite reversible classical circuits into nested \code{qbit} coordinates places every finite classical and every finite quantum program in the same fixed-boundary erasure class with zero interior erasure and fixed boundary cost, independent of width and circuit length. Sequential dynamic load stands in its own column: bounded subtree multiplicity keeps work linear in depth and width, whereas depth-2 bipartite CZ entanglement forces $2^m$ pairwise distinct orthogonal subtrees and separates one quantum Walsh query from adaptive classical decision trees. glean compiles the question with the program. A uniform machine realizes the answer with a polynomial allowance per distinct live subtree. With polynomial width, length and flux this gives $\mathrm{P}=\mathrm{FQP}$ in the model of Theorem~R14, accompanied by a golden-ratio Fibonacci--Zeckendorf reversible ladder for modular exponentiation and an orbit-injectivity law for quotient observers. These are Theorems~R0 to~R14, machine-checked in Lean~4 on \code{propext} and \code{Quot.sound} at most. The language is glean, the law language of softspace, and the theorems are its grammar. Measured apart from them, glean reads as closed worlds 59,336 methods of a shipped game's engine, and each says what the Java machine says in 4,172,004 numbers of 4,172,004, with 14,014,592 lent places looked at and every one of them nothing again. Since version~0.8.0 the kernel of glean decides Theorem~R4 from the form of a borrowing, and the run of a strung borrowing is asked nothing.
 \end{abstract}
 
 \begingroup\small\raggedright
@@ -106,7 +106,7 @@ The language is glean~\cite{glean}. It was made to write laws for softspace, the
 The thinking is older than the language. J.~``greebledmind''~A. set out its definitions in five papers. \emph{Ars Hermetica Computandi}~\cite{ars} gives the advancing past and the retarding future, the forward image of an initial set and the backward preimage of a terminal one, and defines the softspace as a local computational environment: a state space, an evolution, an inherited constraint, local axioms and a clock. \emph{Principia Computandi Monadica}~\cite{principia} names the meeting of the two directions Da'at, and carries the motto ``\emph{Ex forma, computatio; ex computatione, forma}'': from form, computation; from computation, form. \emph{Native softspace Execution}~\cite{native} and \emph{Computational Closure, Recursion, and softspace}~\cite{closure} give the reversible lift of a rule, $(q,c)\mapsto(q,c\oplus R(q))$, and the contract a native machine must keep with the ordinary machine it stands for. \emph{Generating Functions and softspace}~\cite{genfun} keeps the order in which the letters of a program arrive. Those papers state what a native realization must discharge, each obligation with its acceptance condition~\cite[\S13]{principia}. This paper discharges some of them for one language, says which, and leaves the rest standing as he wrote them.
 
 \medskip
-Behind both stand the results every reversible machine rests on. Landauer showed that erasing a bit leaves at least $k_{\mathrm B}T\ln 2$ of heat~\cite{landauer1961}. Lecerf~\cite{lecerf1963} and Bennett~\cite{bennett1973} showed that a computation can copy its answer and undo its work, erasing nothing. Fredkin and Toffoli built logic from gates that lose nothing~\cite{fredkintoffoli1982,toffoli1980}, and Lutz and Derby wrote a language whose every statement runs both ways~\cite{janus,yokoyama2007}. In \emph{aquarius}~\cite{aquarius} the same turn is taken in water: a network of controlled swaps carries its program along, the answer is copied out of its root, and the network run backward returns every wire (Theorem~A14(c)); the water runs that network (Theorem~A15); and whatever finite sequence of bijective steps a cavity takes, nothing is erased inside the cup (Theorem~A20(b)). In~\cite{braiding} three ordered places are taken, the first two are left alone and each is used once on the third; the third is read, and the same two steps backwards give the place back (Theorem~1 there). The braid of this paper is named for that one.
+Behind both stand the results every reversible machine rests on. Resetting an independent fair bit in a symmetric memory releases on average at least $k_{\mathrm B}T\ln 2$ of heat~\cite{landauer1961}. Lecerf~\cite{lecerf1963} and Bennett~\cite{bennett1973} showed that a computation can copy its answer and undo its work, erasing nothing. Fredkin and Toffoli built logic from gates that lose nothing~\cite{fredkintoffoli1982,toffoli1980}, and Lutz and Derby wrote a language whose every statement runs both ways~\cite{janus,yokoyama2007}. In \emph{aquarius}~\cite{aquarius} the same turn is taken in water: a network of controlled swaps carries its program along, the answer is copied out of its root, and the network run backward returns every wire (Theorem~A14(c)); the water runs that network (Theorem~A15); and whatever finite sequence of bijective steps a cavity takes, nothing is erased inside the cup (Theorem~A20(b)). In~\cite{braiding} three ordered places are taken, the first two are left alone and each is used once on the third; the third is read, and the same two steps backwards give the place back (Theorem~1 there). The braid of this paper is named for that one.
 
 \medskip
 Sections~\ref{sec:letters} and~\ref{sec:word} give the letters and the words, with the way back. Section~\ref{sec:meeting} is the meeting of the two logical directions, Section~\ref{sec:lent} the lent place, and Section~\ref{sec:harmony} harmony and the octave. Sections~\ref{sec:contract} and~\ref{sec:fixed} keep the contract with an ordinary machine, by a braid and by a fixed law. Section~\ref{sec:bow} strings the bow, Section~\ref{sec:one} is the sentence of Heraclitus in numerals, and Section~\ref{sec:lyre} hears those numerals as a tuning. Section~\ref{sec:glean} sets the calculus beside glean as it stands, Section~\ref{sec:measured} reports what was measured, and Sections~\ref{sec:exec} and~\ref{sec:formal} say how each claim is checked.
@@ -460,44 +460,55 @@ The bow of Section~\ref{sec:bow} gives back what it was given. The lyre is the s
 \clearpage
 \section{The boundary and the load}\label{sec:boundary}
 
-Classical complexity counts the sequential steps a machine takes on a tape. Reversible physics counts the bits erased inside the machine between entry and exit. Under an irreversible substrate those two counts grew together, because every gate overwrote a register and paid for the overwrite in heat.
+Count the steps of a computation. Now count the bits it loses. A machine may take a million steps, copy one answer and come all the way back. Its step counter has advanced two million places and the working state is as it was.
 
-In glean and qbit~\cite{qbit} those two counts live in separate columns. Every interior transition acts as a bijection on nested binary coordinates $S U J$, and every lent wire returns empty by its form. We lift every finite reversible classical program \code{ClProgram n} into a finite nested quantum program \code{QProgram A n} through \code{liftClProgram} (\code{liftClProgram\_eval}), run either program forward, record one readout across a fixed $B$-bit boundary, and run \code{qAdjoint} back to recover the interior intact (\code{qRun\_rewind}).
+In glean and qbit~\cite{qbit} those two counts live in separate columns. Every interior transition acts as a bijection on nested binary coordinates $S U J$, and every lent wire returns empty by its form. Take any finite reversible classical program \code{ClProgram n} and lift it into a finite nested quantum program \code{QProgram A n} through \code{liftClProgram} (\code{liftClProgram\_eval}), run either program forward, record one readout across a fixed $B$-bit boundary, and run \code{qAdjoint} back to recover the interior intact (\code{qRun\_rewind}).
 
 \begin{theorem}[Fixed-boundary erasure equivalence]{R12}
 For every fixed boundary size $B$, every pair of finite widths $n_1, n_2$, every finite reversible classical program \code{cp : ClProgram n\textsubscript{1}} with readout $r_1$, and every finite quantum program \code{qp : QProgram A n\textsubscript{2}} with readout $r_2$, both executions return their interior state identically and lie in the fixed-boundary erasure class \code{InFBE B} with identical erasure account $(0, B)$, independent of width and gate count (\code{classical\_in\_FBE}, \code{quantum\_in\_FBE}, \code{fixed\_boundary\_erasure\_equivalence}).
 \end{theorem}
 
-On the physical boundary-erasure axis, finite classical and quantum computation collapse into one class at a fixed boundary cost. Sequential dynamic work stands apart in its own column, governed by three bounds proved over the same nested coordinate type.
+The zero in $(0,B)$ counts logical erasures in the interior. The choice of boundary sets $B$. A bit kept on a fresh wire can be used again. Resetting that wire for the next answer is a separate operation. The operating temperature belongs to the device. A superconducting qubit is cooled to suppress thermal excitation~\cite{nas2019}. The same reversible rule written on an ordinary processor runs at its working temperature. Both devices can dissipate heat.
 
 \begin{theorem}[Dynamic-load separation]{R13}
 Keeping boundary erasure fixed at $(0, B)$ leaves sequential dynamic work governed by:
 \begin{enumerate}
   \item[(a)] \emph{Bounded multiplicity (\code{totalWork\_le}).} Across $T$ nested steps over $n$ levels holding at most $R$ distinct subtrees per level, total subtree evaluations stay within $T \cdot n \cdot R$.
-  \item[(b)] \emph{Bipartite entanglement rank (\code{bipartite\_cz\_subtrees\_distinct}, \code{bipartite\_cz\_distinct\_count}, \code{bipartite\_cz\_orthogonal}).} For every $m \ge 1$, the depth-2, $3m$-gate bipartite CZ state $(-1)^{x \cdot y}$ on $2m$ sites yields $2^m$ pairwise distinct canonical right subtrees in \code{qNested Int m} whose Walsh vectors are pairwise orthogonal with squared norm $2^m$.
-  \item[(c)] \emph{Constructive oracle separation (\code{bv\_single\_query\_exact}, \code{bv\_classical\_query\_lower\_bound}).} Over \code{qAddr m}, one Walsh-Hadamard query places weight $2^m$ strictly on the hidden string $s$, while every adaptive deterministic classical decision tree of depth strictly less than $m$ fails on at least one string $s$.
+  \item[(b)] \emph{Bipartite entanglement rank.} For every $m \ge 1$, the depth-2, $3m$-gate bipartite CZ state $(-1)^{x \cdot y}$ on $2m$ sites yields $2^m$ pairwise distinct canonical right subtrees in \code{qNested Int m} whose Walsh vectors are pairwise orthogonal with squared norm $2^m$.
+  \item[(c)] \emph{Constructive oracle separation.} Over \code{qAddr m}, one Walsh-Hadamard query places weight $2^m$ strictly on the hidden string $s$, while every adaptive deterministic classical decision tree of depth strictly less than $m$ fails on at least one string $s$.
 \end{enumerate}
 \end{theorem}
 
-On Apple~M6 silicon, qbit's nested C11 runner confirms both columns side by side. At bounded cross-cut rank, \code{depth} evaluates 65,536 active sites and 65,538 reversible gates inside one fixed 4,096-byte boundary page and one 237,600-byte pbit bank (327,678 peak nodes, restored intact). On the depth-2 bipartite CZ family of Theorem~R13(b) across $m = 1 \dots 11$ ($n = 2m$, $3m$ gates), the boundary page stays fixed at 4,096 bytes and every run restores intact, while live inner nodes follow $4 \cdot 2^m - 3$ (5 nodes at $m = 1$ to 8,189 nodes and 4.001\,ms at $m = 11$; peak nodes $5 \cdot 2^m - 2$, recorded in \code{evidence/bipartite-cz-m6.json}). Theorem~R12 settles equivalence on the boundary-erasure axis; Theorem~R13 isolates the $2^m$ bipartite entanglement rank barrier that governs the sequential step-count axis between $\mathrm{P}$ and $\mathrm{BQP}$.
+On Apple~M6 silicon, qbit's nested C11 runner confirms both columns side by side. At bounded cross-cut rank, \code{depth} evaluates 65,536 active sites and 65,538 reversible gates inside one fixed 4,096-byte boundary page and one 237,600-byte pbit bank (327,678 peak nodes, restored intact). On the depth-2 bipartite CZ family of Theorem~R13(b) across $m = 1 \dots 11$ ($n = 2m$, $3m$ gates), the boundary page stays fixed at 4,096 bytes and every run restores intact, while live inner nodes follow $4 \cdot 2^m - 3$ (5 nodes at $m = 1$ to 8,189 nodes and 4.001\,ms at $m = 11$; peak nodes $5 \cdot 2^m - 2$, recorded in \code{evidence/bipartite-cz-m6.json}). R13 counts the subtrees exposed by this representation. To ask a particular question one may need much less than a list of all of them.
 
 \clearpage
 \section{P = FQP and the boundary-flux conservation law}\label{sec:fqp}
 
-Just as Stokes' theorem pairs the boundary circulation of a field with the flux piercing the surface it encloses, a reversible computation in glean and qbit separates three invariants: the fixed boundary perimeter $(0, B)$ (Theorem~R12), the reversible circulation carrying state round the boundary, and the interior surface flux measured by canonical nested subtree multiplicity $R$.
+Give me the two readings $1,1$. Were the amplitudes $(1,1)$ or $(1,-1)$? Each square is one. I can keep the two readings for ever and still lose the answer. Give me the amplitudes and I can ask both questions. Add them on one wire and take their difference on another. The first pair gives $(2,0)$, the second $(0,2)$. Copy the bit that says which square is greater. Take back the difference and the sum. The two wires are empty again and the bit is ready to steer the next word.
 
-Define \code{InFQP B} ($\mathrm{FQP}$, fixed-boundary flux-bounded quantum polynomial time) as the class of decision problems $L$ decided by a uniform polynomial-width, polynomial-length nested quantum program \code{QProgram Int (w n)} executing inside \code{InFBE B} (zero interior erasure and exact interior unwind) while holding interior surface flux within a polynomial bound $R \le \code{pFlux}(n)$ across every level and step. Define \code{InPolyWork} ($\mathrm{P}$) as deterministic polynomial-work decision procedures over the same nested binary address type \code{qAddr n}.
+Write $F>B_{\rm read}$ when the full description gives the reading and the reading cannot give the full description. Here $F(a,b)=(a,b)$ and $B_{\rm read}(a,b)=(a^2,b^2)$. The two pairs prove strictness (\code{two\_ports}, \code{finer\_reading}). These are signed coordinates in the program. A classical machine given the signs can do the same arithmetic. A bounded-error decision in $\mathrm{BQP}$ specifies a success probability for a chosen question~\cite{watrous}. The order here compares the information available for a further question. The $B$ in $(0,B)$ counts boundary bits.
 
+\medskip
+For a word $U$ and a question $q$, compile $q\circ U$. In glean the part goes out, the reading writes apart, and the compiler supplies the way back. By R4 and R12 the whole action with answer wire $y$ is
+\[
+       (s,y)\longmapsto (s,y\mathbin{\oplus}q(U(s))).
+\]
+A truth table gives the general construction. Set wire $v$ to $f(v)$, let the input $x$ select wire $x$, carry its bit to $y$, and undo the selection. The wiring serves every Boolean function on $n$ bits. The table takes $2^n$ bits. The account of work matters.
+
+\medskip
+In \code{InPolyWork} one finite table drives two binary stacks for all input lengths. It starts with the input on one stack. A step reads the two tops, then halts with a bit or changes control and pushes, pops or leaves each stack. A polynomial clock must suffice. In \code{InFQP B} the nested word has polynomial width $w$ and length $T$. Count distinct nonzero subtrees at each internal level of the input and after each step out and back. Let $R$ bound each count polynomially and let $V$ be their sum. The implementation certificate \code{Realization} gives one such machine for the compiled question and a polynomial $p$. It must halt with that answer in at most $p(n)(1+V)$ steps for every input. This includes the work of obtaining and reading the answer. A count of subtrees alone supplies no implementation.
+
+\clearpage
 \begin{theorem}[$\mathrm{P} = \mathrm{FQP}$ and the $\phi$-ladder]{R14}
 For every fixed boundary size $B$ and every decision problem $L$:
 \begin{enumerate}
-  \item[(a)] \emph{Exact equivalence $\mathrm{P} = \mathrm{FQP}$ (\code{revP\_subset\_FQP}, \code{FQP\_subset\_polyWork}, \code{polyWork\_subset\_FQP}, \code{p\_eq\_fqp}).} Every reversible classical polynomial-time circuit lifts faithfully into \code{InFQP B} at unit interior flux $R = 1$; every \code{InFQP B} program executes deterministically on classical silicon in polynomial total work $T \cdot w \cdot R$; and deterministic polynomial-work decision procedures coincide identically with fixed-boundary flux-bounded quantum polynomial time: $\code{InPolyWork}\,L \iff \code{InFQP}\,B\,L$.
+  \item[(a)] \emph{The compiled question.} $\code{InPolyWork}\,L \iff \code{InFQP}\,B\,L$. A basis input has unit flux under the reversible lift. In the other direction the machine takes at most $p(n)[1+(2T+1)wR]$ steps.
   \item[(b)] \emph{Golden-ratio Fibonacci--Zeckendorf circulation (\code{fib\_rung}, \code{fib\_ladder\_exact}, \code{fibStep\_inv}, \code{modRung\_fibLifts}, \code{modexp\_fib\_ladder}).} Any ladder satisfying the Fibonacci recurrence $L(j+2) = L(j+1) \circ L(j)$ crosses any Zeckendorf index sum in $O(\log_{\phi} x)$ rungs; in particular, modular exponentiation $y \mapsto y \cdot a^x \bmod N$ fits the $\phi$-ladder directly (executed on Apple~M6 through pbit's fixed 237,600-byte window slab for $x = 10^{15}$ in 18 non-adjacent Zeckendorf rungs).
   \item[(c)] \emph{Quotient orbit injectivity (\code{sight\_orbit\_injective}).} For any evolution $F$ with exact period $r$ at $g_0$ whose readout separates $g_0$ from every proper orbit point $F^k g_0$ ($0 < k < r$), every lawful quotient $(\pi, F_q, D_q)$ satisfying $\pi(F(g)) = F_q(\pi(g))$ and $D(g) = D_q(\pi(g))$ is strictly injective on all $r$ orbit states.
 \end{enumerate}
 \end{theorem}
 
-Theorem~R14 closes the native conservation law of the architecture: fixed-boundary reversible quantum execution on classical silicon coincides with $\mathrm{P}$ precisely across the polynomial-flux domain $\mathrm{FQP}$, while Theorems~R13(b) and~R14(c) locate the exact entanglement-flux and cyclic-orbit thresholds beyond it.
+\emph{Proof of (a).} The initial row and the $2T$ successive rows each have $w$ entries. R13(a) gives $V\le(2T+1)wR$. Extend the certified clock to that polynomial allowance. A halted machine keeps its bit. Conversely, take a clocked machine computing $f$ and lift $(y,x)\mapsto(y\oplus f(x),x)$. The basis state follows a single live path both ways. The original machine supplies the implementation of the question at $y=0$. The permutation denotes the entire computation and the clock pays for it. \hfill$\square$
 
 \clearpage
 \section{glean}\label{sec:glean}
@@ -609,7 +620,7 @@ And the contract of Section~\ref{sec:contract} is kept here by braids run on an 
 \clearpage
 \section{Conclusion}
 
-A letter turns one place by what other places say, and is lawful by its form (Theorem~R0). A word of lawful letters is a bijection, and its way back is the same word read backwards with every letter inverted, written without asking what any letter means (Theorems~R1 and~R2). Where there is a way back, retardation is advancement, and the meeting that~\cite{ars} and~\cite{principia} call Da'at is carried along one trajectory through each state (Theorem~R3). A braid on lent places, a reading apart from it, and the braid's way back leave nothing in the world but the reading (Theorem~R4). Words that stand apart sound together, and worlds that keep time going out keep it coming back (Theorems~R5 and~R6). An ordinary program laid on wires that are nothing makes what the ordinary machine makes and is its own way back read backwards, so the contract of~\cite{closure} and~\cite{native} is kept and the history it allows is returned (Theorem~R7). A fixed law run date after date returns date for date, and its contract composes (Theorem~R8). Every bijection of a world is a word strung of the bijection and of its way back (Theorem~R9). A word followed by its turn is its own turn, and is one (Theorem~R10). Counted by twelves a word and its turn are a fourth and a fifth, and the turn of the word is its inversion in the octave (Theorem~R11). Every finite reversible classical circuit and every finite quantum circuit share the same fixed-boundary erasure class with zero interior erasure (Theorem~R12). Sequential dynamic work stands apart in its own column, linear under bounded subtree multiplicity and lower-bounded by $2^m$ orthogonal subtrees on depth-2 bipartite CZ entanglement alongside constructive Walsh oracle separation (Theorem~R13). Under the boundary-flux conservation law, deterministic polynomial time coincides identically with fixed-boundary flux-bounded quantum polynomial time, $\mathrm{P} = \mathrm{FQP}$, paired with a golden-ratio Fibonacci--Zeckendorf reversible ladder and exact quotient orbit injectivity (Theorem~R14).
+A letter turns one place by what other places say, and is lawful by its form (Theorem~R0). A word of lawful letters is a bijection, and its way back is the same word read backwards with every letter inverted, written without asking what any letter means (Theorems~R1 and~R2). Where there is a way back, retardation is advancement, and the meeting that~\cite{ars} and~\cite{principia} call Da'at is carried along one trajectory through each state (Theorem~R3). A braid on lent places, a reading apart from it, and the braid's way back leave nothing in the world but the reading (Theorem~R4). Words that stand apart sound together, and worlds that keep time going out keep it coming back (Theorems~R5 and~R6). An ordinary program laid on wires that are nothing makes what the ordinary machine makes and is its own way back read backwards, so the contract of~\cite{closure} and~\cite{native} is kept and the history it allows is returned (Theorem~R7). A fixed law run date after date returns date for date, and its contract composes (Theorem~R8). Every bijection of a world is a word strung of the bijection and of its way back (Theorem~R9). A word followed by its turn is its own turn, and is one (Theorem~R10). Counted by twelves a word and its turn are a fourth and a fifth, and the turn of the word is its inversion in the octave (Theorem~R11). Every finite reversible classical circuit and every finite quantum circuit share the same fixed-boundary erasure class with zero interior erasure (Theorem~R12). Sequential dynamic work stands apart in its own column, linear under bounded subtree multiplicity and lower-bounded by $2^m$ orthogonal subtrees on depth-2 bipartite CZ entanglement alongside constructive Walsh oracle separation (Theorem~R13). For the uniform realizations of the question in Section~\ref{sec:fqp}, deterministic polynomial time coincides with fixed-boundary flux-bounded quantum polynomial time, $\mathrm{P} = \mathrm{FQP}$, paired with a golden-ratio Fibonacci--Zeckendorf reversible ladder and exact quotient orbit injectivity (Theorem~R14).
 
 \medskip
 The bow is the oldest machine that stores what it is given and gives all of it back, and the lyre is the same frame strung to be heard. Heraclitus saw that the two pulls at variance were one agreement, and that those who did not understand it were hearing a quarrel. A sentence of this language is the same frame. What it does and what undoes it are one word, read from the two sides of the table.
@@ -629,8 +640,8 @@ Independently of Lean, \code{verification/verify.py} runs the calculus on finite
 The theorems are machine-checked in Lean~4.35.0~\cite{lean4} with no library beyond its core, in the single file \code{lean/Revertere.lean}; \code{lean lean/Revertere.lean} rebuilds every proof and prints the axioms each one rests on. No declaration uses \code{sorry} or \code{Classical.choice}. The table gives, for each row, the axioms its declarations rest on taken together.
 
 \begin{center}
-\small\renewcommand{\arraystretch}{1.32}
-\begin{tabular}{@{}lll@{}}
+\footnotesize\renewcommand{\arraystretch}{1.28}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lll@{}}
 \toprule
 theorem & declarations & axioms\\
 \midrule
@@ -660,6 +671,17 @@ R11, the lyre: (a) & \code{harmonia} & none\\
 \phantom{R11, the lyre: }(c) & \code{down\_by\_the\_word}, \code{the\_whole} & \code{propext}, \code{Quot.sound}\\
 \phantom{R11, the lyre: }(d) & \code{only\_fourth}, \code{only\_squares}, \code{only\_meeting}, & none\\
 & \code{only\_unit}, \code{only\_sum} & \\\addlinespace[3pt]
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\begin{center}
+\footnotesize\renewcommand{\arraystretch}{1.28}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lll@{}}
+\toprule
+theorem & declarations & axioms\\
+\midrule
 R12, the boundary & \code{liftClProgram\_eval}, \code{qRun\_rewind}, & \code{propext}, \code{Quot.sound}\\
 & \code{classical\_in\_FBE}, \code{quantum\_in\_FBE}, & \\
 & \code{fixed\_boundary\_erasure\_equivalence} & \\\addlinespace[3pt]
@@ -676,6 +698,8 @@ R14, P = FQP: (a) & \code{revP\_subset\_FQP}, \code{FQP\_subset\_polyWork}, & \c
 \bottomrule
 \end{tabular}
 \end{center}
+
+\noindent The question in R14(a) has its own checks. \code{question\_return} gives the reading and restores the source. \code{question\_separates}, \code{two\_ports} and \code{finer\_reading} give the obstruction to recovering a distinction from a coarser reading. \code{start\_ne\_halt} rules out a zero-step answer. \code{ket\_profile}, \code{basis\_rows} and \code{basis\_question} give the path and the reading of the lift. \code{roundTrip\_bound} counts the rows both ways. These nine reports use at most \code{propext} and \code{Quot.sound}.
 
 \clearpage
 \noindent The kernel of glean proves Theorem~R4 again for its own statements, which have conditions, loops, stamps and looks that the calculus leaves out. A step is worked out from what it reads and writes and from nothing else. The way back of a block is its steps from the last to the first, each turned back. What a strung borrowing was lent is nothing again, and what is left to a run is enough for every way back.
@@ -870,6 +894,15 @@ colony.technology,
 L. de Moura and S. Ullrich,
 The Lean~4 theorem prover and programming language,
 in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Computer Science 12699, Springer, Cham, 2021, 625--635. \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+
+\bibitem{nas2019}
+National Academies of Sciences, Engineering, and Medicine,
+\emph{Quantum Computing: Progress and Prospects}, National Academies Press, 2019, Appendix~C.3.
+\href{https://doi.org/10.17226/25196}{doi:10.17226/25196}.
+
+\bibitem{watrous}
+J.~Watrous, \emph{An introduction to quantum information and quantum circuits}, Section~3.
+\url{https://cs.uwaterloo.ca/~watrous/Papers/IntroductionQuantumCircuits.pdf}.
 
 \end{thebibliography}
 \end{document}

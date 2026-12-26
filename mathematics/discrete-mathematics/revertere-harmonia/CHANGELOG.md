@@ -1,3 +1,9 @@
+# Version 1.4.1 · 26 December 2026
+
+[Paper](paper.pdf) · [DOI 10.5281/zenodo.25668839](https://doi.org/10.5281/zenodo.25668839) · [Release](https://github.com/lmtlssss/math/releases/tag/revertere-harmonia-v1.4.1)
+
+r14(a) now takes a clocked finite machine and computes its flux profile from the nested run. the earlier definitions let an evaluator report its own work and a program supply its own rows. the revised statement requires a uniform implementation of the requested answer. the two signed pairs in section 13 show which question is lost when only the separate squares remain.
+
 # Version 1.4.0 · 25 December 2026
 
 [Paper](paper.pdf) · [DOI 10.5281/zenodo.25633004](https://doi.org/10.5281/zenodo.25633004) · [Release](https://github.com/lmtlssss/math/releases/tag/revertere-harmonia-v1.4.0)

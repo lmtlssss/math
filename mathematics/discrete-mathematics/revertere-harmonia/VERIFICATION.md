@@ -1,6 +1,6 @@
 # Verification
 
-[Lean 4.35.0](lean/lean-toolchain) · [1 module](lean/Revertere.lean) · [236 declarations](evidence/declarations.txt) · [Axioms](evidence/lean_axioms.txt) · [Build](evidence/build.txt) · [Run](evidence/verification.txt)
+[Lean 4.35.0](lean/lean-toolchain) · [1 module](lean/Revertere.lean) · [274 declarations](evidence/declarations.txt) · [Axioms](evidence/lean_axioms.txt) · [Build](evidence/build.txt) · [Run](evidence/verification.txt)
 
 ~~~bash
 make verify
@@ -25,11 +25,12 @@ make glean
 | 11 | R11, the lyre | [`harmonia`](lean/Revertere.lean) · [`two_mirrors`](lean/Revertere.lean) · [`the_mirrors`](lean/Revertere.lean) · [`down_by_the_word`](lean/Revertere.lean) · [`the_whole`](lean/Revertere.lean) · [`only_fourth`](lean/Revertere.lean) · [`only_squares`](lean/Revertere.lean) · [`only_meeting`](lean/Revertere.lean) · [`only_unit`](lean/Revertere.lean) · [`only_sum`](lean/Revertere.lean) |
 | 12 | R12, the boundary | [`liftClProgram_eval`](lean/Revertere.lean) · [`qRun_rewind`](lean/Revertere.lean) · [`classical_in_FBE`](lean/Revertere.lean) · [`quantum_in_FBE`](lean/Revertere.lean) · [`fixed_boundary_erasure_equivalence`](lean/Revertere.lean) |
 | 12 | R13, the load | [`totalWork_le`](lean/Revertere.lean) · [`bipartite_cz_subtrees_distinct`](lean/Revertere.lean) · [`bipartite_cz_distinct_count`](lean/Revertere.lean) · [`bipartite_cz_orthogonal`](lean/Revertere.lean) · [`bv_single_query_exact`](lean/Revertere.lean) · [`bv_classical_query_lower_bound`](lean/Revertere.lean) |
+| 13 | the question | [`start_ne_halt`](lean/Revertere.lean) · [`ket_profile`](lean/Revertere.lean) · [`basis_rows`](lean/Revertere.lean) · [`question_return`](lean/Revertere.lean) · [`question_separates`](lean/Revertere.lean) · [`two_ports`](lean/Revertere.lean) · [`finer_reading`](lean/Revertere.lean) · [`roundTrip_bound`](lean/Revertere.lean) · [`basis_question`](lean/Revertere.lean) |
 | 13 | R14, P = FQP | [`revP_subset_FQP`](lean/Revertere.lean) · [`FQP_subset_polyWork`](lean/Revertere.lean) · [`polyWork_subset_FQP`](lean/Revertere.lean) · [`p_eq_fqp`](lean/Revertere.lean) · [`fib_rung`](lean/Revertere.lean) · [`fib_ladder_exact`](lean/Revertere.lean) · [`fibStep_inv`](lean/Revertere.lean) · [`modRung_fibLifts`](lean/Revertere.lean) · [`modexp_fib_ladder`](lean/Revertere.lean) · [`sight_orbit_injective`](lean/Revertere.lean) |
 
 ## The proofs
 
-The file `lean/Revertere.lean` uses Lean 4.35.0 with no library beyond its core. It has 236 declarations, 123 of them theorems, no `sorry` and no `Classical.choice`. The 66 theorems the paper names rest on `propext` and `Quot.sound` at most, and `evidence/lean_axioms.txt` keeps the report for each. `evidence/build.txt` records the build on arm64 macOS and on x86-64 Linux, from one commit of Lean, with the same 66 reports.
+The file `lean/Revertere.lean` uses Lean 4.35.0 with no library beyond its core. It has 274 declarations, 139 of them theorems, no `sorry` and no `Classical.choice`. The 75 theorems the paper names rest on `propext` and `Quot.sound` at most, and `evidence/lean_axioms.txt` keeps the report for each. `evidence/build.txt` records the build on arm64 macos.
 
 ## The run
 
@@ -42,6 +43,10 @@ The file `lean/Revertere.lean` uses Lean 4.35.0 with no library beyond its core.
 ## The kernel
 
 `evidence/glean-kernel.txt` keeps the axiom reports of the kernel of glean 0.8.0 at its commit. `run_same`, `flat_back`, `strung_nothing`, `left_sound` and `returns_left` stand there beside `returns`, on `propext`, `Classical.choice` and `Quot.sound` at most. They prove Theorem R4 for glean's own statements, with their conditions, loops, stamps and looks.
+
+## what the clock pays for
+
+the machine has one finite control and two binary stacks. its first configuration contains the input. only a transition can halt with an answer. each row of the profile comes from an actual state. a nonzero subtree seen twice at one level counts once. the certificate covers the value of the compiled question within its step allowance. it permits a direct route to that value. evaluating the mathematical definition by enumerating all addresses has its own cost.
 
 ## What is lent
 

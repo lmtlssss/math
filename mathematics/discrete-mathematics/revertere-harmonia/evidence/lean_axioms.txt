@@ -54,6 +54,15 @@
 'Revertere.bipartite_cz_orthogonal' depends on axioms: [propext, Quot.sound]
 'Revertere.bv_single_query_exact' depends on axioms: [propext, Quot.sound]
 'Revertere.bv_classical_query_lower_bound' depends on axioms: [propext, Quot.sound]
+'Revertere.start_ne_halt' depends on axioms: [propext]
+'Revertere.ket_profile' depends on axioms: [propext, Quot.sound]
+'Revertere.basis_rows' depends on axioms: [propext, Quot.sound]
+'Revertere.question_return' depends on axioms: [propext, Quot.sound]
+'Revertere.question_separates' does not depend on any axioms
+'Revertere.two_ports' does not depend on any axioms
+'Revertere.finer_reading' does not depend on any axioms
+'Revertere.roundTrip_bound' depends on axioms: [propext, Quot.sound]
+'Revertere.basis_question' depends on axioms: [propext, Quot.sound]
 'Revertere.revP_subset_FQP' depends on axioms: [propext, Quot.sound]
 'Revertere.FQP_subset_polyWork' depends on axioms: [propext, Quot.sound]
 'Revertere.polyWork_subset_FQP' depends on axioms: [propext, Quot.sound]
