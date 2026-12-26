@@ -1,3 +1,9 @@
+# Version 1.4.2 · 26 December 2026
+
+[Paper](paper.pdf) · [DOI 10.5281/zenodo.25669126](https://doi.org/10.5281/zenodo.25669126) · [Release](https://github.com/lmtlssss/math/releases/tag/revertere-harmonia-v1.4.2)
+
+page one puts the condition for the inclusion beside the equality. section 13 gives two gates with identical answers. both have inverses. only one restores the borrowed wire. the statement of r14(a) stands as in 1.4.1.
+
 # Version 1.4.1 · 26 December 2026
 
 [Paper](paper.pdf) · [DOI 10.5281/zenodo.25668839](https://doi.org/10.5281/zenodo.25668839) · [Release](https://github.com/lmtlssss/math/releases/tag/revertere-harmonia-v1.4.1)

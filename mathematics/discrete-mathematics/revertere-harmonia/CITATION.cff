@@ -3,8 +3,8 @@ message: "Please cite the paper when using this result."
 title: "revertere harmonia: harmonic programming linguistics for reversible state computation"
 authors:
   - name: "🜘lmtlssss🜐"
-version: 1.4.1
-doi: "10.5281/zenodo.25668839"
+version: 1.4.2
+doi: "10.5281/zenodo.25669126"
 url: "https://research.aquariuslab.org/revertere-harmonia/"
 date-released: 2026-12-26
 license: CC-BY-4.0

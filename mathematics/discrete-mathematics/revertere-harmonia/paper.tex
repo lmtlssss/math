@@ -60,10 +60,19 @@
 
 \title{\vspace{-11mm}\LARGE revertere harmonia\\[9pt]\normalsize harmonic programming linguistics for reversible state computation}
 \author{{\authorsymbol 🜘}\,lmtlssss\,{\authorsymbol 🜐}}
-\date{26 December 2026\\[3pt]\small Version 1.4.1\quad\textperiodcentered\quad \href{https://doi.org/10.5281/zenodo.25668839}{10.5281/zenodo.25668839}}
+\date{26 December 2026\\[3pt]\small Version 1.4.2\quad\textperiodcentered\quad \href{https://doi.org/10.5281/zenodo.25669126}{10.5281/zenodo.25669126}}
 
 \begin{document}
 \maketitle\thispagestyle{plain}
+
+\begin{center}
+{\Large $\mathrm{bqp}\subseteq\mathrm{fqp}=\mathrm{p}$}\par
+\smallskip
+\begin{minipage}{.88\linewidth}
+\centering\small
+the inclusion is conditional. each bounded-error decision problem needs a uniform implementation meeting the step and flux bounds in r14. the equality is theorem r14(a).
+\end{minipage}
+\end{center}
 
 \begin{abstract}
 One sentence of Heraclitus runs through this paper: what is at variance with itself agrees with itself, a back-turning harmony, as of the bow and the lyre. A language is set out here in which every sentence is strung that way. A place holds a number, a letter turns one place by what other places say, and a word is letters in order. A letter is lawful by its form alone: it does not read the place it turns, its argument is settled by the places it names, and its two turns undo each other. A lawful word followed by its way back, the same word read backwards with every letter inverted, leaves every place as it was, and nothing in that statement asks what a letter's argument means.
@@ -509,6 +518,17 @@ For every fixed boundary size $B$ and every decision problem $L$:
 \end{theorem}
 
 \emph{Proof of (a).} The initial row and the $2T$ successive rows each have $w$ entries. R13(a) gives $V\le(2T+1)wR$. Extend the certified clock to that polynomial allowance. A halted machine keeps its bit. Conversely, take a clocked machine computing $f$ and lift $(y,x)\mapsto(y\oplus f(x),x)$. The basis state follows a single live path both ways. The original machine supplies the implementation of the question at $y=0$. The permutation denotes the entire computation and the clock pays for it. \hfill$\square$
+
+\medskip
+\noindent\emph{The two relations on the first page.}
+For any finite circuit in the model and any readout $q$, splitting the input, running the nested word, reading $q$ on the joined coordinates and undoing the word returns the input and gives exactly $q(U(s))$. Choose $q$ to report the acceptance probability. Every threshold on that probability gives the same decision. This identity holds at every width. Obtaining the decision within the step and flux bounds for each bounded-error problem is the premise of the inclusion. Since $\mathrm{P}\subseteq\mathrm{BQP}$ by reversible simulation~\cite{bennett1973,watrous}, that premise together with R14(a) would give the same decision problems in all three classes.
+
+\medskip
+Ask for the bit $x$. The two gates
+\[
+ (x,w,y)\longmapsto (x,w\oplus b,y\oplus x),\qquad b\in\{0,1\},
+\]
+are each their own inverse. From $y=0$ both give $x$ with certainty. Only $b=0$ gives back the borrowed bit $w$ unchanged. Thus even the exact answer probability leaves the return undecided. The \href{https://github.com/lmtlssss/math/blob/95ee98dcc69ceb263ee36cf62c3735ca9bf6e765/proofs/lean/question.lean}{companion proof} checks both gates and the lift of the reading.
 
 \clearpage
 \section{glean}\label{sec:glean}

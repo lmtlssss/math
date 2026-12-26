@@ -7,11 +7,11 @@ mathematical papers and lean 4 proofs by **🜘lmtlssss🜐**.
 
 harmonic programming linguistics for reversible state computation
 
-26 december 2026 · version 1.4.1 · [doi 10.5281/zenodo.25668839](https://doi.org/10.5281/zenodo.25668839) · [aquarius♒︎lab](https://research.aquariuslab.org/revertere-harmonia/)
+26 december 2026 · version 1.4.2 · [doi 10.5281/zenodo.25669126](https://doi.org/10.5281/zenodo.25669126) · [aquarius♒︎lab](https://research.aquariuslab.org/revertere-harmonia/)
 
 one sentence of heraclitus runs through the paper: what is at variance with itself agrees with itself, a back-turning harmony, as of the bow and the lyre. the paper sets out a language in which every sentence is strung that way. a place holds a number, a letter turns one place by what other places say, and a word is letters in order. a lawful word followed by its way back, the same word read backwards with every letter inverted, leaves every place as it was. the language is glean, the law language of softspace, and the fifteen theorems are its grammar. r14 compiles the question with the law and counts the work of a uniform implementation of the answer.
 
-[theorems r0 to r14](mathematics/discrete-mathematics/revertere-harmonia/lean/Revertere.lean) · [verification](mathematics/discrete-mathematics/revertere-harmonia/VERIFICATION.md) · [internet-draft](https://datatracker.ietf.org/doc/draft-lmtlssss-glean/00/) · [4k plate](mathematics/discrete-mathematics/revertere-harmonia/figures/00-cover-4k.png) · [release](https://github.com/lmtlssss/math/releases/tag/revertere-harmonia-v1.4.1)
+[theorems r0 to r14](mathematics/discrete-mathematics/revertere-harmonia/lean/Revertere.lean) · [verification](mathematics/discrete-mathematics/revertere-harmonia/VERIFICATION.md) · [internet-draft](https://datatracker.ietf.org/doc/draft-lmtlssss-glean/00/) · [4k plate](mathematics/discrete-mathematics/revertere-harmonia/figures/00-cover-4k.png) · [release](https://github.com/lmtlssss/math/releases/tag/revertere-harmonia-v1.4.2)
 
 ### the answer and the return
 
