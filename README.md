@@ -13,11 +13,17 @@ one sentence of heraclitus runs through the paper: what is at variance with itse
 
 [theorems r0 to r14](mathematics/discrete-mathematics/revertere-harmonia/lean/Revertere.lean) · [verification](mathematics/discrete-mathematics/revertere-harmonia/VERIFICATION.md) · [internet-draft](https://datatracker.ietf.org/doc/draft-lmtlssss-glean/00/) · [4k plate](mathematics/discrete-mathematics/revertere-harmonia/figures/00-cover-4k.png) · [release](https://github.com/lmtlssss/math/releases/tag/revertere-harmonia-v1.4.1)
 
+### the answer and the return
+
+ask for one bit. two machines give the right answer every time. one gives back the wire it borrowed. the other turns it over. both actions have an inverse. the full action tells me the answer. even the exact probability of the answer leaves out which machine gave the wire back as it was.
+
+[the companion proof](proofs/lean/question.lean) lifts the reading of any finite circuit in the model, including an acceptance probability. a threshold applied to that reading has the same result. the order compares what each record can tell you. r14(a) also asks for a uniform implementation of the answer within its step allowance. run `make lean-revertere` with lean 4.35.0.
+
 ## [ternary braiding of ordered dimensions](mathematics/discrete-mathematics/ternary-braiding-of-ordered-dimensions/)
 
 lean proven solution to distinguishing classically indistinguishable quantum states
 
-24 december 2026 · version 1.1.0 · [doi 10.5281/zenodo.25603513](https://doi.org/10.5281/zenodo.25603513) · [aquarius♒︎lab](https://research.aquariuslab.org/ternary-braiding-of-ordered-dimensions/)
+26 december 2026 · version 1.1.1 · [doi 10.5281/zenodo.25668933](https://doi.org/10.5281/zenodo.25668933) · [aquarius♒︎lab](https://research.aquariuslab.org/ternary-braiding-of-ordered-dimensions/)
 
 give me any one of the threads. I can tell you which way I braided the entire thing from that one thread, give it back to you and you can hand me any other one and ask me again. if you had cut the very same thread out and given me all the rest of them I couldn’t have told you. I give the two preparations, the operation that puts the answer on a thread of your choice and the inverse that returns the preparation intact. I then use the same operation to bind an arbitrary number of walkers with a two-body interaction. leave any two or more of them, short of the whole group. given enough room, the probability of finding all the remaining walkers within any fixed distance of one another goes to zero. now let three threads run to infinity. I get the same answer and the same state back by reversing the phase at the first point of each thread and reversing the walk. I prove the agreement in lean. where the threads take hold of the graph determines how well I can find a marked vertex.
 
@@ -27,7 +33,7 @@ give me any one of the threads. I can tell you which way I braided the entire th
 
 proof of the tight quantum query complexity of shannon entropy estimation at fixed additive precision
 
-22 december 2026 · version 1.2.0 · [doi 10.5281/zenodo.25540219](https://doi.org/10.5281/zenodo.25540219) · [aquarius♒︎lab](https://research.aquariuslab.org/hyper-organization-via-bijective-abilitesophi/)
+26 december 2026 · version 1.2.1 · [doi 10.5281/zenodo.25668929](https://doi.org/10.5281/zenodo.25668929) · [aquarius♒︎lab](https://research.aquariuslab.org/hyper-organization-via-bijective-abilitesophi/)
 
 I set one wire and toss a fair coin for each of the others. I can arrange the wires reversibly so that you can leave any one of them out and read independent fair coins on all the rest. one complete reading tells you which way I set the first wire. I ask how far a relation can travel in this sense, then how often I have to let you back into the machine to read a single number. for shannon entropy I get two prices for the reading. one comes from a small share of the probability divided among many places. the other comes from moving the share itself. I get $\Theta(\sqrt{N/\varepsilon}+(\ln N)/\varepsilon)$ queries for an error of $\varepsilon$ bits on $N$ labels. the proof in lean begins with a blank register and ends with the probability of reading the right interval.
 
@@ -37,7 +43,7 @@ I set one wire and toss a fair coin for each of the others. I can arrange the wi
 
 [aquarius: exact reading and writing in a closed circulation](https://aquariuslab.org/#paper)
 
-20 december 2026 · version 2.2.2 · [doi 10.5281/zenodo.25464866](https://doi.org/10.5281/zenodo.25464866) · [all versions](https://doi.org/10.5281/zenodo.24620018) · [paper and lean source](https://github.com/aquariuslab/pulsar/tree/main/paper)
+26 december 2026 · version 2.2.3 · [doi 10.5281/zenodo.25668939](https://doi.org/10.5281/zenodo.25668939) · [all versions](https://doi.org/10.5281/zenodo.24620018) · [paper and lean source](https://github.com/aquariuslab/pulsar/tree/main/paper)
 
 a closed circulation carries a computation through repeated returns. theorem a18(c) states when a change of medium preserves the computation. theorem a27 gives the work saved by a valid local collision certificate, proves momentum conservation for coupled pods, and separates the predictable trajectory from the new information that crosses the boundary.
 
@@ -163,7 +169,7 @@ exact coefficient inequalities classify the stable conjugate-root recurrences wi
 
 ### affine cycles: exact cut defects and minimal retained state
 
-[paper and exact source](mathematics/analysis/affine-cycles/README.md) · [doi](https://doi.org/10.5281/zenodo.24618347) · [original release 1.0.0](https://github.com/lmtlssss/math/releases/tag/affine-cycles-v1.0.0)
+[paper and exact source](mathematics/analysis/affine-cycles/README.md) · [doi](https://doi.org/10.5281/zenodo.25668926) · [original release 1.0.0](https://github.com/lmtlssss/math/releases/tag/affine-cycles-v1.0.0)
 
 a transported cyclic cut changes the accumulated affine cost by the prefix-cost row applied to the full-cycle displacement. exact rank formulas give the minimum linear summaries for all cut defects and all transported cut totals. an affine consistency criterion includes cut-invariant cycles without fixed points. polynomial derivative coefficients extend the minimum-state result.
 
@@ -175,4 +181,4 @@ each file is the full **3840 × 2705** native png, also archived on zenodo.
 - [cyclic-shift energies: minimal state and cyclotomic gaps / full 4k png](mathematics/analysis/cyclic-shift-energies/figures/00-cover-4k.png) · [zenodo](https://doi.org/10.5281/zenodo.23897127)
 - [robust amplitude elimination and exact lattice-phase selection / full 4k png](mathematics/analysis/homogeneous-amplitude-elimination/figures/00-cover-4k.png) · [zenodo](https://doi.org/10.5281/zenodo.24618350)
 - [sharp observation bounds and minimal peak horizons for damped recurrences / full 4k png](mathematics/analysis/damped-recurrence-certificates/figures/00-cover-4k.png) · [zenodo](https://doi.org/10.5281/zenodo.23900237)
-- [affine cycles: exact cut defects and minimal retained state / full 4k png](mathematics/analysis/affine-cycles/figures/00-cover-4k.png) · [zenodo](https://doi.org/10.5281/zenodo.24618347)
+- [affine cycles: exact cut defects and minimal retained state / full 4k png](mathematics/analysis/affine-cycles/figures/00-cover-4k.png) · [zenodo](https://doi.org/10.5281/zenodo.25668926)

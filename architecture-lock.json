@@ -6,6 +6,7 @@
     "toolchain": "leanprover/lean4:v4.35.0",
     "root": ".",
     "required_files": [
+      "proofs/lean/question.lean",
       "proofs/lean/reverse_uno.lean",
       "mathematics/discrete-mathematics/spectral-twins-contraction/lean/SpectralTwins.lean",
       "mathematics/discrete-mathematics/three-bit-cyclic-inversion/lean/LeanPapers.lean",

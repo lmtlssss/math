@@ -79,6 +79,9 @@ lean-ternary:
 
 lean-revertere:
 	LEAN="$(LEAN)" bash "$(LEAN_ROOT_REVERTERE)/check.sh"
+	@set -eu; work=$$(mktemp -d); trap 'rm -rf "$$work"' EXIT; \
+	  "$(LEAN)" -DwarningAsError=true -R "$(LEAN_ROOT_REVERTERE)" -o "$$work/Revertere.olean" "$(LEAN_ROOT_REVERTERE)/Revertere.lean" > "$$work/axioms"; \
+	  LEAN_PATH="$$work" "$(LEAN)" -DwarningAsError=true proofs/lean/question.lean
 
 lean-all: lean-revertere lean-ternary lean-abilitesophi lean-reverse-uno lean-toolchains lean-spectral-twins lean-three-bit lean-unifier lean-winding
 
