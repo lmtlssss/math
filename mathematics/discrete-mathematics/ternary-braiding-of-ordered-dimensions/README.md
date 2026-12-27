@@ -4,7 +4,7 @@ Lean proven solution to distinguishing classically indistinguishable quantum sta
 
 🜘lmtlssss🜐 · 26 December 2026 · 1.1.2
 
-[10.5281/zenodo.25673335](https://doi.org/10.5281/zenodo.25673335) · [Read at aquarius♒︎lab](https://research.aquariuslab.org/ternary-braiding-of-ordered-dimensions/) · [Paper](paper.pdf) · [Release](https://github.com/lmtlssss/math/releases/tag/ternary-braiding-of-ordered-dimensions-v1.1.2) · [Proof record](VERIFICATION.md) · [Plate](figures/00-cover-4k.png) · [Previous edition](https://doi.org/10.5281/zenodo.25668933)
+[10.5281/zenodo.25673335](https://doi.org/10.5281/zenodo.25673335) · [Paper](paper.pdf) · [Release](https://github.com/lmtlssss/math/releases/tag/ternary-braiding-of-ordered-dimensions-v1.1.2) · [Proof record](VERIFICATION.md) · [Plate](figures/00-cover-4k.png) · [Previous edition](https://doi.org/10.5281/zenodo.25668933)
 
 §3 keeps the sign on a separate wire and reverses the braid on the original wires.
 

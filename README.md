@@ -1,13 +1,15 @@
 # mathematics
 
-mathematical papers and Lean 4 proofs by **🜘lmtlssss🜐**.
+an archive of mathematics and Lean 4 proofs by **🜘lmtlssss🜐**.
+
+[read the paper at aquarius lab](https://aquariuslab.org/#paper) · [glean](https://git.colony.technology/glean)
 
 
 ## [revertere harmonia](mathematics/discrete-mathematics/revertere-harmonia/)
 
 harmonic programming linguistics for reversible state computation
 
-26 December 2026 · version 1.4.3 · [DOI 10.5281/zenodo.25673336](https://doi.org/10.5281/zenodo.25673336) · [aquarius♒︎lab](https://research.aquariuslab.org/revertere-harmonia/)
+26 December 2026 · version 1.4.3 · [DOI 10.5281/zenodo.25673336](https://doi.org/10.5281/zenodo.25673336) · [PDF](mathematics/discrete-mathematics/revertere-harmonia/paper.pdf)
 
 BQP ⊆ FQP = P
 
@@ -25,7 +27,7 @@ ask for one bit. two machines give the right answer every time. one gives back t
 
 Lean proven solution to distinguishing classically indistinguishable quantum states
 
-26 December 2026 · version 1.1.2 · [DOI 10.5281/zenodo.25673335](https://doi.org/10.5281/zenodo.25673335) · [aquarius♒︎lab](https://research.aquariuslab.org/ternary-braiding-of-ordered-dimensions/)
+26 December 2026 · version 1.1.2 · [DOI 10.5281/zenodo.25673335](https://doi.org/10.5281/zenodo.25673335) · [PDF](mathematics/discrete-mathematics/ternary-braiding-of-ordered-dimensions/paper.pdf)
 
 give me any one of the threads. I can tell you which way I braided the entire thing from that one thread, give it back to you and you can hand me any other one and ask me again. if you had cut the very same thread out and given me all the rest of them I couldn’t have told you. I give the two preparations, the operation that puts the answer on a thread of your choice and the inverse that returns the preparation intact. I then use the same operation to bind an arbitrary number of walkers with a two-body interaction. leave any two or more of them, short of the whole group. given enough room, the probability of finding all the remaining walkers within any fixed distance of one another goes to zero. now let three threads run to infinity. I get the same answer and the same state back by reversing the phase at the first point of each thread and reversing the walk. I prove the agreement in Lean. where the threads take hold of the graph determines how well I can find a marked vertex.
 
@@ -35,7 +37,7 @@ give me any one of the threads. I can tell you which way I braided the entire th
 
 proof of the tight quantum query complexity of Shannon entropy estimation at fixed additive precision
 
-26 December 2026 · version 1.2.2 · [DOI 10.5281/zenodo.25673334](https://doi.org/10.5281/zenodo.25673334) · [aquarius♒︎lab](https://research.aquariuslab.org/hyper-organization-via-bijective-abilitesophi/)
+26 December 2026 · version 1.2.2 · [DOI 10.5281/zenodo.25673334](https://doi.org/10.5281/zenodo.25673334) · [PDF](mathematics/discrete-mathematics/hyper-organization-via-bijective-abilitesophi/paper.pdf)
 
 I set one wire and toss a fair coin for each of the others. I can arrange the wires reversibly so that you can leave any one of them out and read independent fair coins on all the rest. one complete reading tells you which way I set the first wire. I ask how far a relation can travel in this sense, then how often I have to let you back into the machine to read a single number. for Shannon entropy I get two prices for the reading. one comes from a small share of the probability divided among many places. the other comes from moving the share itself. I get $\Theta(\sqrt{N/\varepsilon}+(\ln N)/\varepsilon)$ queries for an error of $\varepsilon$ bits on $N$ labels. the proof in Lean begins with a blank register and ends with the probability of reading the right interval.
 

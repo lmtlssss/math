@@ -7,6 +7,6 @@ version: "1.1.2"
 date-released: "2026-12-26"
 doi: "10.5281/zenodo.25673335"
 repository-code: "https://github.com/lmtlssss/math/tree/main/mathematics/discrete-mathematics/ternary-braiding-of-ordered-dimensions"
-url: "https://research.aquariuslab.org/ternary-braiding-of-ordered-dimensions/"
+url: "https://doi.org/10.5281/zenodo.25673335"
 license: CC-BY-4.0
 type: article

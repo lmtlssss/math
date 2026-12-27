@@ -4,7 +4,7 @@ proof of the tight quantum query complexity of Shannon entropy estimation at fix
 
 **🜘lmtlssss🜐 · 26 December 2026 · 1.2.2**
 
-[Read at aquarius♒︎lab](https://research.aquariuslab.org/hyper-organization-via-bijective-abilitesophi/) · [paper](paper.pdf) · [10.5281/zenodo.25673334](https://doi.org/10.5281/zenodo.25673334) · [Release](https://github.com/lmtlssss/math/releases/tag/hyper-organization-via-bijective-abilitesophi-v1.2.2)
+[paper](paper.pdf) · [10.5281/zenodo.25673334](https://doi.org/10.5281/zenodo.25673334) · [Release](https://github.com/lmtlssss/math/releases/tag/hyper-organization-via-bijective-abilitesophi-v1.2.2)
 
 §3 compares the complete deficit profile of the two tetrahedra with the parity of a single address.
 

@@ -18,7 +18,7 @@ Write $R=\sqrt{N/\varepsilon}+(\ln N)/\varepsilon$. The formal proof gives $2^{-
 
 I’ve borrowed the language of logical ascent and logical descent from J. “greebledmind” A. [13]. I can start at one corner of the cube, go up to its shadow on the wall and come back down to either end of an edge. Read the sentence about following the same light again. How much of the geometry did I put into the word *same*?
 
-[DOI](https://doi.org/10.5281/zenodo.25540219) · [aquarius♒︎lab](https://research.aquariuslab.org/hyper-organization-via-bijective-abilitesophi/) · [Lean](https://github.com/lmtlssss/math/tree/main/mathematics/discrete-mathematics/hyper-organization-via-bijective-abilitesophi/lean/JointPrice.lean)
+[DOI](https://doi.org/10.5281/zenodo.25540219) · [archive](README.md) · [Lean](https://github.com/lmtlssss/math/tree/main/mathematics/discrete-mathematics/hyper-organization-via-bijective-abilitesophi/lean/JointPrice.lean)
 
 # Version 1.0.1 · 22 December 2026
 
