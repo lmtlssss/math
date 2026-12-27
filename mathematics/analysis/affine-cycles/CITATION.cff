@@ -3,9 +3,9 @@ message: "cite the paper using this record."
 title: "Affine Cycles: Exact Cut Defects and Minimal Retained State"
 authors:
   - name: "🜘lmtlssss🜐"
-version: "1.1.1"
+version: "1.1.2"
 date-released: "2026-12-26"
-doi: "10.5281/zenodo.25668926"
+doi: "10.5281/zenodo.25673332"
 repository-code: "https://github.com/lmtlssss/math/tree/main/mathematics/analysis/affine-cycles"
 keywords:
   - affine maps

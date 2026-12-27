@@ -1,53 +1,55 @@
 # mathematics
 
-mathematical papers and lean 4 proofs by **🜘lmtlssss🜐**.
+mathematical papers and Lean 4 proofs by **🜘lmtlssss🜐**.
 
 
 ## [revertere harmonia](mathematics/discrete-mathematics/revertere-harmonia/)
 
 harmonic programming linguistics for reversible state computation
 
-26 december 2026 · version 1.4.2 · [doi 10.5281/zenodo.25669126](https://doi.org/10.5281/zenodo.25669126) · [aquarius♒︎lab](https://research.aquariuslab.org/revertere-harmonia/)
+26 December 2026 · version 1.4.3 · [DOI 10.5281/zenodo.25673336](https://doi.org/10.5281/zenodo.25673336) · [aquarius♒︎lab](https://research.aquariuslab.org/revertere-harmonia/)
 
-one sentence of heraclitus runs through the paper: what is at variance with itself agrees with itself, a back-turning harmony, as of the bow and the lyre. the paper sets out a language in which every sentence is strung that way. a place holds a number, a letter turns one place by what other places say, and a word is letters in order. a lawful word followed by its way back, the same word read backwards with every letter inverted, leaves every place as it was. the language is glean, the law language of softspace, and the fifteen theorems are its grammar. r14 compiles the question with the law and counts the work of a uniform implementation of the answer.
+BQP ⊆ FQP = P
 
-[theorems r0 to r14](mathematics/discrete-mathematics/revertere-harmonia/lean/Revertere.lean) · [verification](mathematics/discrete-mathematics/revertere-harmonia/VERIFICATION.md) · [internet-draft](https://datatracker.ietf.org/doc/draft-lmtlssss-glean/00/) · [4k plate](mathematics/discrete-mathematics/revertere-harmonia/figures/00-cover-4k.png) · [release](https://github.com/lmtlssss/math/releases/tag/revertere-harmonia-v1.4.2)
+one sentence of Heraclitus runs through the paper: what is at variance with itself agrees with itself, a back-turning harmony, as of the bow and the lyre. the paper sets out a language in which every sentence is strung that way. a place holds a number, a letter turns one place by what other places say, and a word is letters in order. a lawful word followed by its way back, the same word read backwards with every letter inverted, leaves every place as it was. the language is glean, the law language of softspace, and the fifteen theorems are its grammar. R14 compiles the question with the law and counts the work of a uniform implementation of the answer.
+
+[theorems R0 to R14](mathematics/discrete-mathematics/revertere-harmonia/lean/Revertere.lean) · [verification](mathematics/discrete-mathematics/revertere-harmonia/VERIFICATION.md) · [internet-draft](https://datatracker.ietf.org/doc/draft-lmtlssss-glean/00/) · [4k plate](mathematics/discrete-mathematics/revertere-harmonia/figures/00-cover-4k.png) · [release](https://github.com/lmtlssss/math/releases/tag/revertere-harmonia-v1.4.3)
 
 ### the answer and the return
 
 ask for one bit. two machines give the right answer every time. one gives back the wire it borrowed. the other turns it over. both actions have an inverse. the full action tells me the answer. even the exact probability of the answer leaves out which machine gave the wire back as it was.
 
-[the companion proof](proofs/lean/question.lean) lifts the reading of any finite circuit in the model, including an acceptance probability. a threshold applied to that reading has the same result. the order compares what each record can tell you. r14(a) also asks for a uniform implementation of the answer within its step allowance. run `make lean-revertere` with lean 4.35.0.
+[the companion proof](proofs/lean/question.lean) lifts the reading of any finite circuit in the model, including an acceptance probability. a threshold applied to that reading has the same result. the order compares what each record can tell you. R14(a) also asks for a uniform implementation of the answer within its step allowance. run `make Lean-revertere` with Lean 4.35.0.
 
 ## [ternary braiding of ordered dimensions](mathematics/discrete-mathematics/ternary-braiding-of-ordered-dimensions/)
 
-lean proven solution to distinguishing classically indistinguishable quantum states
+Lean proven solution to distinguishing classically indistinguishable quantum states
 
-26 december 2026 · version 1.1.1 · [doi 10.5281/zenodo.25668933](https://doi.org/10.5281/zenodo.25668933) · [aquarius♒︎lab](https://research.aquariuslab.org/ternary-braiding-of-ordered-dimensions/)
+26 December 2026 · version 1.1.2 · [DOI 10.5281/zenodo.25673335](https://doi.org/10.5281/zenodo.25673335) · [aquarius♒︎lab](https://research.aquariuslab.org/ternary-braiding-of-ordered-dimensions/)
 
-give me any one of the threads. I can tell you which way I braided the entire thing from that one thread, give it back to you and you can hand me any other one and ask me again. if you had cut the very same thread out and given me all the rest of them I couldn’t have told you. I give the two preparations, the operation that puts the answer on a thread of your choice and the inverse that returns the preparation intact. I then use the same operation to bind an arbitrary number of walkers with a two-body interaction. leave any two or more of them, short of the whole group. given enough room, the probability of finding all the remaining walkers within any fixed distance of one another goes to zero. now let three threads run to infinity. I get the same answer and the same state back by reversing the phase at the first point of each thread and reversing the walk. I prove the agreement in lean. where the threads take hold of the graph determines how well I can find a marked vertex.
+give me any one of the threads. I can tell you which way I braided the entire thing from that one thread, give it back to you and you can hand me any other one and ask me again. if you had cut the very same thread out and given me all the rest of them I couldn’t have told you. I give the two preparations, the operation that puts the answer on a thread of your choice and the inverse that returns the preparation intact. I then use the same operation to bind an arbitrary number of walkers with a two-body interaction. leave any two or more of them, short of the whole group. given enough room, the probability of finding all the remaining walkers within any fixed distance of one another goes to zero. now let three threads run to infinity. I get the same answer and the same state back by reversing the phase at the first point of each thread and reversing the walk. I prove the agreement in Lean. where the threads take hold of the graph determines how well I can find a marked vertex.
 
 [theorem 1](mathematics/discrete-mathematics/ternary-braiding-of-ordered-dimensions/lean/Distinguish.lean) · [the inverse](mathematics/discrete-mathematics/ternary-braiding-of-ordered-dimensions/lean/Reversal.lean) · [theorem 2](mathematics/discrete-mathematics/ternary-braiding-of-ordered-dimensions/lean/Brunnian.lean) · [theorem 3](mathematics/discrete-mathematics/ternary-braiding-of-ordered-dimensions/lean/ThreadTheorem.lean) · [theorem 4](mathematics/discrete-mathematics/ternary-braiding-of-ordered-dimensions/lean/Independent.lean) · [4k plate](mathematics/discrete-mathematics/ternary-braiding-of-ordered-dimensions/figures/00-cover-4k.png)
 
 ## [hyper-organization via bijective abilitesophi](mathematics/discrete-mathematics/hyper-organization-via-bijective-abilitesophi/)
 
-proof of the tight quantum query complexity of shannon entropy estimation at fixed additive precision
+proof of the tight quantum query complexity of Shannon entropy estimation at fixed additive precision
 
-26 december 2026 · version 1.2.1 · [doi 10.5281/zenodo.25668929](https://doi.org/10.5281/zenodo.25668929) · [aquarius♒︎lab](https://research.aquariuslab.org/hyper-organization-via-bijective-abilitesophi/)
+26 December 2026 · version 1.2.2 · [DOI 10.5281/zenodo.25673334](https://doi.org/10.5281/zenodo.25673334) · [aquarius♒︎lab](https://research.aquariuslab.org/hyper-organization-via-bijective-abilitesophi/)
 
-I set one wire and toss a fair coin for each of the others. I can arrange the wires reversibly so that you can leave any one of them out and read independent fair coins on all the rest. one complete reading tells you which way I set the first wire. I ask how far a relation can travel in this sense, then how often I have to let you back into the machine to read a single number. for shannon entropy I get two prices for the reading. one comes from a small share of the probability divided among many places. the other comes from moving the share itself. I get $\Theta(\sqrt{N/\varepsilon}+(\ln N)/\varepsilon)$ queries for an error of $\varepsilon$ bits on $N$ labels. the proof in lean begins with a blank register and ends with the probability of reading the right interval.
+I set one wire and toss a fair coin for each of the others. I can arrange the wires reversibly so that you can leave any one of them out and read independent fair coins on all the rest. one complete reading tells you which way I set the first wire. I ask how far a relation can travel in this sense, then how often I have to let you back into the machine to read a single number. for Shannon entropy I get two prices for the reading. one comes from a small share of the probability divided among many places. the other comes from moving the share itself. I get $\Theta(\sqrt{N/\varepsilon}+(\ln N)/\varepsilon)$ queries for an error of $\varepsilon$ bits on $N$ labels. the proof in Lean begins with a blank register and ends with the probability of reading the right interval.
 
 [theorem 4](mathematics/discrete-mathematics/hyper-organization-via-bijective-abilitesophi/lean/JointPrice.lean) gives the tight quantum query bound. for $N\ge 2$ and any fixed $0<\varepsilon\le 1/32$ bits, it reduces to $\Theta(\sqrt N)$. a query applies the purification unitary or its inverse. the estimate succeeds with probability at least $2/3$.
 
 ## aquarius♒︎lab
 
-[aquarius: exact reading and writing in a closed circulation](https://aquariuslab.org/#paper)
+[Aquarius: Exact Reading and Writing in a Closed Circulation](https://aquariuslab.org/#paper)
 
-26 december 2026 · version 2.2.3 · [doi 10.5281/zenodo.25668939](https://doi.org/10.5281/zenodo.25668939) · [all versions](https://doi.org/10.5281/zenodo.24620018) · [paper and lean source](https://github.com/aquariuslab/pulsar/tree/main/paper)
+26 December 2026 · version 2.2.4 · [DOI 10.5281/zenodo.25673333](https://doi.org/10.5281/zenodo.25673333) · [all versions](https://doi.org/10.5281/zenodo.24620018) · [paper and Lean source](https://github.com/aquariuslab/pulsar/tree/main/paper)
 
-a closed circulation carries a computation through repeated returns. theorem a18(c) states when a change of medium preserves the computation. theorem a27 gives the work saved by a valid local collision certificate, proves momentum conservation for coupled pods, and separates the predictable trajectory from the new information that crosses the boundary.
+a closed circulation carries a computation through repeated returns. theorem A18(c) states when a change of medium preserves the computation. theorem A27 gives the work saved by a valid local collision certificate, proves momentum conservation for coupled pods, and separates the predictable trajectory from the new information that crosses the boundary.
 
-the [pulsar 1.0.0 release](https://github.com/aquariuslab/pulsar/tree/0db53aebb83324ff31d85c77280a76dac56b9aee) records 659 theorem and lemma entries across 42 lean 4.35.0 files in the combined aquarius and pulsar proof trees.
+the [pulsar 1.0.0 release](https://github.com/aquariuslab/pulsar/tree/0db53aebb83324ff31d85c77280a76dac56b9aee) records 659 theorem and lemma entries across 42 Lean 4.35.0 files in the combined aquarius and pulsar proof trees.
 
 ### earlier measurements and simulations
 
@@ -61,7 +63,7 @@ version 1.8.0 unifies eleven papers from this archive into one boundary-locked r
 
 1 december 2026 · version 1.1.1 · doi: [10.5281/zenodo.24728012](https://doi.org/10.5281/zenodo.24728012) (concept: [10.5281/zenodo.24724860](https://doi.org/10.5281/zenodo.24724860))
 
-certifies rooke alan poole's nullity-one spectral--smith twins (`PST-009-U`, `PST-009-S`), explains the invariant collision structurally under observation-relative exact state contraction (`ᑕ._G`, *the unifier* t4/t6, *aquarius* a10/a18(c)) via an explicit balanced-ternary witness in `{-1, 0, +1}^9`, and proves a constructive permutation-invariant trit-ceiling frontier automaton solving arbitrary rank and nullity alongside new nullity-two twins (`HNC-009-U`, `HNC-009-M`). all 25 lean 4.35.0 declarations across theorems s1 to s8 are machine-checked on the standard axioms alone with zero sorry.
+certifies Rooke Alan Poole's nullity-one spectral--Smith twins (`PST-009-U`, `PST-009-S`), explains the invariant collision structurally under observation-relative exact state contraction (`ᑕ._G`, *the unifier* T4/T6, *Aquarius* A10/A18(c)) via an explicit balanced-ternary witness in `{-1, 0, +1}^9`, and proves a constructive permutation-invariant trit-ceiling frontier automaton solving arbitrary rank and nullity alongside new nullity-two twins (`HNC-009-U`, `HNC-009-M`). all 25 Lean 4.35.0 declarations across theorems s1 to s8 are machine-checked on the standard axioms alone with zero sorry.
 
 ## winding and mirrored
 
@@ -167,9 +169,9 @@ a complete exact selection law for a translating common lattice reduces finite r
 
 exact coefficient inequalities classify the stable conjugate-root recurrences with minimal uniform peak horizon two or three. a symmetric observation hexagon supplies necessity and sufficiency. an explicit rational boundary example has shortest uniform horizon three. sharp observation constants, rational adaptive certificates and exact stein sums accompany the new coefficient-region result.
 
-### affine cycles: exact cut defects and minimal retained state
+### Affine Cycles: Exact Cut Defects and Minimal Retained State
 
-[paper and exact source](mathematics/analysis/affine-cycles/README.md) · [doi](https://doi.org/10.5281/zenodo.25668926) · [original release 1.0.0](https://github.com/lmtlssss/math/releases/tag/affine-cycles-v1.0.0)
+[paper and exact source](mathematics/analysis/affine-cycles/README.md) · [DOI](https://doi.org/10.5281/zenodo.25673332) · [original release 1.0.0](https://github.com/lmtlssss/math/releases/tag/affine-cycles-v1.0.0)
 
 a transported cyclic cut changes the accumulated affine cost by the prefix-cost row applied to the full-cycle displacement. exact rank formulas give the minimum linear summaries for all cut defects and all transported cut totals. an affine consistency criterion includes cut-invariant cycles without fixed points. polynomial derivative coefficients extend the minimum-state result.
 
@@ -181,4 +183,4 @@ each file is the full **3840 × 2705** native png, also archived on zenodo.
 - [cyclic-shift energies: minimal state and cyclotomic gaps / full 4k png](mathematics/analysis/cyclic-shift-energies/figures/00-cover-4k.png) · [zenodo](https://doi.org/10.5281/zenodo.23897127)
 - [robust amplitude elimination and exact lattice-phase selection / full 4k png](mathematics/analysis/homogeneous-amplitude-elimination/figures/00-cover-4k.png) · [zenodo](https://doi.org/10.5281/zenodo.24618350)
 - [sharp observation bounds and minimal peak horizons for damped recurrences / full 4k png](mathematics/analysis/damped-recurrence-certificates/figures/00-cover-4k.png) · [zenodo](https://doi.org/10.5281/zenodo.23900237)
-- [affine cycles: exact cut defects and minimal retained state / full 4k png](mathematics/analysis/affine-cycles/figures/00-cover-4k.png) · [zenodo](https://doi.org/10.5281/zenodo.25668926)
+- [Affine Cycles: Exact Cut Defects and Minimal Retained State / full 4k png](mathematics/analysis/affine-cycles/figures/00-cover-4k.png) · [Zenodo](https://doi.org/10.5281/zenodo.25673332)

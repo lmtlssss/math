@@ -1,7 +1,7 @@
 from pathlib import Path
 import re,sys,json
 p=Path
-doi = '10.5281/zenodo.25668933'
+doi = '10.5281/zenodo.25673335'
 header=p("header.tex").read_text().replace("DOI_FIELD",r"\href{https://doi.org/"+doi+"}{"+doi+"}")
 body=p("paper.md").read_text().strip().split('\n\n')[3:]
 links=json.loads(p("links.json").read_text())
@@ -44,6 +44,6 @@ for b in body:
             out.append(r'\begin{center}\includegraphics[width=\linewidth]{figures/00-cover-4k.png}\end{center}')
 out.append(r'''\end{list}\endgroup
 \vfill
-\noindent\small\sffamily\href{https://github.com/lmtlssss/math/tree/ternary-braiding-of-ordered-dimensions-v1.1.1/mathematics/discrete-mathematics/ternary-braiding-of-ordered-dimensions/lean}{Lean source}\quad /\quad\href{https://research.aquariuslab.org/ternary-braiding-of-ordered-dimensions/}{aquarius lab}\quad /\quad\href{https://zenodo.org/records/25668933}{Archive and plate}\hfill\href{https://doi.org/10.5281/zenodo.25603513}{Previous edition}
+\noindent\small\sffamily\href{https://github.com/lmtlssss/math/tree/ternary-braiding-of-ordered-dimensions-v1.1.2/mathematics/discrete-mathematics/ternary-braiding-of-ordered-dimensions/lean}{Lean source}\quad /\quad\href{https://research.aquariuslab.org/ternary-braiding-of-ordered-dimensions/}{aquarius lab}\quad /\quad\href{https://zenodo.org/records/25673335}{Archive and plate}\hfill\href{https://doi.org/10.5281/zenodo.25668933}{Previous edition}
 \end{document}''')
 p("paper.tex").write_text('\n\n'.join(out)+'\n')

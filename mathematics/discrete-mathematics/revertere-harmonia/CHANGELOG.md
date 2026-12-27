@@ -1,3 +1,9 @@
+# Version 1.4.3 · 26 December 2026
+
+The opening states BQP ⊆ FQP = P. Section 13 distinguishes the decision from its realization. Section 18 collects the verification record.
+
+[Paper](paper.pdf) · [DOI 10.5281/zenodo.25673336](https://doi.org/10.5281/zenodo.25673336) · [Release](https://github.com/lmtlssss/math/releases/tag/revertere-harmonia-v1.4.3)
+
 # Version 1.4.2 · 26 December 2026
 
 [Paper](paper.pdf) · [DOI 10.5281/zenodo.25669126](https://doi.org/10.5281/zenodo.25669126) · [Release](https://github.com/lmtlssss/math/releases/tag/revertere-harmonia-v1.4.2)

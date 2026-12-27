@@ -1,10 +1,10 @@
 # Affine Cycles: Exact Cut Defects and Minimal Retained State
 
-**🜘lmtlssss🜐 · 26 december 2026 · 1.1.1**
+**🜘lmtlssss🜐 · 26 December 2026 · 1.1.2**
 
-[paper](paper.pdf) · [10.5281/zenodo.25668926](https://doi.org/10.5281/zenodo.25668926)
+[paper](paper.pdf) · [10.5281/zenodo.25673332](https://doi.org/10.5281/zenodo.25673332)
 
-§6 gives two starting states on the same zero-defect plane. the changes agree at every cut and the totals differ at every cut.
+§6 gives two starting states on the same zero-defect plane. The changes agree at every cut and the totals differ at every cut.
 
 ## Result
 
@@ -20,7 +20,7 @@ The principal rational example has three state coordinates, one required defect 
 
 ![Affine Cycles: Exact Cut Defects and Minimal Retained State](figures/00-cover-4k.png)
 
-[Download original 3840 × 2705 PNG](figures/00-cover-4k.png) · [Zenodo archival PNG](https://zenodo.org/api/records/25668926/files/cover_4k.png/content) · [GitHub release assets](https://github.com/lmtlssss/math/releases/tag/affine-cycles-v1.1.1)
+[Download original 3840 × 2705 PNG](figures/00-cover-4k.png) · [Zenodo archival PNG](https://zenodo.org/api/records/25673332/files/cover_4k.png/content) · [GitHub release assets](https://github.com/lmtlssss/math/releases/tag/affine-cycles-v1.1.2)
 
 ## Files
 

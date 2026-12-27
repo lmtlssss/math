@@ -1,23 +1,23 @@
 {
   "schema": "mathematics.source.v1",
   "title": "Affine Cycles: Exact Cut Defects and Minimal Retained State",
-  "doi": "10.5281/zenodo.25668926",
-  "version": "1.1.1",
+  "doi": "10.5281/zenodo.25673332",
+  "version": "1.1.2",
   "files": [
     {
       "path": "CHANGELOG.md",
-      "bytes": 425,
-      "sha256": "42cba7bd362244e09f5dc0e9a66d9d18456f2f4a5cd86957407654352f3ea64f"
+      "bytes": 720,
+      "sha256": "4bbeee174d4021838a2692cbbeeb4acb13a807322e379dc838083d0daf02b14c"
     },
     {
       "path": "CITATION.bib",
       "bytes": 350,
-      "sha256": "dcf987f7c1afad459c42ee58dfb75c17b54e69f0de83da483e149aaf0dfd8938"
+      "sha256": "080e82dbec0902f7686a69ae4cccb742bf0b4659e4ae58fc82f42997e5d72444"
     },
     {
       "path": "CITATION.cff",
       "bytes": 494,
-      "sha256": "13b468e76c3906a204c095e9e89dc809a7747924ee72279d1a91df8fe586152c"
+      "sha256": "7f11ca1e554c9b571c6f29d9c1c16cfa20b6ef799ecb87211f3fa4fc945275e8"
     },
     {
       "path": "LICENSE.md",
@@ -32,7 +32,7 @@
     {
       "path": "README.md",
       "bytes": 6460,
-      "sha256": "3b4cd41bf2288b8def0002d8dbbd5ed8c0cc88c9d983d8d85bd98500c2745839"
+      "sha256": "d5d2ad12750246cc9830e0f7c596409cb12711a977857b6ac29f7f8ab37b97ea"
     },
     {
       "path": "VERIFICATION.md",
@@ -82,7 +82,7 @@
     {
       "path": "metadata.json",
       "bytes": 2120,
-      "sha256": "b139fee27e15f37e67a3eabe9d224cc5c025cff85b5735b00a00f68d6007396c"
+      "sha256": "b851dc01d70c1c0e014b2b228aae25c4952ef8f13a7c33b4e4d7a39965e61aa4"
     },
     {
       "path": "package_release.py",
@@ -92,7 +92,7 @@
     {
       "path": "paper.tex",
       "bytes": 23988,
-      "sha256": "d35f7db2cf86ac5e6892c7834c3d1e2fcbf8fc088e82c3475bacab36b633a89f"
+      "sha256": "47486553645dfdbd67193fcc32374ec6e393272ff90e6ade79da439b375d8f3e"
     },
     {
       "path": "requirements.txt",
